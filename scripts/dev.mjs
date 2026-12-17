@@ -17,6 +17,10 @@ const read = async (p) => {
 }
 
 createServer(async (req, res) => {
+  if (!/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(req.headers.host ?? '')) {
+    res.writeHead(403).end('forbidden host')
+    return
+  }
   let path
   try {
     path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname))

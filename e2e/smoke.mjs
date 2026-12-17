@@ -1,3 +1,4 @@
+import http from 'node:http'
 import { spawn } from 'node:child_process'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
@@ -10,6 +11,7 @@ const DEBUG = 9335
 const base = `http://localhost:${PORT}`
 const server = spawn('node', [fileURLToPath(new URL('../scripts/dev.mjs', import.meta.url))], { env: { ...process.env, PORT: String(PORT) }, stdio: 'ignore' })
 const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'e2e-'))}`, 'about:blank'], { stdio: 'ignore' })
+const statusWithHost = (host) => new Promise((res, rej) => http.get({ host: 'localhost', port: PORT, path: '/', headers: { host } }, (r) => { r.resume(); res(r.statusCode) }).on('error', rej))
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 let ws, id = 0
 const pending = new Map()
@@ -31,6 +33,7 @@ try {
   check('壞掉的 % 編碼回 400', (await fetch(`${base}/%E0%A4%A`)).status === 400)
   check('壞請求後伺服器還活著', (await fetch(base)).status === 200)
   await goto('/nope')
+  check('錯誤的 Host 標頭回 403', (await statusWithHost('evil.example')) === 403)
   check('不存在的路徑顯示找不到', (await ev('document.body.textContent')).includes('找不到這一頁'))
 
   await goto('/tech/2026-12-17')
@@ -60,7 +63,7 @@ try {
   await goto('/tech/2026-12-13')
   check('不存在的日期顯示說明而不是壞掉', (await ev('document.body.textContent')).includes('沒有這一天的日報'))
   await goto('/tech')
-  check('/tech 顯示最新一天', (await ev('document.querySelector("h1").textContent')) === '$ cat 2026-12-17.md')
+  check('/tech 顯示最新一天，網址換成該日', (await ev('document.querySelector("h1").textContent')) === '$ cat 2026-12-17.md' && (await ev('location.pathname')) === '/tech/2026-12-17')
   await goto('/tech/2026-12-14')
   check('週一有雷達區', (await ev('document.body.textContent')).includes('新技術雷達'))
   await goto('/')
