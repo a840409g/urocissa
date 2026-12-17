@@ -25,8 +25,6 @@ const store = createStore({ storage: realStorage ?? memoryStorage() })
 const S = { vm: null, filter: 'all', saveFailed: !realStorage }
 const app = document.getElementById('app')
 
-/* ---------- 讀資料：一次備齊一頁要的東西，畫面函式只吃現成資料 ---------- */
-
 const tryLoad = async (fn) => {
   try { return [await fn(), null] } catch (e) { return [null, e] }
 }
@@ -55,8 +53,6 @@ async function load(rt) {
   const [day, dayErr] = await tryLoad(() => store.getDay(dir, date))
   return { rt, d, dir, days, date, day, err: dayErr }
 }
-
-/* ---------- 畫面 ---------- */
 
 const svg = (p1, p2) => `<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${esc(p1)}"/><path d="${esc(p2)}"/></svg>`
 const link = (href, cls, attrs, inner) => `<a href="${esc(href)}" data-link${cls ? ` class="${cls}"` : ''}${attrs}>${inner}</a>`
@@ -141,8 +137,6 @@ function viewBookmarks(vm) {
 function viewNotFound() {
   return `<header class="top"><b>個人日報網</b></header><p class="pn-empty" style="padding:36px 28px">找不到這一頁。${link('/', '', '', '回個人日報網')}</p>`
 }
-
-/* ---------- 繪製與導覽 ---------- */
 
 function titleOf(vm) {
   if (vm.rt.view === 'day' && vm.d) return `${vm.d.name}${vm.date ? ' ' + vm.date : ''}・個人日報網`

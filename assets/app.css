@@ -3,7 +3,6 @@
   --sans:'Space Grotesk','Noto Sans TC',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
   --serif:'Noto Serif TC',serif;
-  /* 技術日報（終端機） */
   --t-bg:#0d1117; --t-card:#161b22; --t-line:#2a323d; --t-green:#7ee787; --t-fg:#e6edf3; --t-mute:#8b95a5; --t-amber:#f2b84b;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10131a;--surface:#181c25;--fg:#e8ebf2;--mute:#9aa4b5;--line:#2a303c;--btn-line:#3a4150;color-scheme:dark}}
@@ -17,7 +16,6 @@ button{font:inherit;cursor:pointer}
 ul{list-style:none;margin:0;padding:0}
 h1,h2,h3,p{margin:0}
 
-/* 入口 */
 .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));background:var(--surface);border-bottom:1px solid var(--line)}
 .top b{font-size:18px}
 .top .meta{margin-left:auto;font-size:14px;color:var(--mute)}
@@ -40,7 +38,6 @@ h1,h2,h3,p{margin:0}
 a.pn:hover .pn-name{text-decoration:underline}
 .pn-empty{font-size:15px;line-height:1.7}
 
-/* 技術日報頁 */
 .tk{background:var(--t-bg);color:var(--t-fg);min-height:100dvh;font-family:var(--sans)}
 .tk .in{max-width:1280px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:22px}
 .tk .mono{font-family:var(--mono)}
