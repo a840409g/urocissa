@@ -1,29 +1,35 @@
-const tryLoad = async (fn) => {
-  try { return [await fn(), null] } catch (e) { return [null, e] }
+import type { Bookmark, Daily, Day, DayEntry, Panel, Route, Vm } from '../types.ts'
+import type { createStore } from './store.ts'
+
+type Store = ReturnType<typeof createStore>
+type Tried<T> = [T, null] | [null, Error]
+
+const tryLoad = async <T>(fn: () => Promise<T> | T): Promise<Tried<T>> => {
+  try { return [await fn(), null] } catch (e) { return [null, e as Error] }
 }
 
 const MAX_TRIES = 3
 
-async function latestGood(store, dir, days) {
-  const skipped = []
-  let firstErr = null
+async function latestGood(store: Store, dir: string, days: DayEntry[]) {
+  const skipped: string[] = []
+  let firstErr: Error | null = null
   for (const { date } of days.slice(0, MAX_TRIES)) {
     const [day, err] = await tryLoad(() => store.getDay(dir, date))
-    if (day) return { day, date, err: null, skipped }
+    if (day) return { day: day as Day, date, err: null, skipped }
     skipped.push(date)
     firstErr ??= err
   }
   return { day: null, date: days[0]?.date, err: firstErr, skipped }
 }
 
-async function loadPanel(store, d) {
+async function loadPanel(store: Store, d: Daily): Promise<Panel> {
   const [days, err] = await tryLoad(() => store.listDays(d.dir))
   if (err) return { d, days: [], day: null, err }
   const { day, err: dayErr } = await latestGood(store, d.dir, days)
   return { d, days, day, err: dayErr }
 }
 
-export async function load(store, rt) {
+export async function load(store: Store, rt: Route): Promise<Vm> {
   const [dailies, err] = await tryLoad(() => store.listDailies())
   if (err) return { rt: { view: 'entry' }, err }
   if (rt.view === 'entry') return { rt, dailies, panels: await Promise.all(dailies.map((d) => loadPanel(store, d))) }
@@ -36,7 +42,8 @@ export async function load(store, rt) {
   if (daysErr) return { rt, d, dir, days: [], err: daysErr }
   if (!days.length) return { rt, d, dir, days }
   if (rt.date === null) return { rt, d, dir, days, ...(await latestGood(store, dir, days)) }
-  if (!days.some((x) => x.date === rt.date)) return { rt, d, dir, days, missing: rt.date }
-  const [day, dayErr] = await tryLoad(() => store.getDay(dir, rt.date))
-  return { rt, d, dir, days, date: rt.date, day, err: dayErr }
+  const date = rt.date
+  if (!days.some((x) => x.date === date)) return { rt, d, dir, days, missing: date }
+  const [day, dayErr] = await tryLoad(() => store.getDay(dir, date))
+  return { rt, d, dir, days, date, day, err: dayErr }
 }

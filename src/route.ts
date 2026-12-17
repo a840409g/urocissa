@@ -1,8 +1,9 @@
-import { isDate, isName } from './rules.js'
+import { isDate, isName } from './data/rules.ts'
+import type { Route } from './types.ts'
 
 const PATH = /^\/([^/]+)(?:\/([^/]+))?\/?$/
 
-export function parseRoute(pathname) {
+export function parseRoute(pathname: string): Route {
   if (pathname === '/') return { view: 'entry' }
   const m = PATH.exec(pathname)
   if (!m) return { view: 'notfound' }
@@ -14,8 +15,7 @@ export function parseRoute(pathname) {
   return { view: 'notfound' }
 }
 
-export function pathOf(r) {
-  if (r.view === 'entry') return '/'
+export function pathOf(r: Route): string {
   if (r.view === 'bm') return `/${r.daily}/bookmarks`
   if (r.view === 'day') return r.date ? `/${r.daily}/${r.date}` : `/${r.daily}`
   return '/'

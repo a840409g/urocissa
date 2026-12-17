@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createStore, memoryStorage as memStorage } from '../assets/store.js'
-import { jsonRes, htmlRes, files, day } from './helpers.js'
+import { createStore, memoryStorage as memStorage } from '../src/data/store.ts'
+import { jsonRes, htmlRes, files, day } from './helpers.ts'
 
 test('listDays 新到舊排序，並丟掉格式壞掉的項目而不是整頁壞掉', async () => {
   const s = createStore({ storage: memStorage(), fetchFn: files({

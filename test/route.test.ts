@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { parseRoute, pathOf } from '../assets/route.js'
+import { parseRoute, pathOf } from '../src/route.ts'
 
 test('入口與各頁路徑能解析，重整直接貼網址才開得到同一頁', () => {
   assert.deepEqual(parseRoute('/'), { view: 'entry' })

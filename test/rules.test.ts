@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { isDate, isName } from '../assets/rules.js'
+import { isDate, isName } from '../src/data/rules.ts'
 
 test('isDate 擋掉月份與日期超出範圍，索引與網址用同一套才不會一邊收一邊拒', () => {
   assert.equal(isDate('2026-12-17'), true)

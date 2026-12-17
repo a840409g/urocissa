@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createStore, memoryStorage } from '../assets/store.js'
-import { load } from '../assets/load.js'
-import { jsonRes, files, day, dailies } from './helpers.js'
+import { createStore, memoryStorage } from '../src/data/store.ts'
+import { load } from '../src/data/load.ts'
+import { jsonRes, files, day, dailies } from './helpers.ts'
 
 const idx = (...dates) => jsonRes({ dates: dates.map((date) => ({ date, count: 1 })) })
 const mk = (map) => createStore({ storage: memoryStorage(), fetchFn: files({ '/data/dailies.json': jsonRes(dailies), ...map }) })
