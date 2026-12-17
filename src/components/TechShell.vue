@@ -15,7 +15,7 @@ defineProps<{ d: Daily }>()
         <RouterLink :to="`/${d.id}/bookmarks`" active-class="" :aria-current="$route.path.endsWith('/bookmarks') ? 'page' : undefined">收藏</RouterLink>
         <span v-if="saveFailed" class="note">這個瀏覽器無法儲存，已讀與收藏不會保留</span>
       </nav>
-      <slot />
+      <main id="main" tabindex="-1"><slot /></main>
     </div>
   </div>
 </template>
