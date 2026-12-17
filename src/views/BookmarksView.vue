@@ -6,12 +6,10 @@ import NotFoundView from './NotFoundView.vue'
 import { useVm } from '../composables/useVm.ts'
 import { saveFailed, store } from '../store.ts'
 import { dowOf, named, SHORT, SITE } from '../text.ts'
-import type { BookmarksVm } from '../types.ts'
 
 const vm = useVm()
 const tick = ref(0)
-const v = computed(() => (vm.value && 'bookmarks' in vm.value ? (vm.value as BookmarksVm) : null))
-const failed = computed(() => vm.value !== null && !v.value && vm.value.rt.view !== 'notfound')
+const v = computed(() => (vm.value?.kind === 'bm' ? vm.value : null))
 const bookmarks = computed(() => {
   void tick.value
   return v.value ? store.listBookmarks(v.value.dir) : []
@@ -26,8 +24,8 @@ function unmark(date: string, id: string) {
 
 <template>
   <template v-if="vm">
-    <NotFoundView v-if="vm.rt.view === 'notfound'" />
-    <template v-else-if="failed">
+    <NotFoundView v-if="vm.kind === 'notfound'" />
+    <template v-else-if="vm.kind !== 'bm'">
       <header class="top"><b>{{ SITE }}</b></header>
       <p class="pn-empty note-pad">讀不到日報清單，請重新整理。</p>
     </template>

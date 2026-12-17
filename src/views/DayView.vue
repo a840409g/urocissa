@@ -7,16 +7,15 @@ import TechShell from '../components/TechShell.vue'
 import NotFoundView from './NotFoundView.vue'
 import { useVm } from '../composables/useVm.ts'
 import { saveFailed, store } from '../store.ts'
-import { dowOf, md, named, SECTION_ORDER, SECTIONS } from '../text.ts'
-import type { DayVm, Item, MarkKind } from '../types.ts'
+import { dowOf, md, named, SECTION_ORDER, SECTIONS, SITE } from '../text.ts'
+import type { Item, MarkKind } from '../types.ts'
 
 const route = useRoute()
 const vm = useVm()
 const filter = ref('all')
 const tick = ref(0)
 
-const v = computed(() => (vm.value && 'd' in vm.value ? (vm.value as DayVm) : null))
-const failed = computed(() => vm.value !== null && !v.value && vm.value.rt.view !== 'notfound')
+const v = computed(() => (vm.value?.kind === 'day' ? vm.value : null))
 const items = computed(() => v.value?.day?.items ?? [])
 const marks = computed(() => {
   void tick.value
@@ -50,9 +49,9 @@ watch(vm, async () => {
 
 <template>
   <template v-if="vm">
-    <NotFoundView v-if="vm.rt.view === 'notfound'" />
-    <template v-else-if="failed">
-      <header class="top"><b>個人日報網</b></header>
+    <NotFoundView v-if="vm.kind === 'notfound'" />
+    <template v-else-if="vm.kind !== 'day'">
+      <header class="top"><b>{{ SITE }}</b></header>
       <p class="pn-empty note-pad">讀不到日報清單，請重新整理。</p>
     </template>
     <TechShell v-else-if="v" :d="v.d">

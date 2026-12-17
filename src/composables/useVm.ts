@@ -1,44 +1,48 @@
-import { shallowRef, watch } from 'vue'
+import { nextTick, shallowRef, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { load } from '../data/load.ts'
 import { parseRoute, pathOf } from '../route.ts'
 import { store } from '../store.ts'
 import { SITE } from '../text.ts'
-import type { DayVm, Vm } from '../types.ts'
+import type { Vm } from '../types.ts'
 
 function titleOf(vm: Vm): string {
-  const name = 'd' in vm ? vm.d.name : ''
-  if (vm.rt.view === 'day' && name) return `${name}${(vm as DayVm).date ? ' ' + (vm as DayVm).date : ''}・${SITE}`
-  if (vm.rt.view === 'bm' && name) return `${name}收藏・${SITE}`
+  if (vm.kind === 'day') return `${vm.d.name}${vm.date ? ' ' + vm.date : ''}・${SITE}`
+  if (vm.kind === 'bm') return `${vm.d.name}收藏・${SITE}`
   return SITE
 }
+
+let booted = false
 
 export function useVm() {
   const route = useRoute()
   const router = useRouter()
   const vm = shallowRef<Vm | null>(null)
-  let token = 0
   let settled: string | null = null
 
-  watch(() => route.path, async (path) => {
+  watch(() => route.path, async (path, _old, onCleanup) => {
     if (path === settled) { settled = null; return }
-    const t = ++token
+    let stale = false
+    onCleanup(() => { stale = true })
     const rt = parseRoute(path)
     let next: Vm
     try {
       next = await load(store, rt)
     } catch (e) {
       console.error(e)
-      next = { rt: { view: 'entry' }, err: e as Error }
+      next = { kind: 'fail', rt: { view: 'entry' }, err: e as Error }
     }
-    if (t !== token) return
+    if (stale) return
     vm.value = next
     document.title = titleOf(next)
-    document.body.dataset.view = next.rt.view === 'day' || next.rt.view === 'bm' ? 'tech' : 'entry'
-    const day = next as DayVm
-    if (rt.view === 'day' && rt.date === null && day.day && day.date && day.skipped?.length) {
-      settled = pathOf({ view: 'day', daily: rt.daily, date: day.date })
-      await router.replace(settled)
+    document.body.dataset.view = next.kind === 'day' || next.kind === 'bm' ? 'tech' : 'entry'
+    if (booted && !route.hash) nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
+    booted = true
+    if (rt.view === 'day' && rt.date === null && next.kind === 'day' && next.day && next.date && next.skipped?.length) {
+      const target = pathOf({ view: 'day', daily: rt.daily, date: next.date })
+      settled = target
+      const failure = await router.replace(target)
+      if (failure) settled = null
     }
   }, { immediate: true })
 

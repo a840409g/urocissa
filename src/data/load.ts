@@ -31,19 +31,19 @@ async function loadPanel(store: Store, d: Daily): Promise<Panel> {
 
 export async function load(store: Store, rt: Route): Promise<Vm> {
   const [dailies, err] = await tryLoad(() => store.listDailies())
-  if (err) return { rt: { view: 'entry' }, err }
-  if (rt.view === 'entry') return { rt, dailies, panels: await Promise.all(dailies.map((d) => loadPanel(store, d))) }
-  if (rt.view === 'notfound') return { rt, dailies }
+  if (err) return { kind: 'fail', rt: { view: 'entry' }, err }
+  if (rt.view === 'entry') return { kind: 'entry', rt, dailies, panels: await Promise.all(dailies.map((d) => loadPanel(store, d))) }
+  if (rt.view === 'notfound') return { kind: 'notfound', rt, dailies }
   const d = dailies.find((x) => x.id === rt.daily)
-  if (!d || d.theme !== 'tech') return { rt: { view: 'notfound' }, dailies }
+  if (!d || d.theme !== 'tech') return { kind: 'notfound', rt: { view: 'notfound' }, dailies }
   const dir = d.dir
   const [days, daysErr] = await tryLoad(() => store.listDays(dir))
-  if (rt.view === 'bm') return { rt, d, dir, days: days ?? [], daysErr, bookmarks: store.listBookmarks(dir) }
-  if (daysErr) return { rt, d, dir, days: [], err: daysErr }
-  if (!days.length) return { rt, d, dir, days }
-  if (rt.date === null) return { rt, d, dir, days, ...(await latestGood(store, dir, days)) }
+  if (rt.view === 'bm') return { kind: 'bm', rt, d, dir, days: days ?? [], daysErr, bookmarks: store.listBookmarks(dir) }
+  if (daysErr) return { kind: 'day', rt, d, dir, days: [], err: daysErr }
+  if (!days.length) return { kind: 'day', rt, d, dir, days }
+  if (rt.date === null) return { kind: 'day', rt, d, dir, days, ...(await latestGood(store, dir, days)) }
   const date = rt.date
-  if (!days.some((x) => x.date === date)) return { rt, d, dir, days, missing: date }
+  if (!days.some((x) => x.date === date)) return { kind: 'day', rt, d, dir, days, missing: date }
   const [day, dayErr] = await tryLoad(() => store.getDay(dir, date))
-  return { rt, d, dir, days, date, day, err: dayErr }
+  return { kind: 'day', rt, d, dir, days, date, day, err: dayErr }
 }

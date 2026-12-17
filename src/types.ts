@@ -40,11 +40,12 @@ export type MarkKind = keyof Marks
 
 export interface Panel { d: Daily; days: DayEntry[]; day: Day | null; err: Error | null }
 
-export interface Fail { rt: Route; err: Error }
-export interface EntryVm { rt: Route; dailies: Daily[]; panels: Panel[] }
-export interface NotFoundVm { rt: Route; dailies: Daily[] }
-export interface BookmarksVm { rt: Route; d: Daily; dir: string; days: DayEntry[]; daysErr: Error | null; bookmarks: Bookmark[] }
+export interface Fail { kind: 'fail'; rt: Route; err: Error }
+export interface EntryVm { kind: 'entry'; rt: Route; dailies: Daily[]; panels: Panel[] }
+export interface NotFoundVm { kind: 'notfound'; rt: Route; dailies: Daily[] }
+export interface BookmarksVm { kind: 'bm'; rt: Route; d: Daily; dir: string; days: DayEntry[]; daysErr: Error | null; bookmarks: Bookmark[] }
 export interface DayVm {
+  kind: 'day'
   rt: Route
   d: Daily
   dir: string
