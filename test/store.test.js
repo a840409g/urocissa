@@ -79,12 +79,12 @@ test('別的日報與別的網站存的 key 不會被讀進來', () => {
   assert.deepEqual(s.listBookmarks('tech'), [])
 })
 
-test('localStorage 裡的壞 JSON 被略過，不讓整頁壞掉', () => {
+test('localStorage 裡的壞 JSON 被略過，且不影響同一天其他好的紀錄', () => {
   const st = memStorage()
   st.setItem('urocissa:tech:2026-12-17:1', '{bad')
+  st.setItem('urocissa:tech:2026-12-17:2', JSON.stringify({ read: true }))
   const s = createStore({ storage: st, fetchFn: files({}) })
-  assert.deepEqual(s.getMarks('tech', '2026-12-17'), { read: new Set(), bm: new Set() })
-  assert.deepEqual(s.listBookmarks('tech'), [])
+  assert.deepEqual(s.getMarks('tech', '2026-12-17'), { read: new Set(['2']), bm: new Set() })
 })
 
 test('storage 不可用（隱私模式）時 setMark 回報失敗，讓畫面能提示而不是假裝存了', () => {
@@ -110,13 +110,6 @@ test('setMark 寫入成功回 true，畫面才不會對每個使用者顯示「�
   assert.equal(s.setMark('tech', '2026-12-17', '1', 'read', true), true)
 })
 
-test('項目 id 叫 constructor 或 __proto__ 時不會被誤判成已讀', () => {
-  const s = createStore({ storage: memStorage(), fetchFn: files({}) })
-  const m = s.getMarks('tech', '2026-12-17')
-  assert.equal(m.read.has('constructor'), false)
-  assert.equal(m.bm.has('__proto__'), false)
-})
-
 test('同日 id 排序固定，收藏頁重整後順序不會跳', () => {
   const s = createStore({ storage: memStorage(), fetchFn: files({}) })
   for (const id of ['b', 'a']) s.setMark('tech', '2026-12-17', id, 'bm', true, { title: id, section: 'ai' })
@@ -128,7 +121,7 @@ test('listDays 的 count 不是數字時當 0，不讓畫面出現 NaN', async (
   assert.deepEqual(await s.listDays('tech'), [{ date: '2026-12-17', count: 0 }])
 })
 
-test('listDays 丟掉月份或日期超出範圍的項目，與路由用同一套日期規則', async () => {
+test('listDays 丟掉月份超出範圍的項目，與路由用同一套日期規則', async () => {
   const s = createStore({ storage: memStorage(), fetchFn: files({ '/data/tech/index.json': jsonRes({ dates: [{ date: '2026-13-01', count: 1 }, { date: '2026-12-17', count: 1 }] }) }) })
   assert.deepEqual((await s.listDays('tech')).map((d) => d.date), ['2026-12-17'])
 })

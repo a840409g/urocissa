@@ -1,12 +1,13 @@
-import { isDate } from './date.js'
+import { isDate, isName } from './rules.js'
 
-const PATH = /^\/([a-z][a-z0-9-]*)(?:\/([^/]+))?\/?$/
+const PATH = /^\/([^/]+)(?:\/([^/]+))?\/?$/
 
 export function parseRoute(pathname) {
   if (pathname === '/') return { view: 'entry' }
   const m = PATH.exec(pathname)
   if (!m) return { view: 'notfound' }
   const [, daily, rest] = m
+  if (!isName(daily)) return { view: 'notfound' }
   if (rest === undefined) return { view: 'day', daily, date: null }
   if (rest === 'bookmarks') return { view: 'bm', daily }
   if (isDate(rest)) return { view: 'day', daily, date: rest }

@@ -1,9 +1,7 @@
-import { isDate } from './date.js'
+import { isDate, isName } from './rules.js'
 
 const PREFIX = 'urocissa'
 const KINDS = ['read', 'bm']
-const NAME = /^[a-z][a-z0-9-]*$/
-const isName = (v) => typeof v === 'string' && NAME.test(v)
 const DEFAULT_ICON = ['M5 7l5 5-5 5', 'M13 17h6']
 
 export function memoryStorage() {
