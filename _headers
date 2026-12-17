@@ -1,0 +1,5 @@
+/data/dailies.json
+  Cache-Control: public, max-age=300
+
+/data/*/index.json
+  Cache-Control: public, max-age=60
