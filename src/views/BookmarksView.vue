@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 import ArchiveList from '../components/ArchiveList.vue'
+import FailView from '../components/FailView.vue'
 import TechShell from '../components/TechShell.vue'
 import NotFoundView from './NotFoundView.vue'
 import { useVm } from '../composables/useVm.ts'
 import { saveFailed, store } from '../store.ts'
-import { dowOf, named, SHORT, SITE } from '../text.ts'
+import { dowOf, named, SHORT } from '../text.ts'
 
 const vm = useVm()
 const tick = ref(0)
@@ -25,10 +26,7 @@ function unmark(date: string, id: string) {
 <template>
   <template v-if="vm">
     <NotFoundView v-if="vm.kind === 'notfound'" />
-    <template v-else-if="vm.kind !== 'bm'">
-      <header class="top"><b>{{ SITE }}</b></header>
-      <p class="pn-empty note-pad">讀不到日報清單，請重新整理。</p>
-    </template>
+    <FailView v-else-if="vm.kind !== 'bm'" />
     <TechShell v-else-if="v" :d="v.d">
       <div class="card"><span class="lab mono">$ cat bookmarks.md</span><h1>收藏（{{ bookmarks.length }} 則）</h1></div>
       <div v-if="bookmarks.length" class="card">

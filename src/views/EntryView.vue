@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import PanelCard from '../components/PanelCard.vue'
+import FailView from '../components/FailView.vue'
 import NotFoundView from './NotFoundView.vue'
 import { useVm } from '../composables/useVm.ts'
 import { dowOf, md, SITE } from '../text.ts'
@@ -12,10 +13,7 @@ const latest = computed(() => entry.value?.panels.map((p) => p.day?.date).filter
 
 <template>
   <template v-if="vm">
-    <template v-if="vm.kind === 'fail'">
-      <header class="top"><b>{{ SITE }}</b></header>
-      <p class="pn-empty note-pad">讀不到日報清單，請重新整理。</p>
-    </template>
+    <FailView v-if="vm.kind === 'fail'" />
     <NotFoundView v-else-if="vm.kind === 'notfound'" />
     <template v-else-if="entry">
       <header class="top"><b>{{ SITE }}</b><span class="meta">{{ latest ? `${md(latest)} ${dowOf(latest)}` : '' }}</span></header>

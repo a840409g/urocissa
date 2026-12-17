@@ -9,7 +9,7 @@ const empty = computed(() => (props.panel.err ? '讀不到日報，稍後重新�
 </script>
 
 <template>
-  <RouterLink :to="`/${panel.d.id}`" class="pn" :class="`th-${panel.d.theme}`" :aria-labelledby="`${panel.d.id}-name`" :aria-describedby="`${panel.d.id}-body`">
+  <RouterLink :to="`/${panel.d.id}`" class="pn" :class="`th-${panel.d.theme}`" :aria-labelledby="`${panel.d.id}-name ${panel.d.id}-tag`" :aria-describedby="`${panel.d.id}-body`">
     <div class="pn-head">
       <div class="ico">
         <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="panel.d.icon[0]" /><path :d="panel.d.icon[1]" /></svg>
@@ -17,7 +17,7 @@ const empty = computed(() => (props.panel.err ? '讀不到日報，稍後重新�
       <div>
         <span :id="`${panel.d.id}-name`" class="pn-name name">{{ panel.d.name }}</span>
         <span class="pn-kick">{{ panel.d.kicker ?? '' }}<template v-if="panel.day">　{{ rows.length }} 則</template></span>
-        <span v-if="panel.day?.sample" class="tag-sample">範例資料</span>
+        <span v-if="panel.day?.sample" :id="`${panel.d.id}-tag`" class="tag-sample">範例資料</span>
       </div>
     </div>
     <div :id="`${panel.d.id}-body`" class="pn-body">

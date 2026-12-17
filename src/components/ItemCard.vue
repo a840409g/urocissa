@@ -7,7 +7,7 @@ defineEmits<{ mark: [kind: MarkKind] }>()
 </script>
 
 <template>
-  <article class="it" :class="{ done: read }" :id="`i-${item.id}`">
+  <article class="it" :class="{ done: read }" :id="`i-${item.id}`" tabindex="-1">
     <h3>{{ item.title }}</h3>
     <p class="s">{{ item.summary }}</p>
     <p v-if="item.counter" class="c"><b>反方　</b>{{ item.counter }}</p>

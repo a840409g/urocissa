@@ -2,12 +2,13 @@
 import { computed, nextTick, ref, watch } from 'vue'
 import { useRoute } from 'vue-router'
 import ArchiveList from '../components/ArchiveList.vue'
+import FailView from '../components/FailView.vue'
 import ItemCard from '../components/ItemCard.vue'
 import TechShell from '../components/TechShell.vue'
 import NotFoundView from './NotFoundView.vue'
 import { useVm } from '../composables/useVm.ts'
 import { saveFailed, store } from '../store.ts'
-import { dowOf, md, named, SECTION_ORDER, SECTIONS, SITE } from '../text.ts'
+import { dowOf, md, named, SECTION_ORDER, SECTIONS } from '../text.ts'
 import type { Item, MarkKind } from '../types.ts'
 
 const route = useRoute()
@@ -43,17 +44,17 @@ function toggle(item: Item, kind: MarkKind) {
 watch(() => route.path, () => { filter.value = 'all' })
 watch(vm, async () => {
   await nextTick()
-  if (route.hash.startsWith('#i-')) document.getElementById(route.hash.slice(1))?.scrollIntoView()
+  if (!route.hash.startsWith('#i-')) return
+  const target = document.getElementById(route.hash.slice(1))
+  target?.scrollIntoView()
+  target?.focus({ preventScroll: true })
 })
 </script>
 
 <template>
   <template v-if="vm">
     <NotFoundView v-if="vm.kind === 'notfound'" />
-    <template v-else-if="vm.kind !== 'day'">
-      <header class="top"><b>{{ SITE }}</b></header>
-      <p class="pn-empty note-pad">讀不到日報清單，請重新整理。</p>
-    </template>
+    <FailView v-else-if="vm.kind !== 'day'" />
     <TechShell v-else-if="v" :d="v.d">
       <p v-if="v.err" class="empty">讀不到日報，請重新整理。</p>
       <div v-else-if="!v.days.length" class="card"><h1>$ cat today.md</h1><p class="empty">還沒有日報。每日排程寫入後會顯示在這裡。</p></div>
