@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "test": "node --test test/"
+    "e2e": "node e2e/smoke.mjs",
+    "test": "node --test \"test/*.test.js\""
   }
 }
