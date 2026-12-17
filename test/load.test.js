@@ -65,3 +65,45 @@ test('收藏頁讀不到日期索引時仍列出收藏，並帶出錯誤讓畫�
   assert.equal(vm.bookmarks.length, 1)
   assert.ok(vm.daysErr)
 })
+
+test('登記檔讀不到時，任何網址都退回入口頁的錯誤畫面，不帶著缺少日報資料的 vm 去畫日報頁', async () => {
+  const s = createStore({ storage: memoryStorage(), fetchFn: files({}) })
+  for (const rt of [{ view: 'day', daily: 'tech', date: null }, { view: 'bm', daily: 'tech' }]) {
+    const vm = await load(s, rt)
+    assert.equal(vm.rt.view, 'entry')
+    assert.ok(vm.err)
+  }
+})
+
+test('所有日期的檔都壞掉時回報錯誤，不回沒有內容的成功', async () => {
+  const map = { '/data/tech/index.json': idx('2026-12-17', '2026-12-16') }
+  const day1 = await load(mk(map), { view: 'day', daily: 'tech', date: null })
+  assert.ok(day1.err)
+  assert.equal(day1.day, null)
+  assert.ok((await load(mk(map), { view: 'entry' })).panels[0].err)
+})
+
+test('往回找好的一天最多試 3 份，索引被灌爆時不會連發幾百個請求', async () => {
+  const dates = ['2026-12-17', '2026-12-16', '2026-12-15', '2026-12-14', '2026-12-11']
+  const map = { '/data/dailies.json': jsonRes(dailies), '/data/tech/index.json': idx(...dates), '/data/tech/2026-12-11.json': jsonRes(day('2026-12-11')) }
+  let calls = 0
+  const s = createStore({ storage: memoryStorage(), fetchFn: async (u) => { calls++; return files(map)(u) } })
+  const vm = await load(s, { view: 'day', daily: 'tech', date: null })
+  assert.ok(vm.err)
+  assert.ok(calls <= 2 + 3, `請求數 ${calls}`)
+})
+
+test('退回前一份時標出被跳過的日期，網站不會默默顯示舊內容', async () => {
+  const vm = await load(mk({ '/data/tech/index.json': idx('2026-12-17', '2026-12-16'), '/data/tech/2026-12-16.json': jsonRes(day('2026-12-16')) }), { view: 'day', daily: 'tech', date: null })
+  assert.deepEqual(vm.skipped, ['2026-12-17'])
+})
+
+test('沒有跳過任何一天時 skipped 是空的，畫面不會誤報', async () => {
+  const vm = await load(mk({ '/data/tech/index.json': idx('2026-12-17'), '/data/tech/2026-12-17.json': jsonRes(day('2026-12-17')) }), { view: 'day', daily: 'tech', date: null })
+  assert.deepEqual(vm.skipped, [])
+})
+
+test('日報頁讀不到日期索引時回報錯誤，不顯示成「還沒有日報」', async () => {
+  const vm = await load(mk({}), { view: 'day', daily: 'tech', date: '2026-12-17' })
+  assert.ok(vm.err)
+})

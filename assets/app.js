@@ -1,6 +1,7 @@
 import { createStore } from './store.js'
 import { parseRoute, pathOf } from './route.js'
 import { load } from './load.js'
+import { esc, safeUrl } from './html.js'
 
 const SECTIONS = { ai: 'AI 工具與平台更新', agent: 'Agent 開發實務', arch: '架構與系統設計', sec: '安全公告', radar: '新技術雷達' }
 const SECTION_ORDER = Object.keys(SECTIONS)
@@ -8,10 +9,9 @@ const SHORT = { ai: 'AI 工具', agent: 'Agent', arch: '架構', sec: '安全', 
 const DOW = '日一二三四五六'
 const SITE = '個人日報網'
 
-const esc = (v) => String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]))
-const safeUrl = (u) => (typeof u === 'string' && /^https:\/\//i.test(u) ? u : '#')
 const md = (date) => { const [, m, d] = date.split('-'); return `${Number(m)}/${Number(d)}` }
 const dowOf = (date) => '週' + DOW[new Date(`${date}T00:00:00`).getDay()]
+const named = (map, key) => (Object.hasOwn(map, key) ? map[key] : key)
 const sectionRank = (s) => (SECTION_ORDER.includes(s) ? SECTION_ORDER.indexOf(s) : SECTION_ORDER.length)
 const bySection = (items) => [...items].sort((a, b) => sectionRank(a.section) - sectionRank(b.section))
 
@@ -25,12 +25,12 @@ const top = (extra = '') => `<header class="top"><b>${SITE}</b>${extra}</header>
 const message = (text) => `${top()}<p class="pn-empty note-pad">${text}</p>`
 
 function panelHtml({ d, day, err }) {
-  const items = day ? bySection(day.items).map((i) => [SHORT[i.section] || i.section, i.title]) : []
+  const items = day ? bySection(day.items).map((i) => [named(SHORT, i.section), i.title]) : []
   const lis = items.map(([t, s]) => `<li><small>${esc(t)}　</small>${esc(s)}</li>`).join('')
   const empty = err ? '讀不到日報，稍後重新整理看看。' : '還沒有日報。每日排程寫入後，這裡會列出當天的每一則。'
   const more = day ? `<span class="more">${md(day.date)} ${dowOf(day.date)}　進入全部 ${items.length} 則 →</span>` : ''
   return link(pathOf({ view: 'day', daily: d.id, date: null }), `pn th-${esc(d.theme)}`, ` aria-label="${esc(d.name)}"`,
-    `<div class="pn-head"><div class="ico">${svg(...d.icon)}</div><div><span class="pn-name name">${esc(d.name)}</span><span class="pn-kick">${esc(d.kicker ?? '')}${day ? `　${items.length} 則` : ''}</span></div></div>` +
+    `<div class="pn-head"><div class="ico">${svg(...d.icon)}</div><div><span class="pn-name name">${esc(d.name)}</span><span class="pn-kick">${esc(d.kicker ?? '')}${day ? `　${items.length} 則` : ''}</span>${day?.sample ? '<span class="tag-sample">範例資料</span>' : ''}</div></div>` +
     `<div class="pn-body"><span class="lab">今天有什麼</span>${lis ? `<ul>${lis}</ul>` : `<p class="pn-empty">${esc(empty)}</p>`}${more}</div>`)
 }
 
@@ -74,6 +74,7 @@ function viewDay(vm) {
   if (!vm.days.length) return shell(`${head}<div class="card"><h1>$ cat today.md</h1><p class="empty">還沒有日報。每日排程寫入後會顯示在這裡。</p></div>`)
   if (vm.missing) return shell(`${head}<div class="card"><h1>$ cat ${esc(vm.missing)}.md</h1><p class="empty">沒有這一天的日報。平日才會產出，週末與假日沒有。</p></div>${archiveHtml(vm, '')}`)
   const { day, date } = vm
+  const stale = vm.skipped?.length ? `<p class="note">${esc(vm.skipped.map(md).join('、'))} 的日報讀不到，目前顯示的是 ${esc(md(date))}。</p>` : ''
   const items = day.items
   const marks = store.getMarks(vm.dir, date)
   const pick = items.find((i) => i.id === day.pick)
@@ -81,13 +82,13 @@ function viewDay(vm) {
   const present = [...SECTION_ORDER.filter((s) => seen.has(s)), ...[...seen].filter((s) => !SECTION_ORDER.includes(s))]
   const filter = present.includes(S.filter) ? S.filter : 'all'
   const unread = items.filter((i) => !marks.read.has(i.id)).length
-  const label = (s) => SECTIONS[s] ?? s
+  const label = (s) => named(SECTIONS, s)
   const chips = ['all', ...present].map((s) => `<button type="button" aria-pressed="${filter === s}" data-act="filter" data-sec="${esc(s)}">${s === 'all' ? '全部' : esc(label(s))}</button>`).join('')
   const cards = present.filter((s) => filter === 'all' || filter === s).map((s) => {
     const list = items.filter((i) => i.section === s)
     return `<section class="card sec"><h2>${esc(label(s))}${s === 'radar' ? '<span class="wk">週一</span>' : ''}<span class="n">${list.length} 則</span></h2>${list.map((i) => itemHtml(i, marks)).join('')}</section>`
   }).join('')
-  return shell(`${head}<header class="hd"><div class="card c1"><span class="lab mono">${esc(date)} ${dowOf(date)}</span><h1>$ cat ${esc(date)}.md</h1>` +
+  return shell(`${head}${stale}<header class="hd"><div class="card c1"><span class="lab mono">${esc(date)} ${dowOf(date)}</span><h1>$ cat ${esc(date)}.md</h1>` +
     `<p class="sum mono dim">${items.length} 則・未讀 ${unread} 則</p>${day.sample ? '<p><span class="tag-sample">範例資料</span></p>' : ''}</div>` +
     (pick ? `<section class="card c2" aria-labelledby="pk"><span class="lab mono">今日一篇</span><h2 class="pk" id="pk">${esc(pick.title)}</h2><p class="sum">${esc(pick.summary)}</p></section>` : '') + '</header>' +
     `<section class="chips" aria-label="篩選分區"><span class="mono dim chips-label">只看</span>${chips}</section>` +
@@ -96,7 +97,7 @@ function viewDay(vm) {
 
 function viewBookmarks(vm) {
   const rows = vm.bookmarks.map((b) =>
-    `<article class="it bm-it"><span class="dt">${esc(b.date)} ${dowOf(b.date)}・${esc(SHORT[b.section] || b.section)}</span>` +
+    `<article class="it bm-it"><span class="dt">${esc(b.date)} ${dowOf(b.date)}・${esc(named(SHORT, b.section))}</span>` +
     `<h3>${link(`${pathOf({ view: 'day', daily: vm.d.id, date: b.date })}#i-${b.id}`, '', '', esc(b.title))}</h3>` +
     `<div class="row"><button type="button" aria-pressed="true" data-fk="bm-${esc(b.date)}-${esc(b.id)}" data-act="unmark" data-date="${esc(b.date)}" data-id="${esc(b.id)}">[x] 已收藏</button></div></article>`).join('')
   const archiveErr = vm.daysErr ? '<p class="note">日期清單讀不到，收藏仍可使用。</p>' : ''
@@ -140,6 +141,7 @@ async function show({ resetScroll = false } = {}) {
   }
   if (token !== navToken) return
   S.vm = vm
+  if (vm.rt.view === 'day' && vm.rt.date === null && vm.date) history.replaceState(null, '', pathOf({ view: 'day', daily: vm.rt.daily, date: vm.date }))
   render()
   if (resetScroll) window.scrollTo(0, 0)
   if (location.hash.startsWith('#i-')) document.getElementById(location.hash.slice(1))?.scrollIntoView()
