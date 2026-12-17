@@ -1,8 +1,30 @@
-const DATE = /^\d{4}-\d{2}-\d{2}$/
+import { isDate } from './date.js'
+
 const PREFIX = 'urocissa'
 const KINDS = ['read', 'bm']
+const NAME = /^[a-z][a-z0-9-]*$/
+const isName = (v) => typeof v === 'string' && NAME.test(v)
+const DEFAULT_ICON = ['M5 7l5 5-5 5', 'M13 17h6']
 
-const isDate = (v) => typeof v === 'string' && DATE.test(v)
+export function memoryStorage() {
+  const m = new Map()
+  return {
+    get length() { return m.size },
+    key: (i) => [...m.keys()][i] ?? null,
+    getItem: (k) => (m.has(k) ? m.get(k) : null),
+    setItem: (k, v) => void m.set(k, String(v)),
+    removeItem: (k) => void m.delete(k),
+  }
+}
+
+// 隱私模式下取 localStorage 會丟例外，這時改用記憶體並標明不會保留
+function browserStorage() {
+  try {
+    return globalThis.localStorage ?? null
+  } catch {
+    return null
+  }
+}
 
 async function fetchJson(fetchFn, url) {
   const res = await fetchFn(url)
@@ -15,12 +37,17 @@ async function fetchJson(fetchFn, url) {
   }
 }
 
-export function createStore({ fetchFn = (...a) => fetch(...a), storage, base = '/data' }) {
+const validItem = (i) => i && typeof i === 'object' && typeof i.id === 'string' && typeof i.title === 'string' && typeof i.section === 'string'
+const validIcon = (v) => Array.isArray(v) && v.length === 2 && v.every((p) => typeof p === 'string')
+
+export function createStore({ fetchFn = (...a) => fetch(...a), storage = browserStorage(), base = '/data' } = {}) {
+  const persistent = storage !== null
+  const store = storage ?? memoryStorage()
   const markKey = (daily, date, id) => `${PREFIX}:${daily}:${date}:${id}`
 
   const readMark = (key) => {
     try {
-      const v = JSON.parse(storage.getItem(key))
+      const v = JSON.parse(store.getItem(key))
       return v && typeof v === 'object' ? v : null
     } catch {
       return null
@@ -29,8 +56,8 @@ export function createStore({ fetchFn = (...a) => fetch(...a), storage, base = '
 
   const eachMark = (daily, fn) => {
     const head = `${PREFIX}:${daily}:`
-    for (let i = 0; i < storage.length; i++) {
-      const key = storage.key(i)
+    for (let i = 0; i < store.length; i++) {
+      const key = store.key(i)
       if (!key || !key.startsWith(head)) continue
       const [date, ...idParts] = key.slice(head.length).split(':')
       const v = readMark(key)
@@ -39,10 +66,14 @@ export function createStore({ fetchFn = (...a) => fetch(...a), storage, base = '
   }
 
   return {
+    persistent,
+
     async listDailies() {
       const reg = await fetchJson(fetchFn, `${base}/dailies.json`)
       if (!reg || !Array.isArray(reg.dailies)) throw new Error('dailies.json 格式不對')
-      return reg.dailies.filter((d) => d && typeof d.id === 'string' && typeof d.name === 'string')
+      return reg.dailies
+        .filter((d) => d && isName(d.id) && typeof d.name === 'string' && (d.dir === undefined || isName(d.dir)))
+        .map((d) => ({ ...d, dir: d.dir ?? d.id, icon: validIcon(d.icon) ? d.icon : DEFAULT_ICON }))
     },
 
     async listDays(daily) {
@@ -57,26 +88,26 @@ export function createStore({ fetchFn = (...a) => fetch(...a), storage, base = '
     async getDay(daily, date) {
       const d = await fetchJson(fetchFn, `${base}/${daily}/${date}.json`)
       if (!d || d.date !== date || !Array.isArray(d.items)) throw new Error(`${date} 的日報格式不對`)
-      return d
+      return { ...d, items: d.items.filter(validItem) }
     },
 
     getMarks(daily, date) {
-      const out = { read: {}, bm: {} }
+      const out = { read: new Set(), bm: new Set() }
       eachMark(daily, (d, id, v) => {
         if (d !== date) return
-        for (const k of KINDS) if (v[k]) out[k][id] = true
+        for (const k of KINDS) if (v[k]) out[k].add(id)
       })
       return out
     },
 
-    // 回傳 false 代表沒存成功（隱私模式或容量滿），畫面要提示而不是假裝存了
+    // 回傳 false 代表沒存成功（容量滿或被禁止），畫面要提示而不是假裝存了
     setMark(daily, date, id, kind, value, snapshot = {}) {
       const key = markKey(daily, date, id)
       const prev = readMark(key) || {}
       const next = { ...prev, [kind]: value, ...(kind === 'bm' && value ? { title: snapshot.title, section: snapshot.section } : {}) }
       try {
-        if (KINDS.some((k) => next[k])) storage.setItem(key, JSON.stringify(next))
-        else storage.removeItem(key)
+        if (KINDS.some((k) => next[k])) store.setItem(key, JSON.stringify(next))
+        else store.removeItem(key)
         return true
       } catch {
         return false

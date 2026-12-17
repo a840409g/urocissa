@@ -1,4 +1,5 @@
-const DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/
+import { isDate } from './date.js'
+
 const PATH = /^\/([a-z][a-z0-9-]*)(?:\/([^/]+))?\/?$/
 
 export function parseRoute(pathname) {
@@ -8,7 +9,7 @@ export function parseRoute(pathname) {
   const [, daily, rest] = m
   if (rest === undefined) return { view: 'day', daily, date: null }
   if (rest === 'bookmarks') return { view: 'bm', daily }
-  if (DATE.test(rest)) return { view: 'day', daily, date: rest }
+  if (isDate(rest)) return { view: 'day', daily, date: rest }
   return { view: 'notfound' }
 }
 

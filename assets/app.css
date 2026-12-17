@@ -91,3 +91,6 @@ a.pn:hover .pn-name{text-decoration:underline}
 .pn-body .more{margin-top:4px}
 .bm-it h3 a{text-decoration:underline;text-decoration-color:var(--t-line);text-underline-offset:4px}
 .bm-it h3 a:hover{text-decoration-color:var(--t-green)}
+.note-pad{padding:36px 28px}
+.tk .dim{font-size:14px;color:var(--t-mute)}
+.chips-label{margin-right:6px}

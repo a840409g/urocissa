@@ -1,24 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { createStore } from '../assets/store.js'
-
-const memStorage = () => {
-  const m = new Map()
-  return {
-    get length() { return m.size },
-    key: (i) => [...m.keys()][i] ?? null,
-    getItem: (k) => (m.has(k) ? m.get(k) : null),
-    setItem: (k, v) => void m.set(k, String(v)),
-    removeItem: (k) => void m.delete(k),
-  }
-}
-
-const jsonRes = (body, ok = true) => ({ ok, status: ok ? 200 : 404, headers: { get: () => 'application/json' }, json: async () => body })
-const htmlRes = () => ({ ok: true, status: 200, headers: { get: () => 'text/html' }, json: async () => { throw new SyntaxError('not json') } })
-
-const files = (map) => async (url) => (url in map ? map[url] : { ok: false, status: 404, headers: { get: () => 'text/plain' }, json: async () => { throw new Error('404') } })
-
-const day = (date, ids = ['1']) => ({ daily: 'tech', date, title: date, items: ids.map((id) => ({ id, section: 'ai', title: 't' + id, summary: 's', url: 'https://x.example/' + id, source: 'x' })) })
+import { createStore, memoryStorage as memStorage } from '../assets/store.js'
+import { jsonRes, htmlRes, files, day } from './helpers.js'
 
 test('listDays 新到舊排序，並丟掉格式壞掉的項目而不是整頁壞掉', async () => {
   const s = createStore({ storage: memStorage(), fetchFn: files({
@@ -57,8 +40,8 @@ test('已讀與收藏寫入後能讀回，且不同日期互不影響', () => {
   s.setMark('tech', '2026-12-17', '1', 'read', true)
   s.setMark('tech', '2026-12-17', '2', 'bm', true, { title: 'T2', section: 'ai' })
   s.setMark('tech', '2026-12-16', '1', 'bm', true, { title: 'T1', section: 'agent' })
-  assert.deepEqual(s.getMarks('tech', '2026-12-17'), { read: { 1: true }, bm: { 2: true } })
-  assert.deepEqual(s.getMarks('tech', '2026-12-16'), { read: {}, bm: { 1: true } })
+  assert.deepEqual(s.getMarks('tech', '2026-12-17'), { read: new Set(['1']), bm: new Set(['2']) })
+  assert.deepEqual(s.getMarks('tech', '2026-12-16'), { read: new Set(), bm: new Set(['1']) })
 })
 
 test('取消標記後，兩種標記都沒了就不留殘資料', () => {
@@ -74,7 +57,7 @@ test('取消已讀不會把同一則的收藏一起洗掉', () => {
   s.setMark('tech', '2026-12-17', '1', 'bm', true, { title: 'T', section: 'ai' })
   s.setMark('tech', '2026-12-17', '1', 'read', true)
   s.setMark('tech', '2026-12-17', '1', 'read', false)
-  assert.deepEqual(s.getMarks('tech', '2026-12-17').bm, { 1: true })
+  assert.deepEqual(s.getMarks('tech', '2026-12-17').bm, new Set(['1']))
 })
 
 test('listBookmarks 跨日期、新到舊，帶標題快照所以不必讀每一天的檔', () => {
@@ -91,7 +74,7 @@ test('listBookmarks 跨日期、新到舊，帶標題快照所以不必讀每一
 test('別的日報與別的網站存的 key 不會被讀進來', () => {
   const st = memStorage()
   st.setItem('other:tech:2026-12-17:1', JSON.stringify({ bm: true, title: 'x', section: 'ai' }))
-  st.setItem('urocissa:finance:2026-12-17:1', JSON.stringify({ bm: true, title: 'y', section: 'ai' }))
+  st.setItem('urocissa:news:2026-12-17:1', JSON.stringify({ bm: true, title: 'y', section: 'ai' }))
   const s = createStore({ storage: st, fetchFn: files({}) })
   assert.deepEqual(s.listBookmarks('tech'), [])
 })
@@ -100,7 +83,7 @@ test('localStorage 裡的壞 JSON 被略過，不讓整頁壞掉', () => {
   const st = memStorage()
   st.setItem('urocissa:tech:2026-12-17:1', '{bad')
   const s = createStore({ storage: st, fetchFn: files({}) })
-  assert.deepEqual(s.getMarks('tech', '2026-12-17'), { read: {}, bm: {} })
+  assert.deepEqual(s.getMarks('tech', '2026-12-17'), { read: new Set(), bm: new Set() })
   assert.deepEqual(s.listBookmarks('tech'), [])
 })
 
@@ -120,4 +103,63 @@ test('listDailies 讀登記檔，缺 id 或 name 的項目被丟掉，頁面不�
 test('listDailies 讀不到登記檔時回報錯誤，不回空陣列假裝一個日報都沒有', async () => {
   const s = createStore({ storage: memStorage(), fetchFn: files({}) })
   await assert.rejects(() => s.listDailies(), /dailies\.json.*404/)
+})
+
+test('setMark 寫入成功回 true，畫面才不會對每個使用者顯示「無法儲存」', () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({}) })
+  assert.equal(s.setMark('tech', '2026-12-17', '1', 'read', true), true)
+})
+
+test('項目 id 叫 constructor 或 __proto__ 時不會被誤判成已讀', () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({}) })
+  const m = s.getMarks('tech', '2026-12-17')
+  assert.equal(m.read.has('constructor'), false)
+  assert.equal(m.bm.has('__proto__'), false)
+})
+
+test('同日 id 排序固定，收藏頁重整後順序不會跳', () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({}) })
+  for (const id of ['b', 'a']) s.setMark('tech', '2026-12-17', id, 'bm', true, { title: id, section: 'ai' })
+  assert.deepEqual(s.listBookmarks('tech').map((b) => b.id), ['a', 'b'])
+})
+
+test('listDays 的 count 不是數字時當 0，不讓畫面出現 NaN', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({ '/data/tech/index.json': jsonRes({ dates: [{ date: '2026-12-17', count: 'x' }] }) }) })
+  assert.deepEqual(await s.listDays('tech'), [{ date: '2026-12-17', count: 0 }])
+})
+
+test('listDays 丟掉月份或日期超出範圍的項目，與路由用同一套日期規則', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({ '/data/tech/index.json': jsonRes({ dates: [{ date: '2026-13-01', count: 1 }, { date: '2026-12-17', count: 1 }] }) }) })
+  assert.deepEqual((await s.listDays('tech')).map((d) => d.date), ['2026-12-17'])
+})
+
+test('getDay 丟掉格式壞的項目，一則壞掉不拖垮整天', async () => {
+  const d = day('2026-12-17', ['1'])
+  d.items.push(null, { id: 2, title: 't' }, { id: '3' })
+  const s = createStore({ storage: memStorage(), fetchFn: files({ '/data/tech/2026-12-17.json': jsonRes(d) }) })
+  assert.deepEqual((await s.getDay('tech', '2026-12-17')).items.map((i) => i.id), ['1'])
+})
+
+test('listDailies 擋掉 id 或 dir 不合規則的項目，避免組出指向外站的連結', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({ '/data/dailies.json': jsonRes({ dailies: [
+    { id: 'tech', name: 'T' }, { id: '/evil.com', name: 'E' }, { id: 'ok', name: 'O', dir: '../x' }, { id: 'Up', name: 'U' },
+  ] }) }) })
+  assert.deepEqual((await s.listDailies()).map((d) => d.id), ['tech'])
+})
+
+test('listDailies 補上 dir 預設值，呼叫端不必各自處理', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({ '/data/dailies.json': jsonRes({ dailies: [{ id: 'tech', name: 'T' }, { id: 'fin', name: 'F', dir: 'finance' }] }) }) })
+  assert.deepEqual((await s.listDailies()).map((d) => d.dir), ['tech', 'finance'])
+})
+
+test('listDailies 的 icon 格式不對時換成預設，入口頁不會因此白屏', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({ '/data/dailies.json': jsonRes({ dailies: [{ id: 'tech', name: 'T', icon: 5 }] }) }) })
+  assert.equal(Array.isArray((await s.listDailies())[0].icon), true)
+})
+
+test('瀏覽器存不了資料時，store 標明 persistent 為 false 並改用記憶體', () => {
+  const s = createStore({ fetchFn: files({}) })
+  assert.equal(s.persistent, false)
+  assert.equal(s.setMark('tech', '2026-12-17', '1', 'read', true), true)
+  assert.equal(s.getMarks('tech', '2026-12-17').read.has('1'), true)
 })
