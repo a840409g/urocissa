@@ -39,6 +39,12 @@ export function createStore({ fetchFn = (...a) => fetch(...a), storage, base = '
   }
 
   return {
+    async listDailies() {
+      const reg = await fetchJson(fetchFn, `${base}/dailies.json`)
+      if (!reg || !Array.isArray(reg.dailies)) throw new Error('dailies.json 格式不對')
+      return reg.dailies.filter((d) => d && typeof d.id === 'string' && typeof d.name === 'string')
+    },
+
     async listDays(daily) {
       const idx = await fetchJson(fetchFn, `${base}/${daily}/index.json`)
       if (!idx || !Array.isArray(idx.dates)) throw new Error(`${daily} 的 index 格式不對`)

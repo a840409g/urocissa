@@ -109,3 +109,15 @@ test('storage 不可用（隱私模式）時 setMark 回報失敗，讓畫面能
   const s = createStore({ storage: broken, fetchFn: files({}) })
   assert.equal(s.setMark('tech', '2026-12-17', '1', 'read', true), false)
 })
+
+test('listDailies 讀登記檔，缺 id 或 name 的項目被丟掉，頁面不用處理壞資料', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({
+    '/data/dailies.json': jsonRes({ dailies: [{ id: 'tech', name: '技術日報', dir: 'tech', icon: ['a', 'b'] }, { id: 'x' }, { name: 'y' }, null] }),
+  }) })
+  assert.deepEqual((await s.listDailies()).map((d) => d.id), ['tech'])
+})
+
+test('listDailies 讀不到登記檔時回報錯誤，不回空陣列假裝一個日報都沒有', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({}) })
+  await assert.rejects(() => s.listDailies(), /dailies\.json.*404/)
+})
