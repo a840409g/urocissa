@@ -17,8 +17,14 @@ const read = async (p) => {
 }
 
 createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '')
+  let path
+  try {
+    path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname))
+  } catch {
+    res.writeHead(400).end('bad request')
+    return
+  }
   const [body, ext] = await read(join(root, path.endsWith('/') ? 'index.html' : path))
   res.writeHead(200, { 'content-type': types[ext] || 'application/octet-stream' })
   res.end(body)
-}).listen(port, () => console.log(`http://localhost:${port}`))
+}).listen(port, '127.0.0.1', () => console.log(`http://localhost:${port}`))
