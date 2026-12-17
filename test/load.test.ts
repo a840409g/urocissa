@@ -30,9 +30,9 @@ test('登記檔讀不到時整頁回報錯誤', async () => {
 })
 
 test('沒登記的日報，或沒有畫面的主題，都當找不到頁', async () => {
-  assert.equal((await load(mk({}), { view: 'day', daily: 'nope', date: null })).rt.view, 'notfound')
+  assert.equal((await load(mk({}), { view: 'day', daily: 'nope', date: null })).kind, 'notfound')
   const s = createStore({ storage: memoryStorage(), fetchFn: files({ '/data/dailies.json': jsonRes({ dailies: [{ id: 'fin', name: 'F', theme: 'fin' }] }) }) })
-  assert.equal((await load(s, { view: 'day', daily: 'fin', date: null })).rt.view, 'notfound')
+  assert.equal((await load(s, { view: 'day', daily: 'fin', date: null })).kind, 'notfound')
 })
 
 test('/tech 不指定日期時顯示最新一份好的', async () => {
@@ -70,7 +70,7 @@ test('登記檔讀不到時，任何網址都退回入口頁的錯誤畫面，�
   const s = createStore({ storage: memoryStorage(), fetchFn: files({}) })
   for (const rt of [{ view: 'day', daily: 'tech', date: null }, { view: 'bm', daily: 'tech' }]) {
     const vm = await load(s, rt)
-    assert.equal(vm.rt.view, 'entry')
+    assert.equal(vm.kind, 'fail')
     assert.ok(vm.err)
   }
 })

@@ -1,12 +1,11 @@
-import http from 'node:http'
 import { execSync, spawn } from 'node:child_process'
 import { mkdtempSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
-const PORT = 8790
-const DEBUG = 9335
+const PORT = 18000 + Math.floor(Math.random() * 1000)
+const DEBUG = 19000 + Math.floor(Math.random() * 1000)
 const base = `http://127.0.0.1:${PORT}`
 execSync('npx vite build', { stdio: 'ignore' })
 const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' })
@@ -26,12 +25,14 @@ try {
   ws = new WebSocket(list.find((t) => t.type === 'page').webSocketDebuggerUrl)
   await new Promise((r) => (ws.onopen = r))
   let blocked = null
+  let slow = null
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data)
     if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id) }
     if (d.method === 'Fetch.requestPaused') {
       const { requestId, request } = d.params
-      if (blocked && request.url.endsWith(blocked)) send('Fetch.fulfillRequest', { requestId, responseCode: 404, body: '' })
+      if (slow && request.url.endsWith(slow)) setTimeout(() => send('Fetch.continueRequest', { requestId }), 1500)
+      else if (blocked && request.url.endsWith(blocked)) send('Fetch.fulfillRequest', { requestId, responseCode: 404, body: '' })
       else send('Fetch.continueRequest', { requestId })
     }
   }
@@ -71,7 +72,7 @@ try {
   await ev('document.querySelectorAll("#i-1 .row button")[1].click()'); await sleep(100)
   check('再按一次已讀會取消，未讀回到 8', (await ev('document.querySelector(".c1 .sum").textContent')).includes('未讀 8'))
   await ev('document.querySelectorAll(".chips button")[2].click()'); await sleep(100)
-  check('篩選只留下選中的分區', (await ev('document.querySelectorAll(".wall .sec").length')) === 1)
+  check('篩選只留下選中的分區', (await ev('document.querySelectorAll(".wall .sec").length')) === 1 && (await ev('document.querySelector(".wall .sec h2").textContent')).startsWith('Agent 開發實務'))
   await ev('document.querySelector("nav a[href=\\"/tech/bookmarks\\"]").click()'); await sleep(600)
   const act = await ev('document.activeElement ? document.activeElement.tagName + "#" + document.activeElement.id + " " + location.pathname : "none"'); check('換頁後焦點移到主要內容', act.startsWith('MAIN#main'), act)
 
@@ -82,6 +83,25 @@ try {
   blocked = '/data/tech/2026-12-17.json'
   await goto('/tech')
   check('最新一天讀不到時退回前一天，提示被跳過的日期並把網址換成該日', (await ev('document.body.textContent')).includes('12/17 的日報讀不到') && (await ev('location.pathname')) === '/tech/2026-12-16')
+  blocked = null
+  await ev('document.querySelector(".arch a[href=\\"/tech/2026-12-15\\"]").click()'); await sleep(600)
+  await ev('document.querySelector(".arch a[href=\\"/tech/2026-12-16\\"]").click()'); await sleep(600)
+  check('退回後再點回該日，顯示該日內容', (await ev('document.querySelector("h1").textContent')) === '$ cat 2026-12-16.md')
+  await goto('/tech/2026-12-17')
+  check('首次載入不搶焦點', (await ev('document.activeElement.tagName')) === 'BODY')
+  slow = '/data/tech/2026-12-14.json'
+  await ev('document.querySelector(".arch a[href=\\"/tech/2026-12-14\\"]").click()'); await sleep(100)
+  await ev('document.querySelector(".arch a[href=\\"/tech/2026-12-15\\"]").click()'); await sleep(2500)
+  slow = null
+  check('慢的舊載入不蓋掉新頁', (await ev('document.querySelector("h1").textContent + " " + location.pathname')) === '$ cat 2026-12-15.md /tech/2026-12-15')
+  await goto('/tech/2026-12-17')
+  await ev('document.querySelector("#i-3 .row button:first-of-type").click()')
+  await ev('document.querySelector("nav a[href=\\"/tech/bookmarks\\"]").click()'); await sleep(600)
+  await ev('document.querySelector(".bm-it h3 a").click()'); await sleep(600)
+  check('從收藏頁點進單則後，焦點落在該則', (await ev('document.activeElement.id')) === 'i-3' && (await ev('location.pathname + location.hash')) === '/tech/2026-12-17#i-3')
+  blocked = '/data/dailies.json'
+  await goto('/')
+  check('登記檔讀不到時顯示提示且有主要內容區', (await ev('document.body.textContent')).includes('讀不到日報清單') && (await ev('!!document.querySelector("main#main")')))
   blocked = null
   await goto('/tech/2026-12-14')
   check('週一有雷達區', (await ev('document.body.textContent')).includes('新技術雷達'))
