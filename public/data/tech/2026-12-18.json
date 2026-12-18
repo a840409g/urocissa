@@ -11,7 +11,8 @@
       "summary": "Mistral 釋出兩個開放權重的 MoE 模型：Flash 總參數 422B、啟用 24B，Nano 95B、啟用 7B，單張 Hopper GPU 就跑得動。API 每百萬 token 的價格，Flash 輸入 0.21 美元、輸出 0.60 美元，Nano 是一半。官方的困難 agent 任務評測，Flash 72.1%，Claude Opus 5.5 75.5%，GPT-6.1 Sol 82.9%；前端評測 Flash 74.6%，Opus 5.5 88.7%。授權是修改版 MIT，營收規模大的公司或模型託管商要另外談。",
       "counter": "HN 上有人說他們前幾代模型實測都不如跑分，也有人指出圖表有的比 DeepSeek 舊版、有的比新版，懷疑挑過比較對象。",
       "url": "https://mistral.ai/news/mistral-5/",
-      "source": "mistral.ai"
+      "source": "mistral.ai",
+      "body": true
     },
     {
       "id": "opencode-2-6",
@@ -20,7 +21,8 @@
       "summary": "開源 coding agent OpenCode 的桌面版和網頁介面改用 Rust 的 Rune 框架，不再用 Electron 和 SolidJS。官方說速度最多快 100 倍，Windows 上 CPU 記憶體最低 40 MB，安裝檔小 40%，更新改成只下載差異。agent 方面，子代理預設可以巢狀兩層，1M context 的 Claude 模型在約 367k token 時就自動壓縮，MCP 伺服器可以提供自己的 skills。",
       "counter": "HN 留言大多支持，沒人實測反駁 100 倍的數字；有人質疑它的終端介面本身還是一大包 JavaScript。",
       "url": "https://opencode.ai/changelog/v2.6.0",
-      "source": "opencode.ai"
+      "source": "opencode.ai",
+      "body": true
     },
     {
       "id": "claude-conjectures",
@@ -28,7 +30,8 @@
       "title": "Claude Conjectures：多代理的科學探索流程",
       "summary": "Anthropic 讓一組 Claude agent 花約兩個月分析公開的基因與蛋白質結構資料，產出數萬個候選發現，公開了幾百個。流程分工很值得參考：一組 agent 找線索，另一組負責批評、查文獻確認新穎性、重跑分析確認能重現、再評分重要性，最後由人類科學家整理成「猜想」。其中 4 個已有初步實驗支持，Anthropic 另外提供最多 1 億美元的研究補助，讓學界去驗證。",
       "url": "https://www.anthropic.com/conjectures",
-      "source": "anthropic.com"
+      "source": "anthropic.com",
+      "body": true
     },
     {
       "id": "hn-unreviewed-ai-output",
@@ -37,7 +40,8 @@
       "summary": "一則 1800 多分的貼文抱怨同事把一大段 Claude 輸出直接轉貼，再問「這合理嗎？」。留言整理出幾條團隊規則：註明用了 AI、先附上自己的解讀再附原始輸出；分享 prompt 比分享輸出有用，因為 prompt 才是真正的思路；給人看的文件要短，有人提到 Jira 的 QA 步驟標成「agent 產生、人工審過」的做法。",
       "counter": "有人提醒，非母語者靠 AI 翻譯溝通很正常，規範該針對沒審過、沒標註的輸出，而不是用 AI 本身。",
       "url": "https://news.ycombinator.com/item?id=50927814",
-      "source": "news.ycombinator.com"
+      "source": "news.ycombinator.com",
+      "body": true
     },
     {
       "id": "cf-oidc-bindings",
@@ -46,7 +50,8 @@
       "summary": "新的 federated_credentials binding 讓 Worker 只拿到一個 fetch 函式，由 runtime 簽五分鐘的 OIDC JWT、換成 AWS、Google、Anthropic 或 OpenAI 的短期憑證，再幫請求加上認證標頭，token 存在跟 Worker 隔離的記憶體裡。發送前還會檢查目的地是否在允許清單、移除呼叫端自帶的憑證、擋掉轉址重送。",
       "counter": "目前只支援四家，其他服務要用會把 JWT 交給 Worker 的 oidc_tokens，官方建議再包一層獨立的 gateway Worker，正式、預覽、測試環境的信任政策也要各自維護。",
       "url": "https://blog.cloudflare.com/oidc-workers-bindings/",
-      "source": "blog.cloudflare.com"
+      "source": "blog.cloudflare.com",
+      "body": true
     },
     {
       "id": "gcp-suspension-recovery",
@@ -54,7 +59,8 @@
       "title": "整個 GCP 專案被停權之後的復原紀錄",
       "summary": "一家做中小企業語音客服的公司，因為 Google 懷疑違反 Gemini 使用條款，整個 GCP 專案被停權，Cloud Run、Firestore、Firebase Auth 和 Secret Manager 全部停擺，電話約 6 小時沒人接。因為後端早已容器化，而且 Azure 本來就在處理部分通話，當天就搬過去復原，但幾個月的通話紀錄和聯絡人永久遺失。作者的教訓：備份放在同一個帳號擋不住供應商停權；備援要真的承載流量才有用；登入系統最難重建。",
       "url": "https://canarics.com/blog/google-suspended-our-gcp-project",
-      "source": "canarics.com"
+      "source": "canarics.com",
+      "body": true
     },
     {
       "id": "dirty-wrap-ktls",
@@ -62,7 +68,8 @@
       "title": "Linux kTLS 提權漏洞「Dirty Wrap」（CVE-2026-145930）",
       "summary": "從 v4.20 起的所有核心都受影響，一般使用者可以覆寫唯讀檔案的 page cache 拿到 root，作者在六個主流發行版的預設設定下都成功；從容器內最多能拿到主機 root。修正版本是 6.1.195、6.6.165、6.12.122、6.18.68、7.3.9，RHEL 8.10 也受影響。來不及更新的話，要禁止並卸載 tls 模組，單純列入黑名單不夠，因為其他元件會載入它。",
       "url": "https://seclists.org/oss-sec/2026/q4/1214",
-      "source": "seclists.org"
+      "source": "seclists.org",
+      "body": true
     },
     {
       "id": "pgbouncer-1-26-2",
@@ -70,7 +77,8 @@
       "title": "PgBouncer 1.26.2 一次修 10 個 CVE",
       "summary": "最嚴重的是 CVE-2026-145678：auth_query 回傳 NULL 密碼時，PgBouncer 會把字串「md5」當成密碼，知道帳號名稱就能用「md5」登入，影響 1.6.0 到 1.26.1，密碼過期或沒設密碼的角色都中招。另外還有 transaction 和 statement pooling 模式下，一個使用者可能用另一個使用者身分執行 SQL 的問題。",
       "url": "https://www.pgbouncer.org/changelog.html",
-      "source": "pgbouncer.org"
+      "source": "pgbouncer.org",
+      "body": true
     },
     {
       "id": "1password-breach-nov",
@@ -79,7 +87,8 @@
       "summary": "攻擊者假扮招募人員，讓工程師在個人電腦跑惡意程式測驗，再跳到沒裝完整安全工具的 Linux 公司電腦，偷走 GitHub CLI 的 OAuth token，複製內部 repo、找到寫死的 AWS 金鑰，到沒有分支保護的新分支改 CI workflow 偷 secrets，最後在未審查的 commit 打 release tag 推上正式環境，24 分鐘後被回滾。外洩的是美國區部分使用者資料（姓名、email、SRP 驗證值與 salt），保險庫內容沒有外洩。修正重點：部署閘門綁 merge 審核、release tag 改組織層級規則、每個 CI job 各自拿發布憑證、沒有完整安全工具的 Linux 裝置不能碰敏感資源。",
       "counter": "HN 上有人指出，「保險庫資料沒被下載」那段寫得很容易誤讀，第一眼會以為全部都外洩了。",
       "url": "https://1password.com/blog/security-incident-technical-analysis-nov-2026",
-      "source": "1password.com"
+      "source": "1password.com",
+      "body": true
     }
   ]
 }
