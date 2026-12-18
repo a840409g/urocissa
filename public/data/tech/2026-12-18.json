@@ -37,8 +37,8 @@
       "id": "hn-unreviewed-ai-output",
       "section": "agent",
       "title": "HN 熱議：別把沒看過的 Claude 輸出丟給同事",
-      "summary": "一則 1800 多分的貼文抱怨同事把一大段 Claude 輸出直接轉貼，再問「這合理嗎？」。留言整理出幾條團隊規則：註明用了 AI、先附上自己的解讀再附原始輸出；分享 prompt 比分享輸出有用，因為 prompt 才是真正的思路；給人看的文件要短，有人提到 Jira 的 QA 步驟標成「agent 產生、人工審過」的做法。",
-      "counter": "有人提醒，非母語者靠 AI 翻譯溝通很正常，規範該針對沒審過、沒標註的輸出，而不是用 AI 本身。",
+      "summary": "一則 1800 多分的貼文抱怨同事把一大段 Claude 輸出直接丟過來，等於把驗證的工作推給收到的人。留言提到的具體做法有：AI 產出要清楚標註，不能當成自己寫的；分享前自己先審過；一次只做一件事，agent 在跑時邊看邊審；每週讓模型對照架構文件檢查程式碼；給人看的文件由人寫，跟給 agent 的指示檔分開。也有人抱怨同事讓 agent 自動回 Slack，乾脆不找他們，直接問 Claude。",
+      "counter": "有人認為 LLM 寫的程式比很多同事好；也有人說主管只是看不到基層文化，不一定是刻意裁員。",
       "url": "https://news.ycombinator.com/item?id=50927814",
       "source": "news.ycombinator.com",
       "body": true
