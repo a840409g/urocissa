@@ -5,7 +5,7 @@
 ## 流程
 
 1. 在 `public/data/tech/` 寫當天的 `<YYYY-MM-DD>.json`。
-2. 有全文整理的文章，另寫 `public/data/tech/<YYYY-MM-DD>/<id>.md`，並在 JSON 該則加 `"body": true`。
+2. **每一則文章都要有全文整理**：寫 `public/data/tech/<YYYY-MM-DD>/<id>.md`，並在 JSON 該則加 `"body": true`。網站只有標了 `body` 的才會出現「讀全文」。檢查目前還沒強制每則都要有，補完既有日報後會強制，之後沒有 `body` 的檔會被擋下。
 3. 更新日期索引：`npm run reindex -- tech`（自動算日期與則數，不要手改 `index.json`）。
 4. 檢查：`npm run validate`，要印出「資料檢查通過」。沒過就修，不要推送。
 5. commit 並推到 `main`。Cloudflare 會自動建置；建置時會再跑一次檢查，沒過就不部署，網站維持上一版。
@@ -38,7 +38,7 @@
 - `section` 只能是：`ai`（AI 工具與平台更新）、`agent`（Agent 開發實務）、`arch`（架構與系統設計）、`sec`（安全公告）、`radar`（新技術雷達，週一才有）。
 - `id` 用英數、`_`、`-`，40 字以內，同一天不重複。`pick` 是今日一篇，要是其中一則的 `id`。
 - `url` 只收 `https`。不要多寫沒列的欄位，多寫會被擋下。
-- 沒有全文的文章不要寫 `body`，也不要放 `.md`。有 `.md` 就一定要有 `"body": true`。
+- 有 `.md` 就一定要有 `"body": true`；標了 `body` 就一定要有 `.md`。
 
 ## 全文檔（Markdown）
 
