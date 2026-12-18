@@ -76,6 +76,16 @@
       "counter": "",
       "url": "https://example.com/8",
       "source": "advisory.example"
+    },
+    {
+      "id": "9",
+      "section": "agent",
+      "title": "打造有效的 AI agent：先簡單，再加複雜度",
+      "summary": "Anthropic 整理五種 workflow 模式與 agent 的差別：任務明確用 workflow，需要模型自己決策才用 agent。多數應用一次調好的 LLM 呼叫就夠，框架先別用，工具介面要花跟主提示一樣的心力。",
+      "counter": "文中提到的工具自 2024 年 12 月後已有變動，細節要對照最新文件。",
+      "url": "https://www.anthropic.com/engineering/building-effective-agents",
+      "source": "anthropic.com",
+      "body": true
     }
   ]
 }
