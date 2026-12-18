@@ -82,7 +82,7 @@ watch(vm, async () => {
         <div class="wall">
           <section v-for="s in shown" :key="s" class="card sec">
             <h2>{{ label(s) }}<span v-if="s === 'radar'" class="wk">週一</span><span class="n">{{ listOf(s).length }} 則</span></h2>
-            <ItemCard v-for="i in listOf(s)" :key="i.id" :item="i" :read="marks.read.has(i.id)" :bm="marks.bm.has(i.id)" @mark="toggle(i, $event)" />
+            <ItemCard v-for="i in listOf(s)" :key="i.id" :item="i" :read="marks.read.has(i.id)" :bm="marks.bm.has(i.id)" :to="`/${v.d.id}/${v.date}/${i.id}`" @mark="toggle(i, $event)" />
           </section>
         </div>
       </template>
