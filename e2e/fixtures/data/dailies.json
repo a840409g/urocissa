@@ -1,0 +1,13 @@
+{
+  "dailies": [
+    {
+      "id": "tech",
+      "name": "技術日報",
+      "kicker": "$ cat today.md",
+      "theme": "tech",
+      "icon": ["M5 7l5 5-5 5", "M13 17h6"],
+      "schedule": "平日 07:45",
+      "dir": "tech"
+    }
+  ]
+}

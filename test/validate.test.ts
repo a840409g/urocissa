@@ -84,3 +84,7 @@ test('schema 的分區清單與網站的分區一致，改一邊忘了另一邊�
 test('repo 裡現有的資料都通過檢查', () => {
   assert.deepEqual(validateData('public/data', 'schema'), [])
 })
+
+test('e2e 用的範例資料也符合格式，改格式時不會只壞在 e2e', () => {
+  assert.deepEqual(validateData('e2e/fixtures/data', 'schema'), [])
+})

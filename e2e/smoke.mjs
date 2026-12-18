@@ -1,8 +1,9 @@
 import { execSync, spawn } from 'node:child_process'
-import { mkdtempSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+const FIXTURES = new URL('./fixtures', import.meta.url).pathname
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 const PORT = 18000 + Math.floor(Math.random() * 1000)
 const DEBUG = 19000 + Math.floor(Math.random() * 1000)
@@ -31,9 +32,13 @@ try {
     if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id) }
     if (d.method === 'Fetch.requestPaused') {
       const { requestId, request } = d.params
-      if (slow && request.url.endsWith(slow)) setTimeout(() => send('Fetch.continueRequest', { requestId }), 1500)
+      const file = FIXTURES + new URL(request.url).pathname
+      const serve = () => existsSync(file)
+        ? send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'content-type', value: file.endsWith('.md') ? 'text/markdown' : 'application/json' }], body: readFileSync(file).toString('base64') })
+        : send('Fetch.fulfillRequest', { requestId, responseCode: 404, body: '' })
+      if (slow && request.url.endsWith(slow)) setTimeout(serve, 1500)
       else if (blocked && request.url.endsWith(blocked)) send('Fetch.fulfillRequest', { requestId, responseCode: 404, body: '' })
-      else send('Fetch.continueRequest', { requestId })
+      else serve()
     }
   }
   await send('Page.enable')
