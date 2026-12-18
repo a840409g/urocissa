@@ -1,0 +1,11 @@
+// Cloudflare Workers 靜態資源：部署 Vite 建置出的 dist/
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "urocissa",
+  "compatibility_date": "2026-10-06",
+  "assets": {
+    "directory": "./dist",
+    // 沒有對應檔案的網址（/tech/2026-12-17 等）回 index.html，交給 Vue Router
+    "not_found_handling": "single-page-application"
+  }
+}
