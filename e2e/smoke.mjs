@@ -1,0 +1,110 @@
+import { execSync, spawn } from 'node:child_process'
+import { mkdtempSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+const PORT = 18000 + Math.floor(Math.random() * 1000)
+const DEBUG = 19000 + Math.floor(Math.random() * 1000)
+const base = `http://127.0.0.1:${PORT}`
+execSync('npx vite build', { stdio: 'ignore' })
+const server = spawn('npx', ['vite', 'preview', '--host', '127.0.0.1', '--port', String(PORT), '--strictPort'], { stdio: 'ignore' })
+const chrome = spawn(CHROME, ['--headless=new', '--disable-gpu', `--remote-debugging-port=${DEBUG}`, `--user-data-dir=${mkdtempSync(join(tmpdir(), 'e2e-'))}`, 'about:blank'], { stdio: 'ignore' })
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
+let ws, id = 0
+const pending = new Map()
+const send = (method, params = {}) => new Promise((res) => { const i = ++id; pending.set(i, res); ws.send(JSON.stringify({ id: i, method, params })) })
+const ev = async (expr) => (await send('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true })).result.result.value
+const goto = async (path) => { await send('Page.navigate', { url: base + path }); await sleep(1200) }
+const results = []
+const check = (name, ok, got) => { results.push(ok); console.log(ok ? '✅' : '❌', name, ok ? '' : JSON.stringify(got)) }
+
+try {
+  let list
+  for (let i = 0; i < 30; i++) { try { list = await (await fetch(`http://localhost:${DEBUG}/json`)).json(); break } catch { await sleep(200) } }
+  ws = new WebSocket(list.find((t) => t.type === 'page').webSocketDebuggerUrl)
+  await new Promise((r) => (ws.onopen = r))
+  let blocked = null
+  let slow = null
+  ws.onmessage = (m) => {
+    const d = JSON.parse(m.data)
+    if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id) }
+    if (d.method === 'Fetch.requestPaused') {
+      const { requestId, request } = d.params
+      if (slow && request.url.endsWith(slow)) setTimeout(() => send('Fetch.continueRequest', { requestId }), 1500)
+      else if (blocked && request.url.endsWith(blocked)) send('Fetch.fulfillRequest', { requestId, responseCode: 404, body: '' })
+      else send('Fetch.continueRequest', { requestId })
+    }
+  }
+  await send('Page.enable')
+  await send('Fetch.enable', { patterns: [{ urlPattern: '*/data/*' }] })
+
+  for (let i = 0; i < 30; i++) { try { await fetch(base); break } catch { await sleep(200) } }
+  await goto('/nope')
+  check('不存在的路徑顯示找不到', (await ev('document.body.textContent')).includes('找不到這一頁'))
+
+  await goto('/tech/2026-12-17')
+  check('直接開日期網址顯示該日', (await ev('document.querySelector("h1").textContent')) === '$ cat 2026-12-17.md')
+  check('初始未讀 8 則', (await ev('document.querySelector(".c1 .sum").textContent')).includes('未讀 8'))
+
+  await ev('document.querySelectorAll("#i-1 .row button")[1].click()')
+  await ev('document.querySelector("#i-3 .row button:first-of-type").click()')
+  check('點已讀立即變 [x]', (await ev('document.querySelectorAll("#i-1 .row button")[1].textContent')) === '[x] 已讀')
+  check('未讀降為 7', (await ev('document.querySelector(".c1 .sum").textContent')).includes('未讀 7'))
+
+  await send('Page.reload'); await sleep(1200)
+  check('重整後仍在同一頁', (await ev('location.pathname')) === '/tech/2026-12-17')
+  check('重整後已讀還在', (await ev('document.querySelectorAll("#i-1 .row button")[1].getAttribute("aria-pressed")')) === 'true')
+  check('重整後收藏還在', (await ev('document.querySelector("#i-3 .row button:first-of-type").getAttribute("aria-pressed")')) === 'true')
+
+  await ev('window.__alive = 1')
+  await ev('document.querySelector("nav a[href=\\"/tech/bookmarks\\"]").click()'); await sleep(600)
+  check('點收藏連結用 pushState，不整頁重載', (await ev('location.pathname')) === '/tech/bookmarks' && (await ev('window.__alive')) === 1)
+  check('收藏頁列出 1 則', (await ev('document.querySelector("h1").textContent')).includes('1 則'))
+  await send('Page.reload'); await sleep(1200)
+  check('收藏頁重整不跳走', (await ev('location.pathname')) === '/tech/bookmarks' && (await ev('document.querySelector("h1").textContent')).includes('1 則'))
+
+  await ev('document.querySelector(".bm-it button").click()'); await sleep(200)
+  check('收藏頁按取消後項目消失', (await ev('document.querySelector("h1").textContent')).includes('0 則'))
+  await send('Runtime.evaluate', { expression: 'history.back()' }); await sleep(800)
+  check('上一頁回到日報頁', (await ev('location.pathname')) === '/tech/2026-12-17' && (await ev('!!document.querySelector(".wall")')))
+  check('收藏被取消後日報頁的收藏鈕也回到未收藏', (await ev('document.querySelector("#i-3 .row button:first-of-type").getAttribute("aria-pressed")')) === 'false')
+  await ev('document.querySelectorAll("#i-1 .row button")[1].click()'); await sleep(100)
+  check('再按一次已讀會取消，未讀回到 8', (await ev('document.querySelector(".c1 .sum").textContent')).includes('未讀 8'))
+  await ev('document.querySelectorAll(".chips button")[2].click()'); await sleep(100)
+  check('篩選只留下選中的分區', (await ev('document.querySelectorAll(".wall .sec").length')) === 1 && (await ev('document.querySelector(".wall .sec h2").textContent')).startsWith('Agent 開發實務'))
+  await ev('document.querySelector("nav a[href=\\"/tech/bookmarks\\"]").click()'); await sleep(600)
+  const act = await ev('document.activeElement ? document.activeElement.tagName + "#" + document.activeElement.id + " " + location.pathname : "none"'); check('換頁後焦點移到主要內容', act.startsWith('MAIN#main'), act)
+
+  await goto('/tech/2026-12-13')
+  check('不存在的日期顯示說明而不是壞掉', (await ev('document.body.textContent')).includes('沒有這一天的日報'))
+  await goto('/tech')
+  check('/tech 顯示最新一天，網址維持 /tech', (await ev('document.querySelector("h1").textContent')) === '$ cat 2026-12-17.md' && (await ev('location.pathname')) === '/tech')
+  blocked = '/data/tech/2026-12-17.json'
+  await goto('/tech')
+  check('最新一天讀不到時退回前一天，提示被跳過的日期並把網址換成該日', (await ev('document.body.textContent')).includes('12/17 的日報讀不到') && (await ev('location.pathname')) === '/tech/2026-12-16')
+  blocked = null
+  await ev('document.querySelector(".arch a[href=\\"/tech/2026-12-15\\"]").click()'); await sleep(600)
+  await ev('document.querySelector(".arch a[href=\\"/tech/2026-12-16\\"]").click()'); await sleep(600)
+  check('退回後再點回該日，顯示該日內容', (await ev('document.querySelector("h1").textContent')) === '$ cat 2026-12-16.md')
+  await goto('/tech/2026-12-17')
+  check('首次載入不搶焦點', (await ev('document.activeElement.tagName')) === 'BODY')
+  slow = '/data/tech/2026-12-14.json'
+  await ev('document.querySelector(".arch a[href=\\"/tech/2026-12-14\\"]").click()'); await sleep(100)
+  await ev('document.querySelector(".arch a[href=\\"/tech/2026-12-15\\"]").click()'); await sleep(2500)
+  slow = null
+  check('慢的舊載入不蓋掉新頁', (await ev('document.querySelector("h1").textContent + " " + location.pathname')) === '$ cat 2026-12-15.md /tech/2026-12-15')
+  await goto('/tech/2026-12-17')
+  await ev('document.querySelector("#i-3 .row button:first-of-type").click()')
+  await ev('document.querySelector("nav a[href=\\"/tech/bookmarks\\"]").click()'); await sleep(600)
+  await ev('document.querySelector(".bm-it h3 a").click()'); await sleep(600)
+  check('從收藏頁點進單則後，焦點落在該則', (await ev('document.activeElement.id')) === 'i-3' && (await ev('location.pathname + location.hash')) === '/tech/2026-12-17#i-3')
+  blocked = '/data/dailies.json'
+  await goto('/')
+  check('登記檔讀不到時顯示提示且有主要內容區', (await ev('document.body.textContent')).includes('讀不到日報清單') && (await ev('!!document.querySelector("main#main")')))
+  blocked = null
+  await goto('/tech/2026-12-14')
+  check('週一有雷達區', (await ev('document.body.textContent')).includes('新技術雷達'))
+  await goto('/')
+  check('入口頁單一日報撐滿寬度', (await ev('getComputedStyle(document.querySelector(".pn")).flexBasis')) === '100%' || (await ev('document.querySelector(".pn").getBoundingClientRect().width >= document.querySelector(".rail").getBoundingClientRect().width - 2')))
+} catch (e) { console.log('❌ 腳本錯誤', e); results.push(false) } finally { chrome.kill(); server.kill(); process.exit(results.every(Boolean) ? 0 : 1) }

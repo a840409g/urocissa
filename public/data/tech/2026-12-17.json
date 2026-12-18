@@ -1,0 +1,81 @@
+{
+  "daily": "tech",
+  "date": "2026-12-17",
+  "title": "技術日報 2026-12-17",
+  "pick": "3",
+  "sample": true,
+  "items": [
+    {
+      "id": "1",
+      "section": "ai",
+      "title": "長上下文模型調降快取費率",
+      "summary": "新版本把上下文上限拉高，重複前綴改用較低的快取計費。對長文件問答與整個程式庫分析的成本影響最大，但實際延遲與尾段召回仍需自己壓測。",
+      "counter": "HN 留言指出長上下文的尾段召回仍不穩，成本降了不代表答案更準。",
+      "url": "https://example.com/1",
+      "source": "ai-pricing.example"
+    },
+    {
+      "id": "2",
+      "section": "ai",
+      "title": "IDE 代理模式新增「先計劃再改檔」",
+      "summary": "動手前先列出要改的檔案與理由，確認後才寫入。大型重構比較安心，代價是每次多一輪確認。",
+      "counter": "",
+      "url": "https://example.com/2",
+      "source": "ide-changelog.example"
+    },
+    {
+      "id": "3",
+      "section": "agent",
+      "title": "把工具權限拆成讀取、寫入、對外三層",
+      "summary": "代理可用的工具依風險分層：讀取預設開放，寫入限定範圍，對外送出需人工核准。實測能擋掉多數誤操作，但設定成本變高。",
+      "counter": "HN 有人認為三層仍不夠，提示注入可以繞過分層。",
+      "url": "https://example.com/3",
+      "source": "agents-notes.example"
+    },
+    {
+      "id": "4",
+      "section": "agent",
+      "title": "長時間任務的檢查點與續跑設計",
+      "summary": "每完成一步就把狀態寫到外部儲存，失敗時從最近的檢查點重跑。文章比較了三種儲存方式的取捨。",
+      "counter": "",
+      "url": "https://example.com/4",
+      "source": "agents-notes.example"
+    },
+    {
+      "id": "5",
+      "section": "agent",
+      "title": "用真實失敗案例當 Agent 的回歸測試",
+      "summary": "把線上失敗的對話整理成固定測試集，每次改提示或換模型都重跑。比人工抽查更能抓到退步。",
+      "counter": "",
+      "url": "https://example.com/5",
+      "source": "eval-blog.example"
+    },
+    {
+      "id": "6",
+      "section": "arch",
+      "title": "連線池大小不是越大越好",
+      "summary": "用排隊論說明連線池過大反而拉高延遲，並給出依 CPU 核心數與磁碟特性估算的起點。",
+      "counter": "留言補充：雲端託管資料庫的限制不同，仍需實測。",
+      "url": "https://example.com/6",
+      "source": "db-perf.example"
+    },
+    {
+      "id": "7",
+      "section": "arch",
+      "title": "事件溯源在小團隊的實際成本",
+      "summary": "三人團隊導入事件溯源一年後的結論：稽核與重播很有價值，但查詢模型與版本演進的負擔被低估。",
+      "counter": "",
+      "url": "https://example.com/7",
+      "source": "arch-review.example"
+    },
+    {
+      "id": "8",
+      "section": "sec",
+      "title": "某常見套件的反序列化漏洞已有修補",
+      "summary": "特定版本以下，在特定設定下可被執行任意程式碼。請升級到修補版本，並檢查有沒有開啟受影響的功能。",
+      "counter": "",
+      "url": "https://example.com/8",
+      "source": "advisory.example"
+    }
+  ]
+}
