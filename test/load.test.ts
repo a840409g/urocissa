@@ -107,3 +107,41 @@ test('日報頁讀不到日期索引時回報錯誤，不顯示成「還沒有�
   const vm = await load(mk({}), { view: 'day', daily: 'tech', date: '2026-12-17' })
   assert.ok(vm.err)
 })
+
+const withBody = (date) => { const d = day(date, ['1', '2']); d.items[0].body = true; return d }
+const itemRt = (id) => ({ view: 'item', daily: 'tech', date: '2026-12-17', id })
+const itemMap = (extra = {}) => ({ '/data/tech/2026-12-17.json': jsonRes(withBody('2026-12-17')), '/data/tech/2026-12-17/1.md': jsonRes('## 全文'), ...extra })
+
+test('內頁：有 body 標記的一則會一起讀進全文', async () => {
+  const vm = await load(mk(itemMap()), itemRt('1'))
+  assert.equal(vm.kind, 'item')
+  assert.equal(vm.item.id, '1')
+  assert.equal(vm.body, '## 全文')
+})
+
+test('內頁：沒有 body 標記就不去讀 md 檔，也不算錯', async () => {
+  let fetched = false
+  const store = createStore({ storage: memoryStorage(), fetchFn: async (url) => { if (url.endsWith('.md')) fetched = true; return files({ '/data/dailies.json': jsonRes(dailies), ...itemMap() })(url) } })
+  const vm = await load(store, itemRt('2'))
+  assert.equal(vm.body, null)
+  assert.equal(vm.err, null)
+  assert.equal(fetched, false)
+})
+
+test('內頁：id 不在當天日報裡回找不到，不顯示空白頁', async () => {
+  assert.equal((await load(mk(itemMap()), itemRt('99'))).kind, 'notfound')
+})
+
+test('內頁：全文讀不到時保留這一則的資料並帶錯誤，頁面還能顯示摘要與原文連結', async () => {
+  const vm = await load(mk(itemMap({ '/data/tech/2026-12-17/1.md': { ok: false, status: 404, json: async () => { throw new Error('404') }, text: async () => '' } })), itemRt('1'))
+  assert.equal(vm.kind, 'item')
+  assert.ok(vm.err)
+  assert.equal(vm.item.id, '1')
+})
+
+test('內頁：當天日報讀不到時帶錯誤、item 為空，由畫面提示重新整理', async () => {
+  const vm = await load(mk({}), itemRt('1'))
+  assert.equal(vm.kind, 'item')
+  assert.equal(vm.item, null)
+  assert.ok(vm.err)
+})

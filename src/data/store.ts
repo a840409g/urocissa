@@ -1,4 +1,4 @@
-import { isDate, isName } from './rules.ts'
+import { isDate, isId, isName } from './rules.ts'
 import type { Bookmark, Daily, Day, DayEntry, MarkKind, Marks } from '../types.ts'
 
 export interface Storage {
@@ -8,7 +8,7 @@ export interface Storage {
   setItem(k: string, v: string): void
   removeItem(k: string): void
 }
-type FetchFn = (url: string) => Promise<{ ok: boolean; status: number; json(): Promise<unknown> }>
+type FetchFn = (url: string) => Promise<{ ok: boolean; status: number; json(): Promise<unknown>; text(): Promise<string> }>
 interface Snapshot { title?: string; section?: string }
 type Rec = Record<string, unknown>
 
@@ -101,6 +101,17 @@ export function createStore({ fetchFn = (url) => fetch(url), storage = browserSt
       const d = (await fetchJson(fetchFn, `${base}/${daily}/${date}.json`)) as any
       if (!d || d.date !== date || !Array.isArray(d.items)) throw new Error(`${date} 的日報格式不對`)
       return { ...d, items: d.items.filter(validItem) }
+    },
+
+    async getBody(daily: string, date: string, id: string): Promise<string> {
+      if (!isName(daily) || !isDate(date) || !isId(id)) throw new Error('全文網址不合法')
+      const url = `${base}/${daily}/${date}/${id}.md`
+      const res = await fetchFn(url)
+      if (!res.ok) throw new Error(`讀不到 ${url}（${res.status}）`)
+      const text = await res.text()
+      // 不存在的檔會被回成 200 加 index.html，開頭是標籤就當不存在
+      if (/^\s*</.test(text)) throw new Error(`${url} 不是 Markdown`)
+      return text
     },
 
     getMarks(daily: string, date: string): Marks {

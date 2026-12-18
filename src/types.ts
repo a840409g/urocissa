@@ -3,6 +3,7 @@ export type Route =
   | { view: 'notfound' }
   | { view: 'day'; daily: string; date: string | null }
   | { view: 'bm'; daily: string }
+  | { view: 'item'; daily: string; date: string; id: string }
 
 export interface Daily {
   id: string
@@ -22,6 +23,7 @@ export interface Item {
   title: string
   summary?: string
   counter?: string
+  body?: boolean
   url?: string
   source?: string
 }
@@ -56,4 +58,5 @@ export interface DayVm {
   skipped?: string[]
   missing?: string
 }
-export type Vm = Fail | EntryVm | NotFoundVm | BookmarksVm | DayVm
+export interface ItemVm { kind: 'item'; rt: Route; d: Daily; date: string; day: Day | null; item: Item | null; body: string | null; err: Error | null }
+export type Vm = Fail | EntryVm | NotFoundVm | BookmarksVm | DayVm | ItemVm

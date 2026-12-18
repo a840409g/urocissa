@@ -156,3 +156,18 @@ test('瀏覽器存不了資料時，store 標明 persistent 為 false 並改用�
   assert.equal(s.setMark('tech', '2026-12-17', '1', 'read', true), true)
   assert.equal(s.getMarks('tech', '2026-12-17').read.has('1'), true)
 })
+
+test('getBody 讀回 Markdown 原文，位置在日期資料夾底下', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({ '/data/tech/2026-12-17/9.md': jsonRes('## 標題') }) })
+  assert.equal(await s.getBody('tech', '2026-12-17', '9'), '## 標題')
+})
+
+test('getBody 遇到 Pages 回成 200 的 index.html 時當作不存在，不把網頁當全文', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({ '/data/tech/2026-12-17/9.md': htmlRes() }) })
+  await assert.rejects(s.getBody('tech', '2026-12-17', '9'))
+})
+
+test('getBody 不接受含路徑字元的 id，避免拼出別的檔案網址', async () => {
+  const s = createStore({ storage: memStorage(), fetchFn: files({}) })
+  for (const id of ['../x', 'a/b', 'a.md', '']) await assert.rejects(s.getBody('tech', '2026-12-17', id), id)
+})

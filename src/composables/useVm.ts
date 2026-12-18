@@ -8,6 +8,7 @@ import type { Vm } from '../types.ts'
 
 function titleOf(vm: Vm): string {
   if (vm.kind === 'day') return `${vm.d.name}${vm.date ? ' ' + vm.date : ''}・${SITE}`
+  if (vm.kind === 'item') return `${vm.item?.title ?? vm.d.name}・${SITE}`
   if (vm.kind === 'bm') return `${vm.d.name}收藏・${SITE}`
   return SITE
 }
@@ -35,7 +36,7 @@ export function useVm() {
     if (stale) return
     vm.value = next
     document.title = titleOf(next)
-    document.body.dataset.view = next.kind === 'day' || next.kind === 'bm' ? 'tech' : 'entry'
+    document.body.dataset.view = next.kind === 'day' || next.kind === 'bm' || next.kind === 'item' ? 'tech' : 'entry'
     if (booted && !route.hash) nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
     booted = true
     if (rt.view === 'day' && rt.date === null && next.kind === 'day' && next.day && next.date && next.skipped?.length) {

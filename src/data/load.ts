@@ -29,6 +29,16 @@ async function loadPanel(store: Store, d: Daily): Promise<Panel> {
   return { d, days, day, err: dayErr }
 }
 
+async function loadItem(store: Store, rt: Extract<Route, { view: 'item' }>, d: Daily): Promise<Vm> {
+  const [day, dayErr] = await tryLoad(() => store.getDay(d.dir, rt.date))
+  if (dayErr) return { kind: 'item', rt, d, date: rt.date, day: null, item: null, body: null, err: dayErr }
+  const item = day.items.find((i) => i.id === rt.id)
+  if (!item) return { kind: 'notfound', rt: { view: 'notfound' }, dailies: [d] }
+  if (!item.body) return { kind: 'item', rt, d, date: rt.date, day, item, body: null, err: null }
+  const [body, bodyErr] = await tryLoad(() => store.getBody(d.dir, rt.date, rt.id))
+  return { kind: 'item', rt, d, date: rt.date, day, item, body, err: bodyErr }
+}
+
 export async function load(store: Store, rt: Route): Promise<Vm> {
   const [dailies, err] = await tryLoad(() => store.listDailies())
   if (err) return { kind: 'fail', rt: { view: 'entry' }, err }
@@ -37,6 +47,7 @@ export async function load(store: Store, rt: Route): Promise<Vm> {
   const d = dailies.find((x) => x.id === rt.daily)
   if (!d || d.theme !== 'tech') return { kind: 'notfound', rt: { view: 'notfound' }, dailies }
   const dir = d.dir
+  if (rt.view === 'item') return loadItem(store, rt, d)
   const [days, daysErr] = await tryLoad(() => store.listDays(dir))
   if (rt.view === 'bm') return { kind: 'bm', rt, d, dir, days: days ?? [], daysErr, bookmarks: store.listBookmarks(dir) }
   if (daysErr) return { kind: 'day', rt, d, dir, days: [], err: daysErr }
