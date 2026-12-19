@@ -1,0 +1,48 @@
+{
+  "daily": "tech",
+  "date": "2026-12-20",
+  "title": "技術日報 2026-12-20",
+  "pick": "anthropic-research-safeguards",
+  "items": [
+    {
+      "id": "anthropic-research-safeguards",
+      "section": "ai",
+      "title": "Anthropic 擴大 AI 研究防護：下一代 Opus 會擋 LLM 預訓練相關工作",
+      "summary": "從下一個 Opus 模型起，跟 LLM 預訓練資料、tokenizer、模型架構、optimizer 和 scaling 有關的工作都會被擋，不分模型大小；多數強化學習和 kernel 工作暫時不擋，非 LLM 的機器學習（推薦、詐欺偵測等）不受影響。被擋時，Anthropic 自家 app 會明白告知並改用較早的 Claude 模型，API 開發者可以自己選擇要不要開啟這個退回。另外從 Fable 5.2 起，訓練時就已經壓低模型在 LLM 研發上的進步速度，官方說 coding 和傳統 ML 的分數在誤差範圍內。",
+      "counter": "HN 討論串多半反對，有人擔心連解釋預訓練這類基本問題都會被擋，也有人回報 Claude 在簡單的遊戲神經網路訓練上扯後腿；不少人說要改用 Mistral、Google 或本機模型，有人說本機跑 GLM 從沒被擋過。少數人認為實際影響還說不準。",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+      "source": "anthropic.com",
+      "body": true
+    },
+    {
+      "id": "muse-glimmer-1-5",
+      "section": "ai",
+      "title": "Meta 開放 Muse Glimmer 1.5：30B 稠密模型，主打 coding agent",
+      "summary": "Meta Superintelligence Labs 釋出 Muse Glimmer 1.5，約 296 億參數的稠密模型（含視覺編碼器），Apache 2.0 授權，context 超過 1M，可以讀文字、圖片和影片。模型卡列出 DeepSWE v1.1 74.1、Terminal-Bench 4.1 34.9，都高於 Qwen4-35B-A3B 的 63.0 和 21.2；量化版針對 24 到 32 GB 的消費級硬體。代價是每個任務平均輸出 66.2K token，比 1.0 版的 26.1K 多。",
+      "counter": "HN 有人回報它會幻覺、抓不住 context、不太照指示；稱讚它的人也承認大約 200K token 後要很小心，可能忽略提示的後半段。還有人說即使輸出 token 較省，在多數消費級顯卡上仍比 Qwen 4 慢約 3 倍，但也有 RTX 3090 使用者回報每秒 70 token 以上。",
+      "url": "https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B",
+      "source": "huggingface.co",
+      "body": true
+    },
+    {
+      "id": "spannercg",
+      "section": "agent",
+      "title": "Google 開源 SpannerCG：把 repo 建成程式碼圖，讓 agent 少花 token 找程式",
+      "summary": "SpannerCG 在本機或 CI 解析程式碼，把符號定義、呼叫路徑和跨 repo 相依存進你自己的 Spanner，再透過 MCP 讓 Claude Code、Antigravity、Codex 直接查呼叫鏈和改動的影響範圍，取代 grep 加整檔讀取。可以餵 SCIP 索引拿到編譯器驗證過的引用，PR 合併時用 spannercg sync 增量更新。Google 內部 A/B 測試說最多省 50% token、少 65% 工具呼叫，但沒有公開用了哪些 repo、模型和任務。",
+      "counter": "開源的只是 MIT 授權的客戶端（CLI、索引器、MCP 外掛，改自 CodeGraph），後端要接付費的 Spanner Enterprise；個人本機試用的 Spanner Omni 開發版只能用 90 天，repo 也說只適合單機實驗。",
+      "url": "https://cloud.google.com/blog/products/databases/cut-ai-coding-agent-token-costs-with-code-graphs-on-spanner",
+      "source": "cloud.google.com",
+      "body": true
+    },
+    {
+      "id": "gitlab-pq-ssh",
+      "section": "sec",
+      "title": "GitLab.com 支援後量子 SSH 金鑰",
+      "summary": "用 OpenSSH 10.6 以上連 GitLab.com，金鑰交換、主機金鑰和使用者金鑰都可以是後量子：金鑰交換是 ML-KEM-768 加 X25519 的混合，金鑰是 ML-DSA-44 加 Ed25519 的混合，兩種都被破解才算破。新金鑰可以推拉、簽 commit，公鑰約 1,800 字元。macOS 內建的 OpenSSH 太舊，10.5 產生的實驗格式會被拒，要改用 Homebrew 版；FIPS 模式不能用這種金鑰。",
+      "counter": "文章沒說能不能放進 YubiKey 這類硬體金鑰；GitHub 9 月公告的只有後量子金鑰交換，沒提到後量子的使用者金鑰，所以目前兩邊做法不同。",
+      "url": "https://about.gitlab.com/blog/gitlabcom-now-supports-post-quantum-ssh/",
+      "source": "about.gitlab.com",
+      "body": true
+    }
+  ]
+}
