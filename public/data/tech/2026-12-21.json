@@ -1,0 +1,68 @@
+{
+  "daily": "tech",
+  "date": "2026-12-21",
+  "title": "技術日報 2026-12-21",
+  "pick": "gemini-chat-titles",
+  "items": [
+    {
+      "id": "openai-bsd-rank",
+      "section": "ai",
+      "title": "OpenAI 公布 BSD 猜想「秩」部分的證明",
+      "summary": "OpenAI 12/19 在自家 openai/math repo 放出論文，alphaXiv 自動收錄。摘要宣稱證明了有理數上每條橢圓曲線的秩都等於 L 函數在 s=1 的零點階數，也就是 BSD 猜想的「秩」部分；首項係數的更強公式另列為延伸，頁面沒說是否也證了。頁面附一份 Lean 形式化原始碼可下載，標示「請自行驗證」，但沒寫形式化涵蓋多少、用了哪個模型、人參與多少，目前也沒有獨立審查或數學家確認。",
+      "counter": "alphaXiv 頁面只有十幾則簡短留言，沒有任何同行審查；alphaXiv 列的檔案路徑和 BibTeX 裡的資料夾名稱也對不上。",
+      "url": "https://www.alphaxiv.org/abs/2612.birch-and-swinnerton-dyer-rank-conjecture",
+      "source": "alphaxiv.org",
+      "body": true
+    },
+    {
+      "id": "gemini-chat-titles",
+      "section": "sec",
+      "title": "Gemini 漏洞：未登入就能訂閱所有人的聊天標題",
+      "summary": "研究員 Paul Koeck 發現，Gemini 用來推送背景任務更新的 Punctual 服務，訂閱路徑裡雖然帶著使用者 ID，但這些通知的擁有者被設成公開，路徑上的 ID 只是過濾條件。拿掉它、甚至不帶 cookie 或 token，四個 HTTP 請求就能收到其他帳號的即時更新。外洩的是依提示自動產生的聊天標題、對話與回合 ID、任務狀態和時間欄位，以及一個跨對話固定的匿名識別碼，可以把同一人的對話串起來；完整提示和回答沒有外洩。9/7 回報，Google 11/19 修好，獎金 31,337 美元。",
+      "counter": "HN 有留言不解這麼嚴重的問題竟然沒在任何審查流程中被抓到；也有人說 31,337 這個獎金數字多年沒變，該跟著時代調整。",
+      "url": "https://paul.koeck.dev/writeups/gemini-chat-titles",
+      "source": "paul.koeck.dev",
+      "body": true
+    },
+    {
+      "id": "tinkerbench",
+      "section": "radar",
+      "title": "TinkerBench：測 agent 能不能自己把小模型微調好",
+      "summary": "Thinking Machines（12/18）和 Proximal 做了 20 個任務：agent 要自己挑開放權重底模、把原始資料轉成訓練資料、建 eval、在 Tinker 上用每次 250 美元的預算微調後交出 checkpoint，由隱藏 eval 依效能和推論成本計分，環境不能上網。GPT-6.3 Astra 31.4 分最高，Fable 5.2 28.7、Opus 5.5 26.9；最好的 agent 平均讓任務效能提升約 30%，微調後的模型推論成本約為前沿模型的 1%。高分 agent 的共通點是把更多時間花在做 eval 和整理資料。",
+      "counter": "20 個任務只公開 10 個，完整任務集只交給 Artificial Analysis 維護排行榜；預算越多分數越高的測試只涵蓋 3 個模型、4 個任務。",
+      "url": "https://thinkingmachines.ai/news/tinkerbench",
+      "source": "thinkingmachines.ai",
+      "body": true
+    },
+    {
+      "id": "openai-etched-kernels",
+      "section": "radar",
+      "title": "OpenAI 模型替沒見過的 Etched 晶片寫 kernel",
+      "summary": "OpenAI 12/18 說，只給模型 Etched 的程式模型和架構文件、再用實測結果回饋，模型 28 小時內從零寫出 Kimi-K3 的 Gated MLA kernel，做到估計 roofline 的 97%，輸出跟參考值的 cosine 相似度高於 0.999。在專家和 agent 已調過的 Kimi-K3 實作上，prefill 每晶片吞吐量 30 小時內再提升 14.2%；DeepSeek-V3.1 671B 的 decode 在併發 256 時快了 116%。",
+      "counter": "文章自稱是早期結果，沒說用了哪個模型，也沒說會不會公開 kernel；數字由 OpenAI 和 Etched 自己發表，沒有提到獨立驗證，DeepSeek 那組也沒寫基準是什麼。",
+      "url": "https://openai.com/index/faster-inference-with-etched/",
+      "source": "openai.com",
+      "body": true
+    },
+    {
+      "id": "rattle-parser-bugs",
+      "section": "ai",
+      "title": "Rattle 驗證過的 parser 被找到三個語法 bug（接 12/19 那則）",
+      "summary": "Modestas Valauskas 找到三個例子：屬性提示後面接字元、字串或位元組字面值會被拒；名叫 spec 的 trait 當 bound 會被當成契約關鍵字；bounds 後面的 for 目標子句被誤讀成另一個 bound。每個例子都有只差幾個 token、卻會被接受的對照程式。parser 確實被證明符合規格，但規格本身跟作者原意不同，證明擋不住這種錯。HN 使用者 gavinray 自己編譯後重現了三個 bug；文章沒提到 Anthropic 的回應。",
+      "counter": "作者也承認，這些算不算 bug 可以兩面說，因為程式確實照規格運作。",
+      "url": "https://modulovalue.com/blog/bugs-in-a-verified-parser/",
+      "source": "modulovalue.com",
+      "body": true
+    },
+    {
+      "id": "anthropic-safeguards-backlash",
+      "section": "ai",
+      "title": "Anthropic 研究防護的後續：抵制授權、擋流量與拒答回報（接 12/20 那則）",
+      "summary": "週末 HN 出現幾個反彈：MITNC-1.0 授權（2,074 分）條款源自 MIT，但把 Anthropic、它的爬蟲和訓練、評估、蒸餾管線排除，作者自己說這是 source-available 而非 OSI 開源；robotic 這個 repo（約 1,350 分）提供 nftables 和 Cloudflare WAF 規則，按 Anthropic 註冊的 ASN 和公布的爬蟲與服務 IP 擋流量。另一則約 1,820 分的討論串裡，一位辦過 TCR 分析課程的使用者說 Opus 拒絕替一份程式做 code review，留言也回報生物、底層程式和系統強化工作被拒。",
+      "counter": "同一串也有人說生物相關的拒答很少見，或天天用 Opus 5.5 做安全強化從沒被拒過，多人覺得拒不拒看措辭和前文；串裡沒有 Anthropic 員工回應。",
+      "url": "https://github.com/the-shop/mitnc",
+      "source": "github.com",
+      "body": true
+    }
+  ]
+}
