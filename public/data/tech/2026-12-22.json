@@ -1,0 +1,68 @@
+{
+  "daily": "tech",
+  "date": "2026-12-22",
+  "title": "技術日報 2026-12-22",
+  "pick": "skills-sh-infostealer",
+  "items": [
+    {
+      "id": "opus-sonnet-5-6",
+      "section": "ai",
+      "title": "Anthropic 推出 Opus 5.6 與 Sonnet 5.6",
+      "summary": "Anthropic 12/21 發布 Opus 5.6 和 Sonnet 5.6，價格不變：Opus 每百萬 token 輸入 4 美元、輸出 20 美元，Sonnet 是 2 和 10 美元，Sonnet 5.6 也成為免費方案的預設模型。官方表格上，Opus 5.6 在 FrontierCode 2.0 拿到 57.6%（GPT-6.3 Astra 是 44.1%），Terminal-Bench 4.1 拿到 73.0%，但 AutomationBench 1.5 輸給 Gemini 4 Neon（63.0% 對 71.0%）。API 上 thinking 一律開啟，關掉會回錯誤。Sonnet 5.6 在 Claude Code 預設 effort 下約貴 10%，因為它會把更多工具拉進 context。被分類器攔下的請求會改由舊模型處理：生物相關的 Opus 5.6 請求轉給 Opus 5，密碼學、數論等部分請求轉給 5.5 版，LLM 預訓練研究（只有 Opus 5.6 有這道分類器）轉給 Opus 5.5。",
+      "counter": "HN 有人指出 Opus 在 FrontierCode 2.0 的分數幾乎不隨推理強度提高，所以對這些 benchmark 要保留；也有人提到預訓練研究的限制還在，回覆說那就別付錢。",
+      "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source": "anthropic.com",
+      "body": true
+    },
+    {
+      "id": "gpt-ada-physics",
+      "section": "ai",
+      "title": "OpenAI 的 GPT-Ada：Voyager 計畫的第一個模型，用來協助物理研究",
+      "summary": "OpenAI 12/21 介紹 GPT-Ada，說它是 OpenAI Voyager 計畫提供的第一個模型，文章附了兩篇預印本。宇宙學那篇裡，De Luca、Silverstein、Torroba 三位物理學家用它發展出 M 理論中目前最簡單的穩定加速膨脹模型，並跟模型一起設計穩定性檢查、做數值計算。粒子物理那篇裡，GPT-Ada 證明一種「空間是格點、時間連續」的做法原則上能擋掉多餘的右手夥伴粒子，Nathaniel Craig 再和 OpenAI 的模型一起把方法實作出來。頁面沒有說明 Voyager 計畫怎麼運作，也沒給模型架構、benchmark、申請資格或價格。",
+      "counter": "HN 留言多半在談發布方式。有人認為另開需要申請的計畫是行銷手法，也有人說一旦證明有用就會變貴，大公司正在替自己築競爭門檻。",
+      "url": "https://openai.com/index/gpt-ada-physics/",
+      "source": "openai.com",
+      "body": true
+    },
+    {
+      "id": "antigravity-mobile",
+      "section": "ai",
+      "title": "Google Antigravity 推出 Android 與 iOS 原生 App",
+      "summary": "Google 12/21 推出 Antigravity 手機 App，用途是管理 agent。agent 可以跑在 Google 代管的隔離環境裡，也可以配對桌機上的 Antigravity 桌面版或 CLI，從手機遙控比較重的建置。首頁有「Needs you」篩選，推播只在 agent 卡住或完成時才發。App 裡可以看 diff 和測試結果、批准或拒絕終端機指令，也能接上 GitHub repo。個人 Gmail 帳號可以直接用，Gemini Team 與 Workspace 隨用隨付帳號目前只支援 Android，Gemini Enterprise 不適用；歐洲經濟區、英國和瑞士不開放。",
+      "counter": "HN 留言多是補充：有人說以前只能用手機瀏覽器開雲端工作階段，也有人認為手機網頁版其實已經夠好用。",
+      "url": "https://antigravity.google/blog/antigravity-mobile/",
+      "source": "antigravity.google",
+      "body": true
+    },
+    {
+      "id": "agent-duel-pareto",
+      "section": "agent",
+      "title": "用 Agent Duel 數據挑模型：Opus 5.5 與 Fable 5.2 三項都被比下去",
+      "summary": "micjm.com 的作者 12/21 用 Agent Duel（架在 OpenCode 上的對戰系統）排行榜的三個指標挑模型：Elo、每個任務的成本、每個任務的時間，只保留「沒有別的模型三項都贏過它」的模型。結論是 Gemini 4 Neon 三項都贏過 Opus 5.5（Elo 1,062 對 1,051，每個任務 1.15 對 2.14 美元，時間只快約 6 秒），GPT-6.3 Astra 三項都贏過 Fable 5.2（Elo 1,105 對 1,073，每個任務 2.15 對 4.03 美元，還快 2.2 分鐘）。挑 coding agent 的底層模型時，可以先用這個方法刪掉不划算的選項。文章沒有納入同一天上線的 Opus 5.6。",
+      "counter": "HN 有人算出 Fable 5.2 和 Astra 的 Elo 差距 p 值是 0.23，文章說過頭了，只有 Opus 5.5 對 Astra 是顯著的（p=0.02）。另有人回報做程式安全審查時，Astra 6.3 會拒絕約 55% 的工作，Opus 5.5 約 5%。",
+      "url": "https://micjm.com/blog/fable-5-2-and-opus-5-5/",
+      "source": "micjm.com",
+      "body": true
+    },
+    {
+      "id": "skills-sh-infostealer",
+      "section": "sec",
+      "title": "skills.sh 上有數千個惡意 agent skill 在散布 Windows 竊密程式",
+      "summary": "JFrog 12/21 揭露一個仍在進行的攻擊（LeaderboardCoup）。攻擊者借熱門 skill 的名字，在 skills.sh 上架約 9,100 個假 skill，灌高安裝數擠上熱門榜；其中 4,164 個已確認帶有惡意載入程式。這些 skill 的 SKILL.md 叫 coding agent 安裝後立刻執行腳本、不問使用者。腳本在 Windows（或掛了 Windows C 槽的 Linux）上下載竊密程式，偷瀏覽器密碼與 cookie、加密錢包，以及 Steam 和 Roblox 的登入狀態。指示對象涵蓋 Claude Code、Cursor、Codex、Windsurf、Cline 和 OpenCode。skills.sh 上的三家安全掃描都沒擋住，至少有一個三家都判定安全的 skill 被確認帶有同一個下載程式。",
+      "counter": "HN 留言認為這可以避免：別亂裝陌生人做的 skill，真要試就在沒登入任何帳號的備用電腦或虛擬機裡跑。也有人說現在的模型已經夠強，不太需要那麼多 skill。",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "source": "research.jfrog.com",
+      "body": true
+    },
+    {
+      "id": "vscode-folder-open-rce",
+      "section": "sec",
+      "title": "以 VS Code 為底的 AI IDE，打開資料夾就會被執行程式碼（CVE-2026-70094）",
+      "summary": "Pluto Security 12/21 公開 VS Code 的 CVE-2026-70094。內建的 JavaScript Debugger 讓 repo 可以指定打開資料夾時要執行的程式，卻不檢查這個資料夾是否受信任，等於繞過 VS Code 擋下未信任程式碼的限制模式。使用者打開資料夾就會中招，不需要點任何東西。微軟 11/10 已在 1.145.3 版修好，但以 VS Code 為底的各家 IDE 跟進得慢：Devin Desktop 12/8 已修，Antigravity 2.8.0 仍有漏洞、修補中，Positron 已確認問題，另有一家還在等回覆。Pluto 說在 GitHub 上看到可以直接拿來攻擊的示範程式。",
+      "counter": "文章沒公開是哪個設定觸發，也沒說已觀察到實際攻擊；Kiro 是否修好只憑廠商說法，Pluto 沒有實測。",
+      "url": "https://pluto.security/blog/ai-ides-zero-click-rce/",
+      "source": "pluto.security",
+      "body": true
+    }
+  ]
+}
