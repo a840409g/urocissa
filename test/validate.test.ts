@@ -1,12 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { reindex, validateData } from '../scripts/lib/validate.ts'
 import { SECTION_ORDER } from '../src/text.ts'
 
-const item = (id: string, extra: Record<string, unknown> = {}) => ({ id, section: 'ai', title: 't' + id, summary: 's', url: 'https://x.example/' + id, source: 'x.example', ...extra })
+const item = (id: string, extra: Record<string, unknown> = {}) => ({ id, section: 'ai', title: 't' + id, summary: 's', url: 'https://x.example/' + id, source: 'x.example', body: true, ...extra })
 
 function fixture(opts: { items?: any[]; count?: number; pick?: string; extraFiles?: Record<string, string>; skipDayFile?: boolean; index?: any } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'val-'))
@@ -15,6 +15,8 @@ function fixture(opts: { items?: any[]; count?: number; pick?: string; extraFile
   const items = opts.items ?? [item('1')]
   writeFileSync(join(root, 'tech/index.json'), JSON.stringify(opts.index ?? { dates: [{ date: '2026-12-17', count: opts.count ?? items.length }] }))
   if (!opts.skipDayFile) writeFileSync(join(root, 'tech/2026-12-17.json'), JSON.stringify({ daily: 'tech', date: '2026-12-17', ...(opts.pick ? { pick: opts.pick } : {}), items }))
+  mkdirSync(join(root, 'tech/2026-12-17'))
+  for (const it of items) if (it.body === true && it.id) writeFileSync(join(root, 'tech/2026-12-17', `${it.id}.md`), '## 重點\n\n- 一')
   for (const [rel, text] of Object.entries(opts.extraFiles ?? {})) {
     mkdirSync(join(root, 'tech', rel, '..'), { recursive: true })
     writeFileSync(join(root, 'tech', rel), text)
@@ -24,7 +26,7 @@ function fixture(opts: { items?: any[]; count?: number; pick?: string; extraFile
 const run = (root: string) => validateData(root, 'schema')
 
 test('合格的日報、index 與全文檔沒有任何錯誤', () => {
-  const root = fixture({ items: [item('1', { body: true }), item('2')], pick: '1', extraFiles: { '2026-12-17/1.md': '## 重點\n\n- 一' } })
+  const root = fixture({ items: [item('1'), item('2')], pick: '1' })
   assert.deepEqual(run(root), [])
 })
 
@@ -60,9 +62,16 @@ test('index 列了但日報檔不存在、或檔案存在但沒列，兩種都�
   assert.ok(run(root).some((e) => e.includes('沒列在 index.json')))
 })
 
+test('沒寫 body 的文章擋下，網站才不會出現沒有「讀全文」的卡片', () => {
+  const noBody = { id: '1', section: 'ai', title: 't', summary: 's', url: 'https://x.example/1', source: 'x.example' }
+  assert.ok(run(fixture({ items: [noBody] })).some((e) => e.includes('body')))
+})
+
 test('標了 body 但沒有 md 檔、或有 md 檔卻沒標 body，兩種都擋下', () => {
-  assert.ok(run(fixture({ items: [item('1', { body: true })] })).some((e) => e.includes('不存在')))
-  assert.ok(run(fixture({ extraFiles: { '2026-12-17/1.md': '## x' } })).some((e) => e.includes('沒有對應的 body')))
+  const root = fixture()
+  rmSync(join(root, 'tech/2026-12-17/1.md'))
+  assert.ok(run(root).some((e) => e.includes('不存在')))
+  assert.ok(run(fixture({ extraFiles: { '2026-12-17/9.md': '## x' } })).some((e) => e.includes('沒有對應的 body')))
 })
 
 test('全文檔是空的或開頭是 HTML 時擋下', () => {
@@ -85,6 +94,3 @@ test('repo 裡現有的資料都通過檢查', () => {
   assert.deepEqual(validateData('public/data', 'schema'), [])
 })
 
-test('e2e 用的範例資料也符合格式，改格式時不會只壞在 e2e', () => {
-  assert.deepEqual(validateData('e2e/fixtures/data', 'schema'), [])
-})

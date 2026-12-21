@@ -5,7 +5,7 @@
 ## 流程
 
 1. 在 `public/data/tech/` 寫當天的 `<YYYY-MM-DD>.json`。
-2. **每一則文章都要有全文整理**：寫 `public/data/tech/<YYYY-MM-DD>/<id>.md`，並在 JSON 該則加 `"body": true`。網站只有標了 `body` 的才會出現「讀全文」。檢查目前還沒強制每則都要有，補完既有日報後會強制，之後沒有 `body` 的檔會被擋下。
+2. **每一則文章都要有全文整理**：寫 `public/data/tech/<YYYY-MM-DD>/<id>.md`，並在 JSON 該則加 `"body": true`。沒有 `body` 的檔，檢查會擋下，網站建置失敗。
 3. 更新日期索引：`npm run reindex -- tech`（自動算日期與則數，不要手改 `index.json`）。
 4. 檢查：`npm run validate`，要印出「資料檢查通過」。沒過就修，不要推送。
 5. commit 並推到 `main`。Cloudflare 會自動建置；建置時會再跑一次檢查，沒過就不部署，網站維持上一版。

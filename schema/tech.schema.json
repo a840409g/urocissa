@@ -19,7 +19,7 @@
     "item": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["id", "section", "title", "summary", "url", "source"],
+      "required": ["id", "section", "title", "summary", "url", "source", "body"],
       "properties": {
         "id": { "$ref": "#/definitions/id" },
         "section": { "enum": ["ai", "agent", "arch", "sec", "radar"] },
@@ -28,7 +28,7 @@
         "counter": { "type": "string", "maxLength": 400, "description": "反方或限制，沒有就不寫這個欄位" },
         "url": { "type": "string", "pattern": "^https://[^\\s]+$", "description": "原文，只收 https" },
         "source": { "type": "string", "minLength": 1, "maxLength": 80, "description": "顯示用的出處名稱，例如網域" },
-        "body": { "const": true, "description": "有全文整理時寫 true，並放 <日期>/<id>.md；沒有就不寫這個欄位" }
+        "body": { "const": true, "description": "每一則都要寫 true，並放 <日期>/<id>.md" }
       }
     }
   }
