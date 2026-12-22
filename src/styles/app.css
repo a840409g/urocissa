@@ -3,11 +3,12 @@
   --sans:'Space Grotesk','Noto Sans TC',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,monospace;
   --serif:'Noto Serif TC',serif;
-  --t-bg:#0d1117; --t-card:#161b22; --t-line:#2a323d; --t-green:#7ee787; --t-fg:#e6edf3; --t-mute:#8b95a5; --t-amber:#f2b84b;
+  --t-sum:#c3ccd8; --t-on:#0d1117; --t-bg:#0d1117; --t-card:#161b22; --t-line:#2a323d; --t-green:#7ee787; --t-fg:#e6edf3; --t-mute:#8b95a5; --t-amber:#f2b84b;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#10131a;--surface:#181c25;--fg:#e8ebf2;--mute:#9aa4b5;--line:#2a303c;--btn-line:#3a4150;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#10131a;--surface:#181c25;--fg:#e8ebf2;--mute:#9aa4b5;--line:#2a303c;--btn-line:#3a4150;color-scheme:dark}
 body[data-view="tech"]{--bg:#0d1117}
+body[data-view="finance"]{--bg:#e6ebf1}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans)}
 a{color:inherit;text-decoration:none}
@@ -56,7 +57,7 @@ a.pn:hover .pn-name{text-decoration:underline}
 .sum{color:var(--t-fg);font-size:16px;line-height:1.9}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chips button{min-height:44px;padding:0 16px;border:1px solid var(--t-line);background:var(--t-card);color:var(--t-fg);font-size:14px;font-family:var(--mono)}
-.chips button[aria-pressed="true"]{background:var(--t-green);border-color:var(--t-green);color:#0d1117;font-weight:700}
+.chips button[aria-pressed="true"]{background:var(--t-green);border-color:var(--t-green);color:var(--t-on);font-weight:700}
 .wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;align-items:start}
 .sec h2{display:flex;align-items:baseline;gap:10px;font-size:18px;padding-bottom:10px;border-bottom:1px solid var(--t-line)}
 .sec h2 .n{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--t-mute);font-weight:400}
@@ -65,7 +66,7 @@ a.pn:hover .pn-name{text-decoration:underline}
 .it:last-child{border-bottom:0;padding-bottom:0}
 .it h3{font-size:18px;line-height:1.5}
 .it.done h3{color:var(--t-mute)}
-.it p.s{font-size:15px;line-height:1.85;color:#c3ccd8}
+.it p.s{font-size:15px;line-height:1.85;color:var(--t-sum)}
 .it p.c{font-size:14px;line-height:1.8;color:var(--t-amber);border-left:2px solid var(--t-amber);padding-left:12px}
 .it .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
 .it .row button{min-height:44px;padding:0 12px;border:1px solid var(--t-line);background:transparent;color:var(--t-fg);font-family:var(--mono);font-size:13px}
@@ -101,7 +102,7 @@ a.pn:hover .pn-name{text-decoration:underline}
 .art h1{font-size:28px;line-height:1.4}
 .art-meta{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;font-size:13px}
 .art-meta a{color:var(--t-green);text-decoration:underline}
-.art-sum{font-size:16px;line-height:1.9;color:#c3ccd8;border-left:2px solid var(--t-green);padding-left:14px}
+.art-sum{font-size:16px;line-height:1.9;color:var(--t-sum);border-left:2px solid var(--t-green);padding-left:14px}
 .it .full{min-height:44px;display:inline-flex;align-items:center;padding:0 12px;border:1px solid var(--t-green);color:var(--t-green);font-family:var(--mono);font-size:13px}
 .md{display:flex;flex-direction:column;gap:14px;max-width:72ch}
 .md h2{font-size:20px;line-height:1.5;padding-top:14px;border-top:1px solid var(--t-line)}
@@ -116,3 +117,46 @@ a.pn:hover .pn-name{text-decoration:underline}
 .md th,.md td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--t-line)}
 .md th{font-family:var(--mono);font-size:12px;color:var(--t-mute);white-space:nowrap}
 .md td{min-width:9em}
+
+/* 財經日報：券商看盤風格。沿用技術日報的元件，只換色彩變數與密度 */
+.tk.fin{--t-bg:#e6ebf1;--t-card:#ffffff;--t-line:#c3ccd8;--t-green:#0a4f8f;--t-fg:#1a2230;--t-mute:#4a5668;--t-amber:#7a4a00;--t-sum:#2b3647;--t-on:#ffffff;--mono:var(--sans);--up:#c4161c;--dn:#0b7a3b}
+.fin .in,.fin .in>main{gap:14px}
+.fin .card{padding:16px 18px}
+.fin h1{font-size:28px;letter-spacing:.02em}
+.fin .hd .c2{background:#e3effa}
+.fin .sec{border-top:3px solid var(--t-green)}
+.fin .it p.c{background:#fff1cc;border-left:0;padding:8px 12px}
+.fin .pk-full{width:fit-content;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;background:var(--t-green);color:var(--t-on);font-size:14px;font-weight:700}
+.fin .num{font-family:'JetBrains Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+.fin .up{color:var(--up)}
+.fin .dn{color:var(--dn)}
+.fin .flat{color:var(--t-mute)}
+.mk-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:#d9c46a;border:1px solid #d9c46a}
+.mk-c{display:flex;flex-direction:column;gap:2px;padding:8px 12px;background:#fff7d6}
+.mk-n{font-size:12px;color:var(--t-mute)}
+.mk-c b{font-size:17px;font-weight:600}
+.mk-c .num:last-child{font-size:13px}
+.tw-board{display:flex;flex-wrap:wrap;gap:20px 32px;flex:1 1 100%}
+.tw-l{flex:1 1 280px;display:flex;flex-direction:column;gap:6px}
+.tw-idx{font-size:40px;line-height:1.1;font-weight:600}
+.tw-chg{font-size:17px;font-weight:600}
+.tw-dl{margin:8px 0 0;padding-top:8px;border-top:1px solid var(--t-line);display:flex;flex-direction:column;gap:2px;font-size:14px}
+.tw-dl div{display:flex;justify-content:space-between;gap:12px}
+.tw-dl dt{color:var(--t-mute)}
+.tw-dl dd{margin:0;font-weight:500;text-align:right}
+.tw-r{flex:2 1 380px;display:flex;flex-direction:column;gap:10px}
+.inst{display:grid;grid-template-columns:56px minmax(0,1fr) 92px;align-items:center;gap:12px}
+.inst-n{font-size:14px}
+.inst-v{font-size:15px;text-align:right;font-weight:600}
+.bar{position:relative;height:20px;background:#eef2f7}
+.bar::before{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--t-mute)}
+.bar i{position:absolute;top:0;bottom:0}
+.bar i.up{background:var(--up)}
+.bar i.dn{background:var(--dn)}
+.pn.th-finance{background:#e6ebf1;color:#1a2230}
+.th-finance .ico{border:2px solid #0a4f8f;color:#0a4f8f}
+.th-finance .pn-name{font-weight:700}
+.th-finance .pn-kick{color:#0a4f8f}
+.th-finance .pn-body{border-top:1px solid #c3ccd8}
+.th-finance .lab,.th-finance .more{color:#4a5668}
+.th-finance li small{color:#0a4f8f}

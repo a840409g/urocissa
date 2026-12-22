@@ -6,7 +6,7 @@ import TechShell from '../components/TechShell.vue'
 import NotFoundView from './NotFoundView.vue'
 import { useVm } from '../composables/useVm.ts'
 import { saveFailed, store } from '../store.ts'
-import { dowOf, named, SHORT } from '../text.ts'
+import { dowOf, named, shortOf } from '../text.ts'
 
 const vm = useVm()
 const tick = ref(0)
@@ -31,7 +31,7 @@ function unmark(date: string, id: string) {
       <div class="card"><span class="lab mono">$ cat bookmarks.md</span><h1>收藏（{{ bookmarks.length }} 則）</h1></div>
       <div v-if="bookmarks.length" class="card">
         <article v-for="b in bookmarks" :key="`${b.date}-${b.id}`" class="it bm-it">
-          <span class="dt">{{ b.date }} {{ dowOf(b.date) }}・{{ named(SHORT, b.section) }}</span>
+          <span class="dt">{{ b.date }} {{ dowOf(b.date) }}・{{ named(shortOf(v.d.theme), b.section) }}</span>
           <h3><RouterLink :to="{ path: `/${v.d.id}/${b.date}`, hash: `#i-${b.id}` }">{{ b.title }}</RouterLink></h3>
           <div class="row"><button type="button" aria-pressed="true" @click="unmark(b.date, b.id)">[x] 已收藏</button></div>
         </article>

@@ -7,7 +7,7 @@ defineProps<{ d: Daily }>()
 </script>
 
 <template>
-  <div class="tk">
+  <div class="tk" :class="{ fin: d.theme === 'finance' }">
     <div class="in">
       <nav aria-label="日報導覽">
         <RouterLink to="/">← {{ SITE }}</RouterLink>
