@@ -1,0 +1,244 @@
+{
+  "daily": "finance",
+  "date": "2026-12-23",
+  "title": "財經日報 2026-12-23",
+  "pick": "us-chip-export-bill",
+  "market": {
+    "us": [
+      {
+        "id": "dji",
+        "value": 49781.23,
+        "chg_pct": -0.04
+      },
+      {
+        "id": "spx",
+        "value": 7318.07,
+        "chg_pct": -0.42
+      },
+      {
+        "id": "ndx",
+        "value": 24745.98,
+        "chg_pct": -1.08
+      },
+      {
+        "id": "sox",
+        "value": 9662.64,
+        "chg_pct": -4.57
+      },
+      {
+        "id": "tsm_adr",
+        "value": 347.09,
+        "chg_pct": -3.06
+      },
+      {
+        "id": "txf_night",
+        "value": 38592,
+        "chg_pct": -0.86
+      }
+    ],
+    "tw": {
+      "taiex": {
+        "value": 38667.49,
+        "chg_pct": -2.16
+      },
+      "turnover": 7071.86,
+      "inst": {
+        "foreign": -158.11,
+        "trust": -33.28,
+        "dealer": 0.12
+      },
+      "strong": [
+        "數位雲端",
+        "資訊服務"
+      ],
+      "weak": [
+        "電子零組件",
+        "塑膠",
+        "通信網路"
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "us-close-chip-selloff",
+      "section": "us",
+      "title": "美股小跌，費半重挫 4.57%，晶片股全面走弱",
+      "summary": "美東時間 12/22（週二）收盤，道瓊跌 18.60 點（-0.04%）收 49,781.23 點，標普 500 跌 0.42% 收 7,318.07 點，那斯達克跌 271.30 點（-1.08%）收 24,745.98 點，結束連四漲。費半跌 462.98 點（-4.57%）收 9,662.64 點，再度跌破一萬點。晶片股普遍下跌：AMD 跌 5.8%、美光跌 3.26%、博通跌 2.71%、英特爾跌近 4%；晶片設計軟體股 Cadence 跌 13.86%、Synopsys 跌 10.68%，Cadence 是 2008 年 12 月以來最大單日跌幅。",
+      "risk": "美聯社指出標普 500 多數成分股當天其實上漲，跌勢集中在半導體與 AI 相關股，不代表大盤全面轉弱。",
+      "url": "https://udn.com/news/story/6811/9956793",
+      "source": "經濟日報（聯合新聞網）、StockTitan、民視新聞"
+    },
+    {
+      "id": "tsm-adr-night-futures",
+      "section": "us",
+      "title": "台積電 ADR 跌 3.06%，台指期夜盤收 38,592 點",
+      "summary": "台積電 ADR 收 347.09 美元，跌 3.06%；日月光 ADR 跌 4.58%，聯電 ADR 跌 3.77%。台指期夜盤收 38,592 點，跌 334 點（-0.86%）；盤中一度跌 873 點、下探 38,053 點，之後跌幅收斂。台積電期貨夜盤收 2,140 元，跌 15 元。",
+      "risk": "夜盤收盤比盤中低點回升約 540 點，但自由財經作者仍預估今天可能跳空開低 300 到 500 點以上。",
+      "url": "https://money.udn.com/money/story/123398/9956801",
+      "source": "經濟日報（聯合新聞網）、民視新聞、自由財經"
+    },
+    {
+      "id": "us-chip-export-bill",
+      "section": "us",
+      "title": "美國會通過晶片出口管制現代化法案，等川普簽署",
+      "summary": "參議院 12/20（週日）、眾議院 12/21 以 331 比 0 通過《出口管制現代化法案》（S. 6088）。依 StockTitan 整理，最先進的資料中心 AI 晶片出口到中國及美國武器禁運國家，從「推定拒絕」改為禁止發許可；輝達 H200 等較低階晶片仍可申請，但要至少提前 15 天通知國會。法案也限制關鍵晶片設備賣到中國、維修這些設備要許可，並要求部分透過雲端遠端使用 AI 晶片的情況取得許可。法案要總統簽署才生效。",
+      "risk": "川普是否簽署、何時生效、執行細則怎麼訂都還不確定；中國商務部表示若美方不改變做法將採取反制措施，歐盟也批評法案有域外效力。",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-22-2026",
+      "source": "StockTitan、Yahoo Finance",
+      "body": true
+    },
+    {
+      "id": "nvda-sp-downgrade",
+      "section": "us",
+      "title": "輝達遭標普調降信用評等至 AA-，股價跌 4.6%",
+      "summary": "S&P Global Ratings 把輝達長期信用評等從 AA 調降一級到 AA-，展望負向，代表之後還可能再降。標普說明原因是內部控制有重大缺失，包括高階管理層的疏失，加上可能違反出口管制與進行中的調查帶來信用風險，但也說調查目前尚未確認任何違規。輝達 12/22 收 134.93 美元，跌 4.6%。",
+      "risk": "這是信用評等，不是分析師的股票評等；AA- 仍屬很高的評等，對營運本身的直接影響有限。",
+      "url": "https://www.nownews.com/news/6902942",
+      "source": "NOWnews、StockTitan、經濟日報"
+    },
+    {
+      "id": "us-remote-compute-rule",
+      "section": "us",
+      "title": "美商務部擬禁止中國企業遠端使用美國資料中心 AI 算力",
+      "summary": "Quartz 引述 Bloomberg 12/22 報導，美國商務部接近完成一項規定，要禁止中國公司遠端使用美國資料中心裡的 AI 運算能力，草案正在白宮審查。商務部長 Lutnick 上週在參議院銀行委員會表示，規定幾週內就會公布。StockTitan 轉述 CNBC，把當天 Coherent、科林研發等資料中心相關股的下跌連到這項規定。",
+      "risk": "規定還沒定案，涵蓋範圍與豁免條件都不清楚，股價反應多屬預期。",
+      "url": "https://qz.com/commerce-bar-chinese-firms-ai-data-centers-rule-122226",
+      "source": "Quartz（引述 Bloomberg）、StockTitan"
+    },
+    {
+      "id": "oil-yield-up",
+      "section": "us",
+      "title": "中東能源設施遇襲，布蘭特原油漲 3.63% 至 93.90 美元",
+      "summary": "布蘭特原油 2 月期貨收每桶 93.90 美元，漲 3.63%，已連漲五天、累計漲近 13%；WTI 收 84.34 美元，漲 3.27%。葉門胡塞武裝宣稱攻擊沙烏地吉贊港、烏斯曼尼亞天然氣廠與利雅德的阿美設施，另有一艘巴拿馬籍油輪在伊拉克巴士拉港遇襲。美國 10 年期公債殖利率收在約 5.02%，仍在 5% 以上。",
+      "risk": "攻擊細節部分是交戰方自己的說法，若衝突沒有擴大，油價漲幅可能回吐。",
+      "url": "https://en.sedaily.com/world/2026/12/23/chip-index-tumbles-46-percent-as-us-export-control-bill",
+      "source": "首爾經濟、StockTitan、美國財政部殖利率資料"
+    },
+    {
+      "id": "asia-markets-1222",
+      "section": "us",
+      "title": "亞股昨天同步走弱，韓股跌 2.21%",
+      "summary": "12/22 日經 225 跌 0.69% 收 61,013.60 點，韓國 KOSPI 跌 2.21% 收 5,173.41 點，SK 海力士跌逾 5%。晶片股是亞股跌勢的主因。",
+      "risk": "有報導指出東證指數當天反而小漲 0.30%，跌勢主要集中在晶片權值股，不是全面賣壓。",
+      "url": "https://www.hkmoneyclub.com/en/2026/12/22/japan-south-korea-stocks-close-lower-as-kospi-falls-2-21-sk-hynix-drops-over-5/",
+      "source": "HK MoneyClub、TradingKey"
+    },
+    {
+      "id": "tw-1222-close",
+      "section": "tw",
+      "title": "加權指數跌 853 點收 38,667 點，跌破月線",
+      "summary": "12/22 加權指數收 38,667.49 點，跌 853.20 點（-2.16%），成交值 7,071.86 億元。台積電跌 50 元收 2,145 元，拖累指數近 400 點；聯發科跌 2.61% 收 3,730 元，台達電跌 4.5% 收 1,060 元。櫃買指數只小跌 0.26%。",
+      "risk": "賣壓主要來自美國晶片管制對 AI 供應鏈的擔憂；如果之後公布的細則比預期溫和，這次跌勢可能有過度反應。",
+      "url": "https://udn.com/news/story/7251/9955480",
+      "source": "經濟日報（聯合新聞網）、CMoney"
+    },
+    {
+      "id": "tw-inst-1222",
+      "section": "tw",
+      "title": "三大法人合計賣超 191 億元",
+      "summary": "12/22 外資賣超 158.11 億元，投信賣超 33.28 億元，自營商小買 0.12 億元，合計賣超 191.27 億元。外資與投信同步站在賣方，前一天外資才買超約 472 億元。",
+      "risk": "年底前外資常有調節，單日賣超不一定代表趨勢反轉。",
+      "url": "https://udn.com/news/story/7251/9955480",
+      "source": "經濟日報（聯合新聞網）、中央社、鉅亨網"
+    },
+    {
+      "id": "tw-robot-vs-pcb",
+      "section": "tw",
+      "title": "強勢：機器人族群；弱勢：PCB、CCL、網通等 AI 硬體",
+      "summary": "瑞昱連兩天漲停收 850 元，創五個多月新高，市場歸因於機器人題材；達發、新代也漲停，上銀漲 7.45% 收 411.5 元。弱勢方面欣興、智邦跌停，台光電跌近 9%。",
+      "risk": "機器人題材目前多是預期，個股短線漲多，消息一變容易回檔。",
+      "url": "https://inews.setn.com/news/1959711",
+      "source": "三立新聞、CMoney、自由財經"
+    },
+    {
+      "id": "rare-earth-rally",
+      "section": "theme",
+      "title": "稀土股大漲，市場押注中國反制",
+      "summary": "MP Materials 12/22 漲 13.95%，USA Rare Earth 漲 7.31%。中國商務部表示若美方不改變做法將採取反制措施，但沒有點名稀土，也還沒宣布新的稀土出口措施。實際數據反而是中國 11 月對美出口稀土磁鐵 678 噸，月增 20%，是 2025 年 1 月以來最高。",
+      "risk": "美中關稅休兵 1/10 到期，中國現在限制磁鐵可能危及延長談判，短期真的出手的機率不一定高。",
+      "url": "https://www.financialmarkets.com/article/chinas-rare-earth-magnet-shipments-to-the-us-hit-their-highest-since-january-202",
+      "source": "financialmarkets.com、StockTitan、首爾經濟"
+    },
+    {
+      "id": "pjm-capacity-shortfall",
+      "section": "theme",
+      "title": "美國 PJM 電網容量拍賣短缺創紀錄，AI 用電題材再升溫",
+      "summary": "PJM 12/22 公布 2029/2030 年度容量拍賣，結算價每 MW-日 337.83 美元，碰到價格上限；比可靠度需求少 16,313 MW，上一次拍賣是少 6,831 MW。PJM 表示尖峰負載預測增加 5,963 MW，主要來自大型用電戶，並點名資料中心用電是部分地區輸電能力下降的原因。",
+      "risk": "價格被上限壓住，PJM 估算若沒有上下限，總成本會從 162 億美元增加到約 324 億美元，可能帶來政治壓力和規則修改。",
+      "url": "https://www.pjm.com/-/media/DotCom/markets-ops/rpm/rpm-auction-info/2029-2030/2029-2030-bra-results-report.pdf",
+      "source": "PJM 官方報告"
+    },
+    {
+      "id": "panpi-kawasaki-robot",
+      "section": "theme",
+      "title": "廣宇與川崎重工合資做 AI 人形機器人",
+      "summary": "鴻海集團的廣宇 12/22 宣布與日本川崎重工在台灣成立 AI 機器人合資公司，鴻海集團創投與廣宇合計持股 51%。公司初期以川崎的工業與人形機器人技術為基礎，聚焦半人形機器人，先導入智慧工廠與智慧醫院，商業模式包括銷售、租賃、系統整合、維護與 AI Agent 訂閱。資本額因川崎內部審議還沒完成，暫未公布。",
+      "risk": "資本額、時程都沒公開，什麼時候能貢獻營收還不清楚。",
+      "url": "https://udn.com/news/story/7252/9956217",
+      "source": "經濟日報（聯合新聞網）、科技新報"
+    },
+    {
+      "id": "ast-telco-jv",
+      "section": "theme",
+      "title": "低軌衛星：美國三大電信合資選定 AST SpaceMobile",
+      "summary": "AT&T、Verizon、T-Mobile 的合資公司 12/21 選 AST SpaceMobile 為第一個手機直連衛星策略夥伴，AST 股價當天盤中一度漲約 20%。AST 目前有 13 顆衛星在軌，預計 2027 年開始商轉，但要看發射進度與主管機關核准。",
+      "risk": "目前只是原則性同意，還要簽正式合約；合作不是獨家，SpaceX 的 Starlink 是直接競爭對手。",
+      "url": "https://about.att.com/story/2026/jv-ast-satellite-partner.html",
+      "source": "AT&T 新聞稿、Yahoo Finance"
+    },
+    {
+      "id": "us-consumer-confidence",
+      "section": "macro",
+      "title": "美國 12 月消費者信心重挫至 92.2",
+      "summary": "Conference Board 12 月消費者信心指數 92.2，比 11 月修正後的 102.4 少 10.2 點，多家媒體指出是 2020 年 4 月以來最大單月跌幅，幾乎抹去 11 月的漲幅。調查截至 12/16，正逢 Fed 釋出升息訊號之後。",
+      "risk": "單月數據波動大，可能被升息消息放大，不宜過度解讀；各家對市場預期值的說法不一，這裡不列。",
+      "url": "https://stockanalysis.com/news/conference-board-consumer-confidence-december-2026/",
+      "source": "StockAnalysis、首爾經濟、Advisor Perspectives"
+    },
+    {
+      "id": "us-pce-tonight",
+      "section": "macro",
+      "title": "今晚 21:30 公布 11 月 PCE 與第三季 GDP 終值",
+      "summary": "美國 11 月 PCE 物價與第三季 GDP 第三次估值在台灣時間今晚 9 點半公布。Fed 12/9 以 12 比 0 升息一碼到 4.00% 到 4.25%。10 月 PCE 年增 3.8%、核心 3.3%；高盛預估 11 月核心 PCE 月增 0.21%，美銀 0.25%。第三季 GDP 第二次估值為年化 4.3%。截至 12/15，市場估 1 月再升息機率約 80% 到 85%。另外美股 12/24 提早收盤，台股 12/25 休市。",
+      "risk": "目前沒有彙整好的共識值，數據偏熱可能推高殖利率與 1 月升息押注，對股市與新台幣都是壓力。",
+      "url": "https://admiralmarkets.com/analytics/traders-blog/us-pce-and-gdp-preview-23-december-2026",
+      "source": "Admirals（引述各銀行）"
+    },
+    {
+      "id": "tw-export-orders-nov",
+      "section": "macro",
+      "title": "11 月外銷訂單 1,309.8 億美元創新高，年增 79.4%",
+      "summary": "經濟部 12/22 公布，11 月外銷訂單 1,309.8 億美元創單月新高，年增 79.4%，連續 22 個月正成長；1 到 11 月累計 1.074 兆美元，年增 60.9%。電子產品年增 104.9%，資通訊年增 85.1%；美國接單 560.1 億美元，年增 96.9%。經濟部預估 12 月 1,231 億到 1,270 億美元，年增 61.6% 到 66.7%，全年有機會首度突破 1.2 兆美元。",
+      "risk": "成長集中在 AI 相關產品，預測前提是 AI 需求延續；光學器材年減 2.9%，是唯一衰退項目，部分東協伺服器訂單也受美國管制影響月減。",
+      "url": "https://www.cna.com.tw/news/afe/202612220248.aspx",
+      "source": "中央社、經濟日報"
+    },
+    {
+      "id": "twd-1222",
+      "section": "macro",
+      "title": "新台幣貶 8.8 分收 33.12 元",
+      "summary": "12/22 新台幣兌美元收 33.12 元，貶 8.8 分，結束連兩天升值。中央社原文沒有寫原因，其他媒體把它連到美國晶片管制引發的股匯雙殺。",
+      "risk": "外資若持續賣超匯出，新台幣可能續貶。",
+      "url": "https://www.cna.com.tw/news/afe/202612220179.aspx",
+      "source": "中央社、經濟日報"
+    },
+    {
+      "id": "accton-entity-alias",
+      "section": "corp",
+      "title": "智邦遭實體清單「別名」波及，重訊澄清後仍跌停",
+      "summary": "美國商務部擴大實體清單，列入台灣華運國際物流，並把「Accton Technology Corporation」標為華運的別名。智邦 12/19 重訊表示不是華運的別名或關係企業，雙方只有大園倉庫租賃與報關運輸合約，已暫停相關作業、改由其他物流商接手，並委任美國律師申請移除別名標註。12/22 股價仍跌停至 1,660 元。",
+      "risk": "移除別名要經美國審查委員會同意，時間不確定；在更正前客戶可能因法遵審查放慢下單。",
+      "url": "https://finance.technews.tw/2026/12/20/accton-technology-corporation-20261219/",
+      "source": "科技新報、自由財經、CMoney"
+    },
+    {
+      "id": "unimicron-buyback-done",
+      "section": "corp",
+      "title": "欣興 3,000 張庫藏股買完，股價仍跌停",
+      "summary": "欣興 12/8 董事會決議買回 3,000 張庫藏股，12/22 重訊全數買完。當天股價仍跌停收 586 元。股價 10 月初創下 1,420 元歷史高點，11 月下旬最低到 484.5 元。",
+      "risk": "庫藏股執行完後少了一股固定買盤。",
+      "url": "https://www.setn.com/news/1960067",
+      "source": "三立新聞、MoneyDJ"
+    }
+  ]
+}
