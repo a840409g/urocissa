@@ -3,10 +3,24 @@ export const SECTIONS: Record<string, string> = { ai: 'AI 工具與平台更新'
 export const SHORT: Record<string, string> = { ai: 'AI 工具', agent: 'Agent', arch: '架構', sec: '安全', radar: '雷達' }
 export const SECTION_ORDER = Object.keys(SECTIONS)
 
+const FIN_SECTIONS: Record<string, string> = { us: '美股與國際盤', tw: '台股昨日盤勢', theme: '題材', macro: '總經與央行', corp: '公司與財報' }
+const FIN_SHORT: Record<string, string> = { us: '美股', tw: '台股', theme: '題材', macro: '總經', corp: '公司' }
+const BY_THEME: Record<string, { sections: Record<string, string>; short: Record<string, string> }> = {
+  tech: { sections: SECTIONS, short: SHORT },
+  finance: { sections: FIN_SECTIONS, short: FIN_SHORT },
+}
+const themeOf = (theme: string | undefined) => BY_THEME[theme ?? 'tech'] ?? BY_THEME.tech!
+export const sectionsOf = (theme?: string): Record<string, string> => themeOf(theme).sections
+export const shortOf = (theme?: string): Record<string, string> => themeOf(theme).short
+export const orderOf = (theme?: string): string[] => Object.keys(sectionsOf(theme))
+
 const DOW = '日一二三四五六'
 
 export const md = (date: string): string => { const [, m, d] = date.split('-'); return `${Number(m)}/${Number(d)}` }
 export const dowOf = (date: string): string => '週' + DOW[new Date(`${date}T00:00:00`).getDay()]
 export const named = (map: Record<string, string>, key: string): string => (Object.hasOwn(map, key) ? map[key]! : key)
-const rank = (s: string): number => (SECTION_ORDER.includes(s) ? SECTION_ORDER.indexOf(s) : SECTION_ORDER.length)
-export const bySection = <T extends { section: string }>(items: T[]): T[] => [...items].sort((a, b) => rank(a.section) - rank(b.section))
+export const bySection = <T extends { section: string }>(items: T[], theme?: string): T[] => {
+  const order = orderOf(theme)
+  const rank = (s: string): number => (order.includes(s) ? order.indexOf(s) : order.length)
+  return [...items].sort((a, b) => rank(a.section) - rank(b.section))
+}

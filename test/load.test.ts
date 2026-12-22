@@ -145,3 +145,11 @@ test('內頁：當天日報讀不到時帶錯誤、item 為空，由畫面提示
   assert.equal(vm.item, null)
   assert.ok(vm.err)
 })
+
+test('財經日報（theme finance）進得去日報頁，不會被當成找不到', async () => {
+  const fin = { dailies: [{ id: 'finance', name: '財經日報', theme: 'finance', dir: 'finance' }] }
+  const s = createStore({ storage: memoryStorage(), fetchFn: files({ '/data/dailies.json': jsonRes(fin), '/data/finance/index.json': idx('2026-12-23'), '/data/finance/2026-12-23.json': jsonRes({ ...day('2026-12-23'), daily: 'finance' }) }) })
+  const vm = await load(s, { view: 'day', daily: 'finance', date: null })
+  assert.equal(vm.kind, 'day')
+  assert.equal(vm.date, '2026-12-23')
+})
