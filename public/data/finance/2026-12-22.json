@@ -1,0 +1,172 @@
+{
+  "daily": "finance",
+  "date": "2026-12-22",
+  "title": "財經日報 2026-12-22（試刊）",
+  "pick": "pcb-ccl-selloff",
+  "market": {
+    "us": [
+      {
+        "id": "dji",
+        "value": 49799.83,
+        "chg_pct": 0.45
+      },
+      {
+        "id": "spx",
+        "value": 7349.16,
+        "chg_pct": 0.66
+      },
+      {
+        "id": "ndx",
+        "value": 25017.28,
+        "chg_pct": 0.52
+      },
+      {
+        "id": "sox",
+        "value": 10125.62,
+        "chg_pct": -0.67
+      },
+      {
+        "id": "tsm_adr",
+        "value": 358.04,
+        "chg_pct": 0.84
+      },
+      {
+        "id": "txf_night",
+        "value": 39880,
+        "chg_pct": -0.03
+      }
+    ],
+    "tw": {
+      "taiex": {
+        "value": 38667.49,
+        "chg_pct": -2.16
+      },
+      "turnover": 7071.86,
+      "inst": {
+        "foreign": null,
+        "trust": null,
+        "dealer": null
+      },
+      "strong": [
+        "數位雲端",
+        "資訊服務"
+      ],
+      "weak": [
+        "電子零組件",
+        "塑膠",
+        "通信網路"
+      ]
+    }
+  },
+  "items": [
+    {
+      "id": "us-four-day-gain",
+      "section": "us",
+      "title": "美股連四紅，AI 股回溫帶動 S&P 500 漲 0.66%",
+      "summary": "12/21（週一）道瓊收 49,799.83 點漲 0.45%，S&P 500 收 7,349.16 點漲 0.66%，那斯達克收 25,017.28 點漲 0.52%，S&P 500 連四天上漲，是 10 月以來最長的連漲。美聯社指出，部分 AI 相關股重新走強，讓 S&P 500 回到距歷史高點 6% 以內，前一週它一度比高點低了將近 12%。大型科技股全數收紅，Alphabet 漲 2.72%、亞馬遜漲 1.98%。通用汽車漲 7.4%，是 S&P 500 當天漲最多的成分股，也在同一天加入那斯達克 100 指數。",
+      "risk": "美聯社形容近期漲跌來回很大、盤中也常翻轉；殖利率與油價同步走高，連漲能否延續要看本週通膨數據。",
+      "url": "https://www.bnnbloomberg.ca/markets/2026/12/21/us-stocks-roll-to-another-gain-and-wall-streets-longest-winning-streak-since-october/",
+      "source": "美聯社（BNN Bloomberg 轉載）、自由財經"
+    },
+    {
+      "id": "us-10y-above-5",
+      "section": "us",
+      "title": "美國 10 年期公債殖利率回到 5% 以上",
+      "summary": "美國 10 年期公債殖利率 12/21 升到 5.01%，前一個交易日收在 4.98%；布蘭特原油漲 0.7% 到每桶 90.61 美元。Fed 已在 12 月升息一碼，利率區間來到 4.00% 到 4.25%，美聯社指出許多 Fed 官員預期明年至少再升息兩次，因為通膨仍遠高於 2% 的目標。殖利率在週三公布 11 月 PCE 物價前先行走高。",
+      "risk": "殖利率站上 5% 會壓高借貸成本與股票評價，對高本益比的 AI 股壓力最大；若 PCE 低於預期，殖利率可能很快回落。",
+      "url": "https://www.bnnbloomberg.ca/markets/2026/12/21/us-stocks-roll-to-another-gain-and-wall-streets-longest-winning-streak-since-october/",
+      "source": "美聯社（BNN Bloomberg 轉載）"
+    },
+    {
+      "id": "us-chip-export-bill",
+      "section": "us",
+      "title": "美國晶片出口管制法案兩院通過，送川普簽署",
+      "summary": "美國眾議院 12/21 以 331 比 0 通過《出口管制現代化法案》，參議院前一天也已一致通過，現在送交川普簽署。ABC 新聞報導，法案依國會訂的效能門檻把晶片分成兩級：輝達 Blackwell 等先進晶片列為「限制級」，較舊的 H200 列為「涵蓋級」。中文媒體轉述的內容還包括由國會監督先進晶片出口、要求企業追蹤晶片流向以防走私，以及要求盟國進一步限制對中國出售晶片設備。法案通過當天費半逆勢下跌 0.67%。",
+      "risk": "川普是否簽署、何時生效、細則怎麼訂都還沒確定；目前報導對條文的描述不完整，對台廠的實際影響多屬推估。",
+      "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252",
+      "source": "ABC News、新頭殼"
+    },
+    {
+      "id": "anthropic-ndx100-debut",
+      "section": "us",
+      "title": "Anthropic 加入那斯達克 100 首日跌 4.24%",
+      "summary": "Anthropic（ANT）12/21 開盤前正式納入那斯達克 100 指數，當天收 148.50 美元，跌 6.57 美元、跌幅 4.24%，結束連六天上漲；前一個交易日它才大漲近 13%。Yahoo Finance 引述路透報導的摩根大通估算，指數基金被動買盤約 128 億美元，文章認為市場可能已提前反映這筆買盤。相對 83 美元的 IPO 價，股價仍高出約 66%。",
+      "risk": "納入指數的買盤已經發生，之後股價要回到基本面與後續解禁賣壓來看；單日跌幅數字在不同來源間略有出入（有報導寫 7%）。",
+      "url": "https://finance.yahoo.com/technology/article/anthropic-stock-sinks-4-on-its-first-day-in-the-nasdaq-100-214358443.html",
+      "source": "Yahoo Finance"
+    },
+    {
+      "id": "tw-1222-close",
+      "section": "tw",
+      "title": "台股 12/22 跌 853 點收 38,667 點，回吐前一天近八成漲幅",
+      "summary": "加權指數 12/22 收 38,667.49 點，跌 853.20 點、跌幅 2.16%，成交值 7,071.86 億元，盤中最多跌 971 點，跌破月線，也結束連四紅。前一天 12/21 才大漲 1,083.31 點（2.82%），當天三大法人合計買超 602.88 億元。今天弱勢類股是電子零組件（跌 5.08%）、塑膠（跌 4.21%）、通信網路（跌 2.61%）；台積電跌 50 元收 2,145 元，聯發科跌 100 元收 3,730 元。逆勢的是數位雲端（漲 1.64%）與資訊服務（漲 1.38%），櫃買指數只跌 0.26%。",
+      "risk": "今天三大法人買賣超在撰寫時還沒公布，所以行情區塊的法人欄位是空的；下跌原因多是媒體解讀，不一定有單一主因。",
+      "url": "https://udn.com/news/story/7251/9955480",
+      "source": "經濟日報（聯合新聞網）、中央社"
+    },
+    {
+      "id": "pcb-ccl-selloff",
+      "section": "theme",
+      "title": "PCB、載板、CCL 成今天重災區：營收還在長，跌的是評價",
+      "summary": "12/22 載板三雄平均跌 7.83%，欣興跌停收 586 元，景碩跌 8.70%，南電跌 4.82%，銅箔基板龍頭台光電跌 8.99%。優分析指出這些公司營收仍在成長，欣興 11 月營收年增 71.1%，所以這波下跌反映的是對未來需求與評價的擔心。文章整理出兩個壓力來源：美國晶片管制若壓抑中國雲端業者的 AI 建設，需求會往上游傳；三星電機與 LG Innotek 三個月內合計宣布近 10 兆韓元擴產 AI 載板，未來供給可能增加。",
+      "risk": "跌勢與這些消息的因果是分析者推論，沒有直接證明；上游材料仍缺貨漲價，若晶片法案範圍不如預期，評價可能修復。",
+      "url": "https://uanalyze.com.tw/articles/9644364627",
+      "source": "優分析",
+      "body": true
+    },
+    {
+      "id": "leo-starship-test",
+      "section": "theme",
+      "title": "星艦第 16 次試飛，低軌衛星股逆勢走強",
+      "summary": "SpaceX 星艦於台灣時間 12/22 凌晨進行第 16 次試飛，第一級助推器返回發射場並由發射塔機械臂接住，同時把 24 顆第三代星鏈衛星送入軌道；接下來要挑戰回收星艦本體，若成功將是首次完整回收軌道級火箭系統。新頭殼綜合路透、CNBC 與美聯社報導。台股低軌衛星股盤中走強，同欣電漲停，穩懋盤中漲 7.77%，昇達科早盤一度漲 8.75%。",
+      "risk": "文中股價為盤中數字，非收盤；星艦本體回收結果還沒出來，若失敗題材可能降溫，且多數台廠的衛星營收占比不高。",
+      "url": "https://newtalk.tw/news/view/2026-12-22/1078193",
+      "source": "新頭殼"
+    },
+    {
+      "id": "ai-power-vistra-amazon",
+      "section": "theme",
+      "title": "亞馬遜出資評估 960MW 小型核電廠，AI 用電題材再添一筆",
+      "summary": "Vistra、亞馬遜與 X-energy 12/21 宣布，將評估在賓州 Beaver Valley 核電廠旁興建 12 座 Xe-100 小型模組化反應爐，總容量 960MW。已簽的是 Vistra 與 X-energy 的共同開發協議，亞馬遜出資開發，並另簽了 20 年合約購買既有約 1,900MW 核電；新電廠還在可行性評估階段，亞馬遜承諾若可行就長期購電。消息公布後 Vistra 漲 6.5%，X-Energy 漲 9.3%。",
+      "risk": "新電廠只是「潛在」計畫，沒有投資決定、動工或商轉時間表；小型核電在美國仍沒有大規模商轉的先例。",
+      "url": "https://www.prnewswire.com/news-releases/vistra-amazon-and-x-energy-partner-to-advance-development-of-1-gigawatt-advanced-nuclear-project-in-pjm-302972446.html",
+      "source": "Vistra 新聞稿（PR Newswire）、美聯社"
+    },
+    {
+      "id": "us-pce-week",
+      "section": "macro",
+      "title": "本週重頭戲：美國 11 月 PCE 週三晚間公布，耶誕前市場提早收",
+      "summary": "美國 11 月 PCE 物價、第三季 GDP 終值、耐久財訂單與個人所得支出，都在 12/23（週三）公布，台灣時間晚上 9 點半。鉅亨網整理的預期是核心 PCE 年增 3.3%，商傳媒引述的預期是核心 PCE 月增率從 0.3% 放緩到 0.2%，GDP 年化季增率預期維持 4.3%。Fed 12/9 已升息一碼到 4.00% 到 4.25%，點陣圖顯示 2027 年中位數 4.6%，意味再升息兩次。美股 12/24 提早收盤、12/25 休市；台股 12/25 行憲紀念日休市，下個交易日是 12/28。",
+      "risk": "各家預期值不一致，以實際公布為準；數據若偏熱，市場可能提高 1 月再升息的押注，對股市與台幣都是壓力。",
+      "url": "https://news.cnyes.com/news/id/6698069",
+      "source": "鉅亨網、商傳媒、Chase"
+    },
+    {
+      "id": "tw-export-orders-nov",
+      "section": "macro",
+      "title": "11 月外銷訂單今天下午公布，經濟部預估年增近六成",
+      "summary": "經濟部今天（12/22）公布 11 月外銷訂單。經濟部先前預估接單 1,150 億到 1,187 億美元，年增 57.6% 到 62.7%，若達成將是連續 22 個月正成長、連續 4 個月破千億美元；10 月實績為 1,238.2 億美元，年增 78.3%，創單月新高。經濟部認為美國晶片管制不改 AI 趨勢、年底前訂單能見度高，全年可望超過 1.1 兆美元。",
+      "risk": "經濟部自己的廠商調查顯示 11 月接單動向指數 49.3、資訊通信 47.8，都低於 50，代表金額可能比 10 月少。",
+      "url": "https://udn.com/news/story/7238/9950783",
+      "source": "聯合新聞網"
+    },
+    {
+      "id": "accton-entity-list",
+      "section": "corp",
+      "title": "智邦英文名被列入美國實體清單別名，今天跌停",
+      "summary": "美國商務部工業與安全局 12/18 更新實體清單，列入台灣華運國際物流，並把智邦英文名 Accton Technology Corporation 列為華運的別名。智邦 12/19 發重訊表示自己不是列管對象、與華運沒有股權或控制關係，已暫停相關倉儲、報關與運輸，改由其他物流商接手，並委託美國律師申請更正。股價 12/21 盤中重挫後收平盤 1,840 元，12/22 跌停收 1,660 元。新頭殼引述一家美系外資報告，認為影響可控，維持加碼評等、目標價 2,250 元。",
+      "risk": "更正申請要多久、美方是否接受都不確定；在更正前，客戶與供應商可能因法遵審查延遲出貨。",
+      "url": "https://newtalk.tw/news/view/2026-12-22/1078217",
+      "source": "新頭殼、TVBS、經濟日報"
+    },
+    {
+      "id": "capitalone-carscom",
+      "section": "corp",
+      "title": "Capital One 以每股 17 美元現金收購 Cars.com",
+      "summary": "Capital One 同意以每股 17 美元現金收購汽車買賣平台 Cars.com，交易估值 9.93 億美元。消息公布後 Cars.com 股價大漲 32%，Capital One 跌 0.3%。",
+      "risk": "交易還需股東與主管機關同意；收購價與股價的差距會反映市場對交易完成的信心。",
+      "url": "https://www.bnnbloomberg.ca/markets/2026/12/21/us-stocks-roll-to-another-gain-and-wall-streets-longest-winning-streak-since-october/",
+      "source": "美聯社（BNN Bloomberg 轉載）"
+    }
+  ]
+}
