@@ -27,12 +27,15 @@ try {
   await new Promise((r) => (ws.onopen = r))
   let blocked = null
   let slow = null
+  let rewrite = null
   ws.onmessage = (m) => {
     const d = JSON.parse(m.data)
     if (d.id && pending.has(d.id)) { pending.get(d.id)(d); pending.delete(d.id) }
     if (d.method === 'Fetch.requestPaused') {
       const { requestId, request } = d.params
-      const file = FIXTURES + new URL(request.url).pathname
+      let pathname = new URL(request.url).pathname
+      if (rewrite && pathname === rewrite[0]) pathname = rewrite[1]
+      const file = FIXTURES + pathname
       const serve = () => existsSync(file)
         ? send('Fetch.fulfillRequest', { requestId, responseCode: 200, responseHeaders: [{ name: 'content-type', value: file.endsWith('.md') ? 'text/markdown' : 'application/json' }], body: readFileSync(file).toString('base64') })
         : send('Fetch.fulfillRequest', { requestId, responseCode: 404, body: '' })
@@ -131,5 +134,35 @@ try {
   await goto('/tech/2026-12-14')
   check('週一有雷達區', (await ev('document.body.textContent')).includes('新技術雷達'))
   await goto('/')
+  check('入口頁有技術與財經兩塊，財經塊用財經主題', (await ev('document.querySelectorAll(".pn").length')) === 2 && (await ev('!!document.querySelector(".pn.th-finance")')) && (await ev('document.querySelector(".th-finance").textContent')).includes('美股'))
+
+  await goto('/finance')
+  check('財經日報頁標題是日報名稱，不是技術日報的指令樣式', (await ev('document.querySelector("h1").textContent')) === '財經日報' && (await ev('!!document.querySelector(".tk.th-finance")')))
+  check('行情帶有六格，台積電 ADR 沒有數字時顯示「–」而不是 NaN', (await ev('document.querySelectorAll(".mk-c").length')) === 6 && (await ev('[...document.querySelectorAll(".mk-c")].map((c) => c.textContent).join("|")')).includes('台積電 ADR–') && !(await ev('document.body.textContent')).includes('NaN'))
+  check('漲跌帶 ▲▼ 符號，漲紅跌綠（台股慣例）', (await ev('document.querySelector(".mk-c .dn").textContent')).startsWith('▼ 0.32%') && (await ev('document.querySelector(".mk-c .up").textContent')).startsWith('▲') && (await ev('getComputedStyle(document.querySelector(".mk-c .up")).color')) === 'rgb(196, 22, 28)' && (await ev('getComputedStyle(document.querySelector(".mk-c .dn")).color')) === 'rgb(11, 122, 59)')
+  check('台股盤勢顯示加權、成交量與強弱類股', (await ev('document.querySelector(".tw-idx").textContent')) === '23,100.20' && (await ev('document.querySelector(".tw-dl").textContent')).includes('3,850 億') && (await ev('document.querySelector(".tw-dl").textContent')).includes('電子、航運'))
+  check('三大法人條形圖：外資賣超向左到邊，投信買超向右', (await ev('document.querySelectorAll(".inst").length')) === 3 && (await ev('document.querySelector(".inst .bar i").style.width')) === '50%' && (await ev('document.querySelector(".inst .bar i").style.left')) === '0%' && (await ev('document.querySelectorAll(".inst .bar i")[1].style.left')) === '50%' && (await ev('document.querySelector(".inst-v").textContent')).startsWith('▼ −52.3'))
+  check('五個分區依美股、台股、題材、總經、公司的順序，名稱是財經的', (await ev('[...document.querySelectorAll(".sec h2")].map((h) => h.childNodes[0].textContent).join("|")')) === '美股與國際盤|台股昨日盤勢|題材|總經與央行|公司與財報')
+  check('每則顯示「風險」，不出現技術日報的「反方」', (await ev('document.querySelectorAll(".it p.c").length')) === 6 && (await ev('document.querySelector(".it p.c").textContent')).startsWith('風險') && !(await ev('document.body.textContent')).includes('反方'))
+  check('只有今日一篇有讀全文', (await ev('document.querySelectorAll(".it .full").length')) === 1 && (await ev('document.querySelector(".pk-full").getAttribute("href")')) === '/finance/2026-12-23/ai-server-orders')
+  await ev('document.querySelector(".pk-full").click()'); await sleep(900)
+  check('點今日一篇的讀全文進到全文頁，顯示 Markdown 表格與財經分區名', (await ev('location.pathname')) === '/finance/2026-12-23/ai-server-orders' && (await ev('!!document.querySelector(".md table")')) && (await ev('document.querySelector(".art .lab").textContent')).includes('題材'))
+  await goto('/tech/2026-12-17')
+  check('技術日報不受影響：沒有行情區塊也沒有財經樣式', !(await ev('!!document.querySelector(".mk-strip, .tw-board, .tk.th-finance")')) && (await ev('document.querySelector("h1").textContent')) === '$ cat 2026-12-17.md')
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+  await goto('/finance')
+  check('手機寬度 390：沒有橫向捲動，行情帶至少兩欄', (await ev('document.documentElement.scrollWidth')) <= 390 && (await ev('new Set([...document.querySelectorAll(".mk-c")].map((c) => Math.round(c.getBoundingClientRect().left))).size')) >= 2)
+  await send('Emulation.clearDeviceMetricsOverride')
+  await goto('/finance')
+  await ev('document.querySelector("#i-ai-server-orders .row button:first-of-type").click()')
+  await ev('document.querySelector("nav a[href=\\"/finance/bookmarks\\"]").click()'); await sleep(600)
+  check('財經收藏頁用財經分區名與一般標題，不出現終端機指令樣式', (await ev('document.querySelector(".bm-it .dt").textContent')).includes('題材') && !(await ev('document.body.textContent')).includes('$ cat') && !(await ev('document.body.textContent')).includes('$ ls'))
+  rewrite = ['/data/finance/index.json', '/data/finance/empty-index.json']
+  await goto('/finance')
+  check('財經日報還沒有資料時，標題是日報名稱並說明還沒有日報', (await ev('document.querySelector("h1").textContent')) === '財經日報' && (await ev('document.body.textContent')).includes('還沒有日報'))
+  rewrite = null
+  rewrite = ['/data/dailies.json', '/data/dailies.tech-only.json']
+  await goto('/')
   check('入口頁單一日報撐滿寬度', (await ev('getComputedStyle(document.querySelector(".pn")).flexBasis')) === '100%' || (await ev('document.querySelector(".pn").getBoundingClientRect().width >= document.querySelector(".rail").getBoundingClientRect().width - 2')))
+  rewrite = null
 } catch (e) { console.log('❌ 腳本錯誤', e); results.push(false) } finally { chrome.kill(); server.kill(); process.exit(results.every(Boolean) ? 0 : 1) }

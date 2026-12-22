@@ -11,6 +11,7 @@ defineEmits<{ mark: [kind: MarkKind] }>()
     <h3>{{ item.title }}</h3>
     <p class="s">{{ item.summary }}</p>
     <p v-if="item.counter" class="c"><b>反方　</b>{{ item.counter }}</p>
+    <p v-if="item.risk" class="c"><b>風險　</b>{{ item.risk }}</p>
     <div class="row">
       <button type="button" :aria-pressed="bm" @click="$emit('mark', 'bm')">{{ bm ? '[x] 已收藏' : '[ ] 收藏' }}</button>
       <button type="button" :aria-pressed="read" @click="$emit('mark', 'read')">{{ read ? '[x] 已讀' : '[ ] 已讀' }}</button>

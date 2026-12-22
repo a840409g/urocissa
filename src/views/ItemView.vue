@@ -7,7 +7,7 @@ import NotFoundView from './NotFoundView.vue'
 import { useVm } from '../composables/useVm.ts'
 import { parseMarkdown } from '../data/markdown.ts'
 import { safeUrl } from '../data/safe-url.ts'
-import { dowOf, md, named, SECTIONS } from '../text.ts'
+import { dowOf, md, named, sectionsOf } from '../text.ts'
 
 const vm = useVm()
 const v = computed(() => (vm.value?.kind === 'item' ? vm.value : null))
@@ -21,7 +21,7 @@ const blocks = computed(() => (v.value?.body ? parseMarkdown(v.value.body) : [])
     <TechShell v-else-if="v" :d="v.d">
       <p v-if="!v.item" class="empty">讀不到這一則，請重新整理。</p>
       <article v-else class="card art">
-        <span class="lab mono">{{ v.date }} {{ dowOf(v.date) }}・{{ named(SECTIONS, v.item.section) }}</span>
+        <span class="lab mono">{{ v.date }} {{ dowOf(v.date) }}・{{ named(sectionsOf(v.d.theme), v.item.section) }}</span>
         <h1>{{ v.item.title }}</h1>
         <p class="mono dim art-meta">
           <span>出處 <a :href="safeUrl(v.item.url)" target="_blank" rel="noopener noreferrer">{{ v.item.source || '連結' }}</a></span>

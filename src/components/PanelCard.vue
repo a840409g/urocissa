@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { bySection, dowOf, md, named, SHORT } from '../text.ts'
+import { bySection, dowOf, md, named, shortOf } from '../text.ts'
 import type { Panel } from '../types.ts'
 
 const props = defineProps<{ panel: Panel }>()
-const rows = computed(() => (props.panel.day ? bySection(props.panel.day.items) : []))
+const rows = computed(() => (props.panel.day ? bySection(props.panel.day.items, props.panel.d.theme) : []))
 const empty = computed(() => (props.panel.err ? '讀不到日報，稍後重新整理看看。' : '還沒有日報。每日排程寫入後，這裡會列出當天的每一則。'))
 </script>
 
@@ -23,7 +23,7 @@ const empty = computed(() => (props.panel.err ? '讀不到日報，稍後重新�
     <div :id="`${panel.d.id}-body`" class="pn-body">
       <span class="lab">今天有什麼</span>
       <ul v-if="rows.length">
-        <li v-for="i in rows" :key="i.id"><small>{{ named(SHORT, i.section) }}　</small>{{ i.title }}</li>
+        <li v-for="i in rows" :key="i.id"><small>{{ named(shortOf(panel.d.theme), i.section) }}　</small>{{ i.title }}</li>
       </ul>
       <p v-else class="pn-empty">{{ empty }}</p>
       <span v-if="panel.day" class="more">{{ md(panel.day.date) }} {{ dowOf(panel.day.date) }}　進入全部 {{ rows.length }} 則 →</span>

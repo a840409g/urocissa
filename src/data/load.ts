@@ -1,4 +1,5 @@
 import type { Bookmark, Daily, Day, DayEntry, Panel, Route, Vm } from '../types.ts'
+import { THEMES } from '../text.ts'
 import type { createStore } from './store.ts'
 
 type Store = ReturnType<typeof createStore>
@@ -45,7 +46,7 @@ export async function load(store: Store, rt: Route): Promise<Vm> {
   if (rt.view === 'entry') return { kind: 'entry', rt, dailies, panels: await Promise.all(dailies.map((d) => loadPanel(store, d))) }
   if (rt.view === 'notfound') return { kind: 'notfound', rt, dailies }
   const d = dailies.find((x) => x.id === rt.daily)
-  if (!d || d.theme !== 'tech') return { kind: 'notfound', rt: { view: 'notfound' }, dailies }
+  if (!d || !d.theme || !THEMES.includes(d.theme)) return { kind: 'notfound', rt: { view: 'notfound' }, dailies }
   const dir = d.dir
   if (rt.view === 'item') return loadItem(store, rt, d)
   const [days, daysErr] = await tryLoad(() => store.listDays(dir))

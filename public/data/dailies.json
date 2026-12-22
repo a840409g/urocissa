@@ -8,6 +8,15 @@
       "icon": ["M5 7l5 5-5 5", "M13 17h6"],
       "schedule": "平日 07:45",
       "dir": "tech"
+    },
+    {
+      "id": "finance",
+      "name": "財經日報",
+      "kicker": "今日行情",
+      "theme": "finance",
+      "icon": ["M3 17l6-6 4 4 8-8", "M15 7h6v6"],
+      "schedule": "交易日 07:25",
+      "dir": "finance"
     }
   ]
 }

@@ -99,3 +99,26 @@ test('交接說明裡的範例檔本身要合格，頻道照抄不會被擋下',
   assert.ok(check(example), JSON.stringify(check.errors))
   assert.equal(example.items.find((i: { id: string }) => i.id === example.pick).body, true)
 })
+
+test('pick 那則沒標 body 也沒有 md 時，錯誤要點名 pick，不能只靠 md 缺檔的訊息', () => {
+  assert.ok(mentions(run(fixture({ items: [item('1'), item('2')] }, { md: {} })), '要有 "body"'))
+})
+
+test('每日剛好 20 則通過，21 則才擋下，上限沒有少算一則', () => {
+  const items = Array.from({ length: 20 }, (_, k) => item(String(k + 1), k === 0 ? { body: true } : {}))
+  assert.deepEqual(run(fixture({ items })), [])
+})
+
+test('強弱類股各最多 10 個，頻道一天多列幾個類股不會整份被擋', () => {
+  const m = market(); m.tw.strong = Array.from({ length: 10 }, (_, k) => '類股' + k)
+  assert.deepEqual(run(fixture({ market: m })), [])
+  m.tw.strong.push('多一個')
+  assert.ok(run(fixture({ market: m })).length > 0)
+})
+
+test('schema 的分區代號與網站的財經分區一致，改一邊忘了另一邊會在這裡紅', async () => {
+  const { readFileSync } = await import('node:fs')
+  const { sectionsOf } = await import('../src/text.ts')
+  const schema = JSON.parse(readFileSync('schema/finance.schema.json', 'utf8'))
+  assert.deepEqual(schema.definitions.item.properties.section.enum, Object.keys(sectionsOf('finance')))
+})

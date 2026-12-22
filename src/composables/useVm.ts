@@ -36,7 +36,7 @@ export function useVm() {
     if (stale) return
     vm.value = next
     document.title = titleOf(next)
-    document.body.dataset.view = next.kind === 'day' || next.kind === 'bm' || next.kind === 'item' ? 'tech' : 'entry'
+    document.body.dataset.view = next.kind === 'day' || next.kind === 'bm' || next.kind === 'item' ? (next.d.theme ?? 'tech') : 'entry'
     if (booted && !route.hash) nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))
     booted = true
     if (rt.view === 'day' && rt.date === null && next.kind === 'day' && next.day && next.date && next.skipped?.length) {

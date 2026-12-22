@@ -1,0 +1,30 @@
+{
+  "daily": "finance",
+  "date": "2026-12-23",
+  "pick": "ai-server-orders",
+  "market": {
+    "us": [
+      { "id": "dji", "value": 43210.5, "chg_pct": -0.32 },
+      { "id": "spx", "value": 5981.2, "chg_pct": 0.41 },
+      { "id": "ndx", "value": 19870.4, "chg_pct": 0.88 },
+      { "id": "sox", "value": 5420.1, "chg_pct": 1.62 },
+      { "id": "tsm_adr", "value": null, "chg_pct": null },
+      { "id": "txf_night", "value": 23140, "chg_pct": 0 }
+    ],
+    "tw": {
+      "taiex": { "value": 23100.2, "chg_pct": 0.8 },
+      "turnover": 3850,
+      "inst": { "foreign": -52.3, "trust": 8.1, "dealer": 3.4 },
+      "strong": ["電子", "航運"],
+      "weak": ["生技", "營建"]
+    }
+  },
+  "items": [
+    { "id": "sox-high", "section": "us", "title": "費半創一個月新高，記憶體與設備股領漲", "summary": "費半收漲 1.62%，美光與應材帶動，輝達小跌。", "risk": "漲勢集中在少數權值股，量能若縮就容易回吐。", "url": "https://example.com/sox", "source": "Reuters" },
+    { "id": "tw-inst", "section": "tw", "title": "加權指數收 23,100，外資賣超但投信接手", "summary": "成交量 3,850 億，電子與航運較強。", "risk": "外資賣壓未止，指數靠少數股票撐著。", "url": "https://example.com/tw", "source": "證交所" },
+    { "id": "ai-server-orders", "section": "theme", "title": "AI 伺服器供應鏈上修明年出貨預期", "summary": "多家法人調高明年伺服器出貨預估，帶動 ODM 與散熱族群。", "risk": "估值已反映預期，拉貨若遞延會回檔。", "url": "https://example.com/ai", "source": "經濟日報", "body": true },
+    { "id": "drone-rotation", "section": "theme", "title": "軍工與無人機概念股輪動", "summary": "政策預算案提高，相關公司月營收連續成長。", "risk": "多為題材股，營收貢獻比重低。", "url": "https://example.com/drone", "source": "工商時報" },
+    { "id": "fed-pace", "section": "macro", "title": "Fed 官員暗示明年降息步調放緩", "summary": "兩位官員表示通膨降溫速度不如預期，殖利率上升。", "risk": "若就業數據轉弱，預期可能反向修正。", "url": "https://example.com/fed", "source": "Reuters" },
+    { "id": "margin-guide", "section": "corp", "title": "某權值股法說會：下季毛利率指引優於預期", "summary": "管理層指引下季毛利率上看區間高端，資本支出維持。", "risk": "匯率若升值會侵蝕毛利。", "url": "https://example.com/corp", "source": "公開資訊觀測站" }
+  ]
+}

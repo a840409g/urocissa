@@ -23,12 +23,21 @@ export interface Item {
   title: string
   summary?: string
   counter?: string
+  risk?: string
   body?: boolean
   url?: string
   source?: string
 }
 
+export interface Quote { value: number | null; chg_pct: number | null }
+export interface MarketCell extends Quote { id: string }
+export interface Market {
+  us: MarketCell[]
+  tw: { taiex: Quote; turnover: number | null; inst: { foreign: number | null; trust: number | null; dealer: number | null }; strong: string[]; weak: string[] }
+}
+
 export interface Day {
+  market?: Market
   date: string
   title?: string
   pick?: string
