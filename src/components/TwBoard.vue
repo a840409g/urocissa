@@ -7,6 +7,7 @@ const props = defineProps<{ market: Market }>()
 const tw = computed(() => props.market.tw)
 const chg = computed(() => chgView(tw.value.taiex.chg_pct))
 const names = (xs: string[]) => (xs.length ? xs.join('、') : '–')
+const turnover = computed(() => { const s = fmtNum(tw.value.turnover, 0); return s === '–' ? s : `${s} 億` })
 const rows = computed(() => {
   const inst = tw.value.inst
   const max = maxAbs([inst.foreign, inst.trust, inst.dealer])
@@ -21,7 +22,7 @@ const rows = computed(() => {
       <b class="num tw-idx">{{ fmtNum(tw.taiex.value, 2) }}</b>
       <span class="num tw-chg" :class="chg.tone">{{ chg.text }}</span>
       <dl class="tw-dl">
-        <div><dt>成交量</dt><dd class="num">{{ tw.turnover === null ? '–' : `${fmtNum(tw.turnover, 0)} 億` }}</dd></div>
+        <div><dt>成交量</dt><dd class="num">{{ turnover }}</dd></div>
         <div><dt>強勢類股</dt><dd>{{ names(tw.strong) }}</dd></div>
         <div><dt>弱勢類股</dt><dd>{{ names(tw.weak) }}</dd></div>
       </dl>
@@ -30,7 +31,7 @@ const rows = computed(() => {
       <span class="lab">三大法人買賣超（億元）</span>
       <div v-for="r in rows" :key="r.name" class="inst">
         <span class="inst-n">{{ r.name }}</span>
-        <div class="bar" aria-hidden="true"><i :class="r.net.tone" :style="{ left: r.bar.left, width: r.bar.width }" /></div>
+        <div class="bar" aria-hidden="true"><i :class="r.net.tone" :style="r.bar" /></div>
         <b class="num inst-v" :class="r.net.tone">{{ r.net.text }}</b>
       </div>
     </div>

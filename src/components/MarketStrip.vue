@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { chgView, fmtNum, US_NAMES } from '../data/market.ts'
+import { chgView, fmtNum, usDp, usName } from '../data/market.ts'
 import type { Market } from '../types.ts'
 
 const props = defineProps<{ market: Market }>()
-const cells = computed(() => props.market.us.map((c) => ({ id: c.id, name: US_NAMES[c.id] ?? c.id, val: fmtNum(c.value, c.id === 'txf_night' ? 0 : 2), chg: chgView(c.chg_pct) })))
+const cells = computed(() => props.market.us.map((c) => ({ id: c.id, name: usName(c.id), val: fmtNum(c.value, usDp(c.id)), chg: chgView(c.chg_pct) })))
 </script>
 
 <template>

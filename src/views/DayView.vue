@@ -25,6 +25,7 @@ const marks = computed(() => {
   return v.value?.date ? store.getMarks(v.value.dir, v.value.date) : { read: new Set<string>(), bm: new Set<string>() }
 })
 const isFin = computed(() => v.value?.d.theme === 'finance')
+const market = computed(() => (isFin.value ? (v.value?.day?.market ?? null) : null))
 const order = computed(() => orderOf(v.value?.d.theme))
 const pick = computed(() => items.value.find((i) => i.id === v.value?.day?.pick))
 const present = computed(() => {
@@ -65,7 +66,7 @@ watch(vm, async () => {
       <div v-else-if="v.missing" class="card"><h1>{{ isFin ? v.d.name : `$ cat ${v.missing}.md` }}</h1><p class="empty">沒有這一天的日報。平日才會產出，週末與假日沒有。</p></div>
       <template v-else-if="v.day && v.date">
         <p v-if="v.skipped?.length" class="note">{{ v.skipped.map(md).join('、') }} 的日報讀不到，目前顯示的是 {{ md(v.date) }}。</p>
-        <MarketStrip v-if="isFin && v.day.market" :market="v.day.market" />
+        <MarketStrip v-if="market" :market="market" />
         <header class="hd">
           <div class="card c1">
             <span class="lab mono">{{ v.date }} {{ dowOf(v.date) }}</span>
@@ -73,7 +74,7 @@ watch(vm, async () => {
             <p class="sum mono dim">{{ items.length }} 則・未讀 {{ unread }} 則</p>
             <p v-if="v.day.sample"><span class="tag-sample">範例資料</span></p>
           </div>
-          <TwBoard v-if="isFin && v.day.market" :market="v.day.market" />
+          <TwBoard v-if="market" :market="market" />
           <section v-if="pick" class="card c2" aria-labelledby="pk">
             <span class="lab mono">今日一篇</span>
             <h2 id="pk" class="pk">{{ pick.title }}</h2>
@@ -93,7 +94,7 @@ watch(vm, async () => {
           </section>
         </div>
       </template>
-      <ArchiveList :daily="v.d.id" :days="v.days" :current="v.date" />
+      <ArchiveList :daily="v.d.id" :days="v.days" :current="v.date" :plain="isFin" />
     </TechShell>
   </template>
 </template>

@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { barOf, chgView, fmtNum, maxAbs, netView, US_NAMES } from '../src/data/market.ts'
+import { barOf, chgView, fmtNum, maxAbs, netView, US_NAMES, usDp, usName } from '../src/data/market.ts'
 
 test('漲跌幅帶 ▲▼ 與方向，不只靠顏色；漲為 up、跌為 dn（台股慣例由樣式決定顏色）', () => {
   assert.deepEqual(chgView(0.41), { text: '▲ 0.41%', tone: 'up' })
@@ -42,4 +42,18 @@ test('最大絕對值略過 null，全是 null 時回 0', () => {
 
 test('六個美股指數的顯示名稱與 schema 的固定 id 一一對應', () => {
   assert.deepEqual(Object.keys(US_NAMES), ['dji', 'spx', 'ndx', 'sox', 'tsm_adr', 'txf_night'])
+})
+
+test('顯示名稱表涵蓋 schema 固定的六個 id，schema 改了而名稱表沒改會在這裡紅', async () => {
+  const { readFileSync } = await import('node:fs')
+  const schema = JSON.parse(readFileSync('schema/finance.schema.json', 'utf8'))
+  const ids = schema.properties.market.properties.us.items.map((i: { properties: { id: { const: string } } }) => i.properties.id.const)
+  assert.deepEqual(Object.keys(US_NAMES), ids)
+})
+
+test('未知指數 id 直接顯示 id，原型鏈名稱不會拿到函式', () => {
+  assert.equal(usName('dji'), '道瓊')
+  assert.equal(usName('constructor'), 'constructor')
+  assert.equal(usDp('txf_night'), 0)
+  assert.equal(usDp('dji'), 2)
 })

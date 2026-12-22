@@ -9,7 +9,8 @@ const BY_THEME: Record<string, { sections: Record<string, string>; short: Record
   tech: { sections: SECTIONS, short: SHORT },
   finance: { sections: FIN_SECTIONS, short: FIN_SHORT },
 }
-const themeOf = (theme: string | undefined) => BY_THEME[theme ?? 'tech'] ?? BY_THEME.tech!
+export const THEMES = Object.keys(BY_THEME)
+const themeOf = (theme: string | undefined) => BY_THEME[theme !== undefined && Object.hasOwn(BY_THEME, theme) ? theme : 'tech']!
 export const sectionsOf = (theme?: string): Record<string, string> => themeOf(theme).sections
 export const shortOf = (theme?: string): Record<string, string> => themeOf(theme).short
 export const orderOf = (theme?: string): string[] => Object.keys(sectionsOf(theme))

@@ -1,5 +1,8 @@
 export const US_NAMES: Record<string, string> = { dji: '道瓊', spx: 'S&P 500', ndx: '那斯達克', sox: '費城半導體', tsm_adr: '台積電 ADR', txf_night: '台指期夜盤' }
 
+export const usName = (id: string): string => (Object.hasOwn(US_NAMES, id) ? US_NAMES[id]! : id)
+export const usDp = (id: string): number => (id === 'txf_night' ? 0 : 2)
+
 export type Tone = 'up' | 'dn' | 'flat'
 export interface View { text: string; tone: Tone }
 

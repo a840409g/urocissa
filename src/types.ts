@@ -29,10 +29,11 @@ export interface Item {
   source?: string
 }
 
-export interface MarketCell { id: string; value: number | null; chg_pct: number | null }
+export interface Quote { value: number | null; chg_pct: number | null }
+export interface MarketCell extends Quote { id: string }
 export interface Market {
   us: MarketCell[]
-  tw: { taiex: { value: number | null; chg_pct: number | null }; turnover: number | null; inst: { foreign: number | null; trust: number | null; dealer: number | null }; strong: string[]; weak: string[] }
+  tw: { taiex: Quote; turnover: number | null; inst: { foreign: number | null; trust: number | null; dealer: number | null }; strong: string[]; weak: string[] }
 }
 
 export interface Day {
