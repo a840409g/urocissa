@@ -297,7 +297,7 @@
             },
             "strong": {
               "type": "array",
-              "maxItems": 5,
+              "maxItems": 10,
               "items": {
                 "type": "string",
                 "minLength": 1,
@@ -307,7 +307,7 @@
             },
             "weak": {
               "type": "array",
-              "maxItems": 5,
+              "maxItems": 10,
               "items": {
                 "type": "string",
                 "minLength": 1,
