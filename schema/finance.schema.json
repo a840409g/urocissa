@@ -1,0 +1,399 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urocissa/finance.schema.json",
+  "title": "財經日報的一天（public/data/finance/<日期>.json）",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "daily",
+    "date",
+    "pick",
+    "market",
+    "items"
+  ],
+  "properties": {
+    "daily": {
+      "const": "finance"
+    },
+    "date": {
+      "$ref": "#/definitions/date"
+    },
+    "title": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "pick": {
+      "$ref": "#/definitions/id",
+      "description": "今日一篇，要是 items 裡某則的 id，且只有這一則有全文"
+    },
+    "sample": {
+      "type": "boolean",
+      "description": "範例資料才寫 true，真資料不要寫"
+    },
+    "market": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "us",
+        "tw"
+      ],
+      "properties": {
+        "us": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "items": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "value",
+                "chg_pct"
+              ],
+              "properties": {
+                "id": {
+                  "const": "dji",
+                  "description": "道瓊"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "收盤或最新價，抓不到填 null"
+                },
+                "chg_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "漲跌幅，單位百分比，-0.32 代表跌 0.32%，不要寫成字串或加 % 符號"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "value",
+                "chg_pct"
+              ],
+              "properties": {
+                "id": {
+                  "const": "spx",
+                  "description": "S&P 500"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "收盤或最新價，抓不到填 null"
+                },
+                "chg_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "漲跌幅，單位百分比，-0.32 代表跌 0.32%，不要寫成字串或加 % 符號"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "value",
+                "chg_pct"
+              ],
+              "properties": {
+                "id": {
+                  "const": "ndx",
+                  "description": "那斯達克"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "收盤或最新價，抓不到填 null"
+                },
+                "chg_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "漲跌幅，單位百分比，-0.32 代表跌 0.32%，不要寫成字串或加 % 符號"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "value",
+                "chg_pct"
+              ],
+              "properties": {
+                "id": {
+                  "const": "sox",
+                  "description": "費城半導體"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "收盤或最新價，抓不到填 null"
+                },
+                "chg_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "漲跌幅，單位百分比，-0.32 代表跌 0.32%，不要寫成字串或加 % 符號"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "value",
+                "chg_pct"
+              ],
+              "properties": {
+                "id": {
+                  "const": "tsm_adr",
+                  "description": "台積電 ADR"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "收盤或最新價，抓不到填 null"
+                },
+                "chg_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "漲跌幅，單位百分比，-0.32 代表跌 0.32%，不要寫成字串或加 % 符號"
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "value",
+                "chg_pct"
+              ],
+              "properties": {
+                "id": {
+                  "const": "txf_night",
+                  "description": "台指期夜盤"
+                },
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "收盤或最新價，抓不到填 null"
+                },
+                "chg_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "漲跌幅，單位百分比，-0.32 代表跌 0.32%，不要寫成字串或加 % 符號"
+                }
+              }
+            }
+          ],
+          "additionalItems": false,
+          "description": "固定六項，順序：dji 道瓊、spx S&P 500、ndx 那斯達克、sox 費半、tsm_adr 台積電 ADR、txf_night 台指期夜盤"
+        },
+        "tw": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "taiex",
+            "turnover",
+            "inst",
+            "strong",
+            "weak"
+          ],
+          "properties": {
+            "taiex": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "chg_pct"
+              ],
+              "properties": {
+                "value": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "加權指數收盤"
+                },
+                "chg_pct": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "漲跌幅，單位百分比"
+                }
+              }
+            },
+            "turnover": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "成交量，單位億元"
+            },
+            "inst": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "foreign",
+                "trust",
+                "dealer"
+              ],
+              "properties": {
+                "foreign": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "外資，單位億元，買超為正、賣超為負"
+                },
+                "trust": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "投信，單位億元，買超為正、賣超為負"
+                },
+                "dealer": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "description": "自營商，單位億元，買超為正、賣超為負"
+                }
+              }
+            },
+            "strong": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20
+              },
+              "description": "強勢類股名稱"
+            },
+            "weak": {
+              "type": "array",
+              "maxItems": 5,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 20
+              },
+              "description": "弱勢類股名稱"
+            }
+          }
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/definitions/item"
+      }
+    }
+  },
+  "definitions": {
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])$"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_-]{1,40}$"
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "section",
+        "title",
+        "summary",
+        "risk",
+        "url",
+        "source"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/id"
+        },
+        "section": {
+          "enum": [
+            "us",
+            "tw",
+            "theme",
+            "macro",
+            "corp"
+          ]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "3 到 5 句摘要"
+        },
+        "risk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "一行風險或反方"
+        },
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "description": "原文，只收 https"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "body": {
+          "const": true,
+          "description": "只有 pick 那則寫 true，並放 <日期>/<id>.md；其他則不要寫"
+        }
+      }
+    }
+  }
+}

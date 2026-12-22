@@ -24,12 +24,12 @@ export function validateData(dataDir: string, schemaDir: string): string[] {
     const schemaFile = join(schemaDir, `${d.theme}.schema.json`)
     if (!existsSync(schemaFile)) { errors.push(`${d.id}：沒有 ${schemaFile}，不知道怎麼驗它的日報檔`); continue }
     const check = ajv.compile(JSON.parse(readFileSync(schemaFile, 'utf8')))
-    errors.push(...validateDaily(join(dataDir, dir), dir, check))
+    errors.push(...validateDaily(join(dataDir, dir), dir, d.theme, check))
   }
   return errors
 }
 
-function validateDaily(root: string, dir: string, check: ReturnType<Ajv['compile']>): string[] {
+function validateDaily(root: string, dir: string, theme: string, check: ReturnType<Ajv['compile']>): string[] {
   const errors: string[] = []
   const idx = readJson(join(root, 'index.json'))
   if (!idx.ok) return [idx.err]
@@ -55,12 +55,12 @@ function validateDaily(root: string, dir: string, check: ReturnType<Ajv['compile
     }
     if (day.v.date !== date) errors.push(`${dir}/${date}.json：檔內 date 是 ${day.v.date}，與檔名不同`)
     if (count !== day.v.items.length) errors.push(`${dir}/index.json：${date} 的 count 是 ${count}，檔內有 ${day.v.items.length} 則（跑 npm run reindex）`)
-    errors.push(...validateItems(root, dir, date, day.v))
+    errors.push(...validateItems(root, dir, date, day.v, theme))
   }
   return errors
 }
 
-function validateItems(root: string, dir: string, date: string, day: { items: { id: string; body?: true }[]; pick?: string }): string[] {
+function validateItems(root: string, dir: string, date: string, day: { items: { id: string; body?: true }[]; pick?: string }, theme: string): string[] {
   const errors: string[] = []
   const ids = new Set<string>()
   for (const it of day.items) {
@@ -68,6 +68,12 @@ function validateItems(root: string, dir: string, date: string, day: { items: { 
     ids.add(it.id)
   }
   if (day.pick !== undefined && !ids.has(day.pick)) errors.push(`${dir}/${date}.json：pick 是 ${day.pick}，但沒有這個 id`)
+
+  if (theme === 'finance') {
+    const pickItem = day.items.find((i) => i.id === day.pick)
+    if (pickItem && !pickItem.body) errors.push(`${dir}/${date}.json：pick ${day.pick} 要有 "body": true 與全文 .md`)
+    for (const it of day.items) if (it.body && it.id !== day.pick) errors.push(`${dir}/${date}.json：${it.id} 標了 body，但財經日報只有 pick 那則有全文`)
+  }
 
   const bodyDir = join(root, date)
   const mds = existsSync(bodyDir) ? readdirSync(bodyDir).filter((f) => f.endsWith('.md')).map((f) => f.slice(0, -3)) : []
