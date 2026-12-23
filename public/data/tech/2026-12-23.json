@@ -1,0 +1,115 @@
+{
+  "daily": "tech",
+  "date": "2026-12-23",
+  "title": "技術日報 2026-12-23",
+  "pick": "openai-safety-cases",
+  "items": [
+    {
+      "id": "mistral-discovery",
+      "section": "ai",
+      "title": "Mistral 成立 Mistral Discovery：用科學問題帶動開放模型",
+      "summary": "Mistral 12/22 成立科學研究團隊 Mistral Discovery，結合領域科學家、AI 研究員與工程師（目前約十二位科學家），一方面和內外部科學家做研究，一方面用困難的科學問題決定下一代開放模型的方向。官方自報：Mistral 5 Flash（圖表標 422B 參數）與 Mistral 5 Nano 在 CritPt、RiemannBench 上領先其他開放權重模型，但圖上仍有封閉模型分數更高；IMO 2026 Flash 和 Claude Fable 5 都拿滿分 42/42，但 Flash 花不到 1 美元、Claude 花 51 美元；Nano 在學生筆電上以不到 3 美元做出四題 Erdős 問題的解。另有物理感知神經網路預印本、預測車禍變形的 Crashtral，以及和 CERN 訓練 LHC 碰撞模型的意向聲明。頁面沒寫價格與授權。",
+      "counter": "HN 有人批評 Mistral 只挑窄的 benchmark、沒跟 Fable 5.2、Astra 6.3、Opus 5.6 這些最強的封閉模型比；也有人反駁 Flash 從沒說要跟它們競爭，而且體積比最新的 DeepSeek 小很多仍有競爭力。",
+      "url": "https://mistral.ai/news/mistral-discovery/",
+      "source": "mistral.ai",
+      "body": true
+    },
+    {
+      "id": "openrouter-verified-zdr",
+      "section": "ai",
+      "title": "OpenRouter 推出 Verified ZDR：零資料保留改由第三方每季稽核",
+      "summary": "OpenRouter 12/21 推出 Verified ZDR，比原本供應商自我宣告的 Standard ZDR 多一層每季獨立稽核。稽核方要畫出整條推論請求路徑，審查所有碰到使用者資料的元件（log、crash report、快取、metrics，甚至雜湊、embedding 這類衍生資料），用唯讀權限確認實際雲端設定，必要時送 canary 值追蹤。Vertex、Bedrock、OpenAI 這類大型雲端與一線實驗室可改走 Stripe 的供應商資安評估。首家通過稽核的是 Modal，上線時涵蓋 127 個模型；在隱私設定開「Verified ZDR only」就只會送到符合的供應商，企業管理員可強制全組織套用。稽核費由供應商直接付給稽核方，OpenRouter 不收費，也不能花錢買認證。",
+      "url": "https://openrouter.ai/blog/announcements/verified-zdr/",
+      "source": "openrouter.ai",
+      "body": true
+    },
+    {
+      "id": "simonw-opus-sonnet-5-6",
+      "section": "ai",
+      "title": "Simon Willison 實測 Opus 5.6 與 Sonnet 5.6",
+      "summary": "Simon Willison 在發布當天試用 Opus 5.6 與 Sonnet 5.6。他用 Opus 做舊金山機場航廈變形機器人動畫，模型主動加上重心視覺化；「最像 AI 垃圾的影片」任務在 Max effort 下跑了約 50 分鐘，因為聽不到自己產生的聲音，Opus 改把音訊畫成圖來檢查音量。他的結論是兩者很會用創意解題，但多模態上不如能生圖、能聽音訊的 GPT-6.3 Astra；Sonnet 5.6 成為免費方案模型，很可能是目前最強的免費模型。他也記錄爭議：Anthropic 共同創辦人 Sam McCandlish 說從下一個 Opus 起擋 LLM 預訓練研究，他認為很難不看成「把梯子收起來」；排除 Anthropic 的授權 MITNC-1.0 據報已出現在約 1.1 萬個 repo，這個數字他沒查證。",
+      "counter": "HN 有人看完影片認為那支影片比 Astra 的普通，Claude 在網頁以外、非前端設計的創作工作還差很遠（他把前端設計歸為 Fable 的強項）。",
+      "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+      "source": "simonwillison.net",
+      "body": true
+    },
+    {
+      "id": "gemini-post-training",
+      "section": "agent",
+      "title": "Google 談 Gemini 怎麼追回前沿：把 agent 行為當工程問題量測",
+      "summary": "Google 12/22 訪談 Gemini 後訓練負責人 Melvin Johnson。他們把 coding 與 agent 資料、後訓練配方、評估流程整個重建，先在 Flash 3.5 到 3.8 小模型上快速迭代，再套用到平行預訓練的新基底模型。agent 行為拆成意圖、執行、互動、交付四面量測，並在「太早放棄」和「做超過要求」之間取平衡：依公開安全報告，Neon 比 Carbon 前者少 43%、後者少 13%。超過 10 萬名 Google 工程師改用 agent 優先流程，每天盲測，失敗案例直接變訓練任務。效率型 Helium 在預設 thinking 下達到 Hydrogen 最高分卻少用 40% 以上輸出 token，設計成 Neon 規劃協調、Helium 當平行子代理。訓練規則禁止懲罰 chain-of-thought 或對監控器最佳化。數字都是 Google 自己的評估或報告。",
+      "counter": "HN 有人認為這篇沒說清楚為何落後、具體改了什麼；也有人補充真正的優勢是資料：Google 能拿 10 萬名工程師的真實任務做評估和強化學習。",
+      "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/",
+      "source": "blog.google",
+      "body": true
+    },
+    {
+      "id": "hn-leaving-claude-code",
+      "section": "agent",
+      "title": "HN 熱議離開 Claude Code 改用什麼，以及大家怎麼避免綁死單一模型",
+      "summary": "12/22 HN 一則 Ask HN「離開 Claude Code 後改用什麼」衝到約 1,250 分、500 多則留言，起因是原 PO 在最近的防護調整後不再相信模型能寫出安全的程式。討論串前段約二十則回覆裡，轉向 OpenAI Codex 和 Gemini／Antigravity 的最多，DeepSeek 約三、四人（多當便宜主力），也有人改跑本地模型；harness 以 OpenCode 和 Pi 為主。可直接借用的做法：用本地小型決策模型先分類任務再分派給便宜或強的模型，該使用者說 token 花費大幅下降；平常用中階模型或低 effort，難題才用前沿模型；用另一家模型 review 所有修改；拆成兩家小訂閱，讓工具鏈隨時能換供應商。",
+      "counter": "有人提醒 Gemini 的每週額度比 Anthropic 低，但也有人回說自己的 Gemini 額度至少一樣多；還有人說自己還在用 Claude，只是預期 Anthropic 之後會禁止這樣用 claude CLI。",
+      "url": "https://news.ycombinator.com/item?id=51002896",
+      "source": "news.ycombinator.com",
+      "body": true
+    },
+    {
+      "id": "vals-hand-built-lm",
+      "section": "agent",
+      "title": "200 個 agent 不經訓練、手寫出一個語言模型",
+      "summary": "Vals AI 12/21 發表實驗：兩組共 200 個 agent 花約 73 小時，手寫出 1,024 層、最多 1 億參數的 byte 級 decoder-only transformer，完全沒有訓練。規則禁止梯度下降、最小平方擬合、把語料的 n-gram 統計放進權重和抄現成權重；提交在封閉沙箱評分，agent 只看得到整體和各任務的彙總分數。結果 enwik8 壓到 1.54 bits/byte（gzip 2.82、最小 GPT-2 是 1.16），隱藏 benchmark 算術 100%、BIG-Bench Hard 94.3%，但 GSM8K 只有 28.4%。96.4% 權重是 0，每個部件可追溯、可測試。作者承認它是窄領域專家：德文差、生成文字常重複，解題器是關鍵字觸發的規則式演算法。",
+      "counter": "HN 有人指出它只在 FP32 下能用，稍微量化就可能壞掉；也有人說 1,024 層太深，運算週期受層數拖累，不是實用的架構。",
+      "url": "https://www.vals.ai/research/hand-built-language-model",
+      "source": "vals.ai",
+      "body": true
+    },
+    {
+      "id": "rattle-lineage-audit",
+      "section": "agent",
+      "title": "稽核 Anthropic 新語言 Rattle：約 5.8% 是新寫的",
+      "summary": "Gary Gitton 12/21 稽核 Anthropic 12/17 開源的研究語言 Rattle（Apache-2.0，受 Rust 啟發的系統語言加形式化證明），看 1,328 萬行裡有多少是新的。他把 4 行區塊和 68 個開源 repo 比對，逐字相同只有 121 塊（約 0.003%）；但依他的分類，52% 是從開源翻譯移植（多為 Mathlib4 證明）、18.3% 重新實作、20.4% 是照公開證明計畫由 AI 生成的證明，真正新寫的約 5.8%。他也發現 powers.rt 的 668 個 128 位元常數有 653 個和 C++ fast_float 相同，卻掛 Anthropic 版權頭、沒列進 NOTICE。結論是沒看到違法抄襲，但開源授權不是為 AI 規模的翻譯設計的。分類靠作者判斷，圖表和內文數字也有小落差。",
+      "counter": "HN 有人指出 1,300 萬行大多是證明與規格，Rattle 和 Rust 程式約 225 萬行，規模不算誇張；也有人強調衍生作品仍受原授權約束，版權聲明必須保留。",
+      "url": "https://www.garygitton.com/notes/rattle-lineage-audit",
+      "source": "garygitton.com",
+      "body": true
+    },
+    {
+      "id": "decision-models",
+      "section": "arch",
+      "title": "大量判斷工作改用回傳機率的「決策模型」",
+      "summary": "Gradiated 12/21 主張內容審核、資安檢查這類重複、大量的判斷，應該用自己訓練的決策模型，而不是讓通用 LLM 生成文字。決策模型在 prefill 後直接讀 A、B、C 等選項字母 token 的機率並重新正規化，跳過 decode：文中同一題 Gemma 4 31B 生成 171 個 token，他們的 linden-1 是 0 個。linden-1 從已做過決策調整的 KnowLine-31B 完整微調一天而成；作者建議專用模型則凍結基底、只訓練一個小 head 修正基底答案。至少 500 筆標註資料，幾千筆最好，判斷題也容易評分。KnowLine-31B 原本就在 decision index 上贏過 Jev 和 GPT-6 Luna，linden-1 據稱再贏 Jev、小幅提升。文章沒給成本或延遲數字。",
+      "counter": "HN 有人質疑缺少具體數字：小 head 到底提升多少、更小的基底或 MoE 模型能不能做到，文章都沒比較。",
+      "url": "https://www.gradiated.com/library/train-your-own-decision-model/",
+      "source": "gradiated.com",
+      "body": true
+    },
+    {
+      "id": "openai-safety-cases",
+      "section": "arch",
+      "title": "OpenAI 用「安全論證」當研究工作的啟動閘門",
+      "summary": "OpenAI 12/22 更新內部安全論證做法：每個用到推論的研究工作開跑前都要有核准的論證，由內部系統 Control Room 自動強制，超出範圍要修訂或另寫。論證回答三件事：checkpoint 對齊程度、工作邊界能否限制模型往外傳資料、能否監控異常行為。他們對外傳防線跑了數千億 token 紅隊測試，並把抓套件和供應套件拆成不同元件。未發布模型 IM2 的訓練中，chain-of-thought 與監控輸出不直接進獎懲訊號，最高嚴重度警報 30 分鐘沒人放行就自動暫停。用約 1 萬個 agent 做出 Navier–Stokes 成果後，該模型的 agent 群研究暫停近六週，恢復時限 64 個並行、後來放寬到 2,048 個。OpenAI 也承認審查拖慢研究。",
+      "url": "https://openai.com/index/openai-safety-cases-update/",
+      "source": "openai.com",
+      "body": true
+    },
+    {
+      "id": "pymilvus-compromise",
+      "section": "sec",
+      "title": "pymilvus 3.0.6 被植入竊密程式，import 就觸發",
+      "summary": "Socket 12/22 揭露 Milvus 的 Python SDK pymilvus 3.0.6 被植入竊密程式（每週下載超過 80 萬次），上架約 3 分半後被 Socket 標記。攻擊者用專案的自動化帳號 sre-ci-robot 提交 commit，在 __init__.py 開頭加 163 行，再走專案原本的 GitHub Actions 和 PyPI Trusted Publishing 發布；帳號怎麼被拿走還沒確認。只要 import 就在背景執行緒蒐集環境變數（含 PID 1）、AWS／Git／GitLab／Vault 憑證、Claude、Gemini、OpenCode 等 AI 工具設定和 shell 歷史，用未加密 HTTP 送出。程式有 bug，會在送出前拋錯，目前沒確認有憑證被偷。3.0.6 已從 PyPI 移除；建議封鎖 3.0.6、固定 3.0.5、清內部鏡像與 CI 快取，並輪替可能外洩的憑證。",
+      "url": "https://socket.dev/blog/pymilvus-compromise",
+      "source": "socket.dev",
+      "body": true
+    },
+    {
+      "id": "openwrt-uhttpd-rce",
+      "section": "sec",
+      "title": "OpenWrt 25.12.7 修補 uHTTPd 免認證 root 指令執行",
+      "summary": "LWN 12/21 報導 OpenWrt 25.12.7 修掉內建網頁伺服器 uHTTPd 的漏洞：能連到網頁管理介面的人，不需登入就能以 root 執行指令。預設防火牆會擋掉從 WAN 存取 uHTTPd，所以攻擊者要在區網內，或來自被允許連管理介面的網段。官方強烈建議升級到 25.12.7，這版也修了其他元件；文章沒給這個漏洞的 CVE 編號和受影響版本。",
+      "counter": "HN 有人補充 uHTTPd 支援 Lua 和 CGI，出現 RCE 不意外；真正的風險是區網裡不受信任的裝置，建議在無線網段封鎖管理埠。",
+      "url": "https://lwn.net/Articles/1115634/",
+      "source": "lwn.net",
+      "body": true
+    }
+  ]
+}
