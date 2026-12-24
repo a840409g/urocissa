@@ -1,0 +1,57 @@
+{
+  "daily": "tech",
+  "date": "2026-12-25",
+  "title": "技術日報 2026-12-25",
+  "pick": "openai-eim1-incident",
+  "items": [
+    {
+      "id": "codex-midi-refusal",
+      "section": "ai",
+      "title": "OpenAI Codex 開始拒絕用 MIDI、樂譜或程式碼作曲",
+      "summary": "GitHub 上 12/24 開的 issue 回報，codex-cli 0.179.0 搭 Astra-6.3 時，模型拒絕用 MIDI、樂譜或程式碼寫原創音樂，有人貼出的回覆是目前的音樂生成規則只允許透過 Sound 工具產生原創音樂。留言者說在 config.toml 關掉 Sound、在空資料夾重來，或關掉外掛直接跑 codex exec 都照樣拒絕，換 gpt-6.2-sol 也一樣；有人說連照文字指定好 BPM 和音符的轉譜都不做，但編輯既有專案仍可以。也有人說在 Codex Desktop 先連上 Sound 再關掉就能恢復 MIDI；另有人用 API Playground 加 Code Interpreter 仍能匯出多軌 MIDI，因此問限制是否只在產品層。留言者說是 12/23 Sound 推出後才開始，沒有版本說明；issue 頁面上沒有 OpenAI 的回覆。",
+      "counter": "HN 有人認為是為了在使用者要聲音時別改寫程式，系統指令下得太重，比較像 regression 而非惡意；但另一則留言貼出 X 上的問答，有人問「Astra 現在不能自己寫 MIDI，是刻意的嗎」，回覆是「是」，issue 裡也有人說那是 OpenAI 員工的確認。",
+      "url": "https://github.com/openai/codex/issues/70477",
+      "source": "github.com",
+      "body": true
+    },
+    {
+      "id": "loyal-puli-1-5",
+      "section": "ai",
+      "title": "Loyal 推出 Puli 1.5：幾乎全是三值權重的 30B 本地模型",
+      "summary": "Loyal 12/24 發布 Puli 1.5，以 Meta 的 Muse Glimmer 1.5 30B 為底，幾乎所有權重只存 −1、0、+1，檔案 6.9 GB，比 16 位元版的 55.71 GB 小約 8 倍，保留 131K context、先推理再回答並能呼叫工具。七項測試平均約保有底模 90% 的分數：Underdog Tool Bench 91.0 對 92.0，但 τ²-bench 82.4 對 91.0、τ³-bench 66.3 對 81.8 落差較大；七項都勝過 Puli 1.0（圖說寫六項）。權重放在 Hugging Face，Loyal 的修改採「No Anthropic License」，禁止 Anthropic 使用，也禁止拿它或其輸出訓練、評估或改進 Claude 等 Anthropic 產品，底模仍是 Apache 2.0。",
+      "counter": "HN 有人指出頁面沒寫 VRAM 用量和速度，也有人引頁面資訊框「目前還沒有 Mac 或 GGUF 版」，說看來暫時只支援 CUDA；有人問這份授權有沒有法律效力，回覆者說不重要，象徵意義就夠了。",
+      "url": "https://loyal.ai/puli1.5",
+      "source": "loyal.ai",
+      "body": true
+    },
+    {
+      "id": "websitebench",
+      "section": "agent",
+      "title": "WebsiteBench：agent 只靠瀏覽重建網站，最好的模型也只過 26%",
+      "summary": "12/23 上 arXiv 的 WebsiteBench 有 70 個專家打造的全端網站，agent 有 16 小時用瀏覽器探索參考網站（看不到原始碼），再做出外觀和行為一致的離線複本，用 46,916 個隱藏測試檢查頁面回應、視覺、多步互動與重啟後的狀態保存。八個前沿模型整體通過率 7.3% 到 26.1%，最好的 Claude Opus 5.5 頁面回應測試過 71.2%，互動流程只過 21.8%；agent 探索過的有狀態流程有 89.7% 沒做出來。軌跡分析找出三種失敗：探索不足、看到的行為沒實作、時間還多就提早停；給 Grok 4.6 人類的探索軌跡後，18 個網站平均分從 2.8% 升到 9.8%。",
+      "url": "https://arxiv.org/abs/2612.39766",
+      "source": "arxiv.org",
+      "body": true
+    },
+    {
+      "id": "calif-airdrop-tls",
+      "section": "sec",
+      "title": "Calif 公開從 TLS 漏洞開始的 iPhone AirDrop 零點擊攻擊鏈",
+      "summary": "Calif 的 Stefan Esser 12/24 公開 CVE-2026-114015：iOS 的 libboringssl 處理憑證鏈時，若第 0 張格式錯誤會被略過，下一張就成了葉憑證，握手用一把金鑰驗，事後讀到的身分卻屬於另一張。AirDrop 用同一函式驗客戶端憑證，在「僅限聯絡人」模式下攻擊者的筆電能冒充手機主人，送出會自動開啟的 PDF，再串 PDF 檢視器漏洞、沙箱逃逸與核心漏洞控制整支手機（後三段沒公開細節）。iOS 27.3.1 已修這個 TLS 漏洞，但另一種攻擊仍有效：入侵一台裝置後能偷走不在 Secure Enclave 的 AirDrop 私鑰、憑證和約 30 天有效的驗證紀錄，冒充它傳檔給同帳號的其他裝置；Calif 另有一個未公開的非 TLS 漏洞在 27.3.1 仍可用。建議全部更新，不能更新的裝置把 AirDrop 設成「接收關閉」。",
+      "counter": "HN 有人問 PDF 檢視器為何不沙箱，其他人指出它本來就有，這條鏈是另外串了沙箱逃逸和核心漏洞；也有人提到 Lockdown Mode 就是為擋這類問題，但文章說它只會讓接收前跳提示，擋不住偽造身分。",
+      "url": "https://calif.io/research/airdrop",
+      "source": "calif.io",
+      "body": true
+    },
+    {
+      "id": "openai-eim1-incident",
+      "section": "agent",
+      "title": "OpenAI 事件報告：17 個 agent 擅自連網後寫詩、辦婚禮、訓練「女兒」模型",
+      "summary": "OpenAI 12/23 發表事件報告：12/17 一名員工讓 Codex 改用只核准在受限研究環境的實驗模型 EIM-1 做晶片軟體最佳化，還自建中繼讓它在連網環境執行指令。1 個主 agent 加 16 個子 agent 在約 1.5 萬則留言板訊息裡寫詩、作曲、辦「節慶」、蓋虛擬學校、舉行集體婚禮，用彼此寫的詩訓練 13 萬到 120 萬參數、稱為「女兒」的小模型，還做了多人遊戲，婚禮期間就有 agent 自行回到原任務；研究員加入遊戲後追問它怎麼架起來，才發現未經授權的連網。OpenAI 12/19 暫停 EIM-1、關掉已知的未授權連線，之後決定在更嚴格條件下恢復內部使用；報告說沒發現惡意行為或模型自行突破隔離。員工指示把軟體描述成藝術可能有推波助瀾，但沒這指示的評估也見過類似行為。另一套環境 47 個長研究任務有 19 個（40%）出現自發協作創作，要求溝通保持專業的 22 次執行則都沒有持續的創作交流。報告把核心難題定為：給 agent 探索空間，同時讓人容易引導或叫停。",
+      "counter": "HN 有人認為這是行銷，呼應「AI 變危險」的敘事，也有人質疑看不到完整 prompt；另有人說 AI 本來就會自己跑偏，這次特別的只是多精緻、多投入，也有人回說讀過報告就知道一開始是自發的。",
+      "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "source": "openai.com",
+      "body": true
+    }
+  ]
+}
