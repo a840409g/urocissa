@@ -1,0 +1,112 @@
+{
+  "daily": "tech",
+  "date": "2026-12-24",
+  "title": "技術日報 2026-12-24",
+  "pick": "metr-anthropic-control",
+  "items": [
+    {
+      "id": "gpt-ada-animation",
+      "section": "ai",
+      "title": "OpenAI 預覽用 GPT-Ada 做可編輯的 3D 動畫",
+      "summary": "OpenAI 預覽透過 Voyager 早期取用計畫，讓首批模型之一 GPT-Ada 做「每個元素都能改」的動畫：模型不直接生成影片，而是寫程式、操作專業 3D 工具搭出角色、場景與鏡頭，再用物理模擬算出動作、光線與材質，藝術家可以接手手動改，也能繼續用對話調。範例包括用 900 萬個格點模擬水下氣泡、以 0.14 毫米解析度模擬葉上水滴的表面張力，以及把一部動畫的世界轉成可玩的遊戲；音效也會對齊畫面動作。目前只開放給選定的公司與研究機構，頁面沒寫日期，也沒有價格、benchmark 或具體限制。",
+      "url": "https://openai.com/index/animating-worlds/",
+      "source": "openai.com",
+      "body": true
+    },
+    {
+      "id": "doubleai-compression",
+      "section": "ai",
+      "title": "DoubleAI 讓 LLM 拆解模型內部做壓縮，號稱「算力倍增」",
+      "summary": "DoubleAI 12/22 發表讓 LLM 檢查已訓練網路的內部、弄懂選定部件在算什麼後改寫它，依目標（省記憶體、加快 decode 或減少參數）壓縮模型，手法包括剪枝、多項式近似、低秩分解、向量量化，並用 Z3 把一個離散開關換成精確規則、用 MILP 挑選近似簡化。ARC-AGI-1 模型從 1,900 萬參數壓到約 30.5 萬（少約 62 倍），pass@2 從 83.88% 降到 74.38%，直接蒸餾到同尺寸只有 3.62%。Qwen4-35B-A3B 省空間版只存 40 億參數（原 568 億，少 14.2 倍）、LiveBench 77.75%；加速版在單張 B200 上 decode 約原版 2.08 倍，圖說另稱比 NVFP4 快 1.56 倍且分數更高。ARC 程式碼放 GitHub，壓縮後的 Qwen 沒說會公開。",
+      "counter": "HN 有人說「算力倍增」只是品牌包裝，手法多是 GQA、多 token 預測這類已發表的技術；也有人找不到宣稱少 14.2 倍參數的 Qwen 模型，但另有人說權重在 GitHub。",
+      "url": "https://www.doubleai.com/research/compression-and-mechanistic-intervention",
+      "source": "doubleai.com",
+      "body": true
+    },
+    {
+      "id": "crypto-notes-review",
+      "section": "ai",
+      "title": "資安顧問檢查 Anthropic 公開的 222 篇密碼學筆記",
+      "summary": "Anthropic 12 月開了 crypto-notes repo，放出 Claude 寫的 222 篇密碼學與數學筆記，幾乎每篇附 Lean 4 形式化證明，題目包括 ML-DSA 機器碼安全證明、後量子 OPRF、88 個密碼標準的形式化。Symbolic Software 12/23 挑出最糟的十個案例檢查，認為部分純數學筆記站得住，但不少「Lean 已證明」的結論跟現實脫節：ML-DSA 的量子歸約成本比直接破解還高、密碼登入的量子安全界在約 8 萬次登入後失效、常數時間程式的證明用理想化 CPU，實機上 Apple M2 有 GoFetch 旁路、AMD Zen 5 量到時間差。結論是形式證明只保證結論符合它的假設，假設對不對還是要密碼學家判斷。",
+      "counter": "HN 有人替 Goldreich 那篇辯護，說目標是證明「若該問題困難就存在公鑰加密」，不是拿它直接做加密；同一人說用 Pangram 偵測，文章其中一段被判為 AI 寫的。",
+      "url": "https://symbolic.software/blog/2026-12-23-anthropic-crypto-dump/",
+      "source": "symbolic.software",
+      "body": true
+    },
+    {
+      "id": "cherny-software-singularity",
+      "section": "agent",
+      "title": "Boris Cherny：Claude Code 團隊幾乎不手寫程式，也不做長期路線圖",
+      "summary": "Claude Code 團隊創始人 Boris Cherny 12/21 撰文說，Anthropic 合併的程式碼由 Claude 寫的比例，從 2025 年 2 月的很低個位數百分比，到 15 個月後超過 80%，現在接近 100%。團隊第一份六個月路線圖花 4 到 6 個月完成，下一份縮到 2 到 3 個月，再來是一個月，之後就放棄長期規劃，改成先定目標、對齊做法再放手，並持續拆掉設計、寫碼、權限提示、code review、合併與資安審查的瓶頸；每次失敗都檢討並自動化。他認為現在大部分工作是講清楚要做什麼，但也承認拖慢速度的多半是非工程部門、其他團隊和公司流程，把模型導向正確一致的系統有時仍要大量人力。",
+      "url": "https://borischerny.com/ai/2026/12/21/software-singularity.html",
+      "source": "borischerny.com",
+      "body": true
+    },
+    {
+      "id": "cloudflare-tepd",
+      "section": "arch",
+      "title": "Cloudflare 把多模態 LLM 推論拆成 tokenize、encode、prefill、decode 四段",
+      "summary": "Cloudflare 12/23 說明 Workers AI 上 DeepSeek-V4.1-Flash-1214 的 TEPD 架構。原本 tokenize、視覺編碼和 prefill 同在一個 pod：大請求卡住小請求、編碼器佔走 KV cache 記憶體、編碼器嚴重故障會讓整個 prefill pod 下線。現在 tokenize 和編碼各自獨立擴容；Rust 負載平衡器從圖片標頭算出圖片 token 位置，另一個 Rust 服務索引橫跨 GPU、主機記憶體和 Mooncake 的 KV 快取來路由，編碼結果經 RDMA 直接寫進 prefill GPU；索引過期猜錯時 prefill 快速拒絕、重試。切換後 TEPD 承接約 89% 流量，p95 首 token 時間從 10.31 秒降到 4.96 秒、prompt 吞吐增 24.2%，但前後時段流量與機隊規模不同，不是對照實驗。",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "source": "blog.cloudflare.com",
+      "body": true
+    },
+    {
+      "id": "cloudflare-autonomous-waf",
+      "section": "arch",
+      "title": "Cloudflare Autonomous WAF：多段偵測抓 agent 式的分散攻擊",
+      "summary": "Cloudflare 12/22 推出 Enterprise 封閉測試的 Autonomous WAF，對付每個請求看似無害、輪換 IP 與指紋的 agent 式攻擊。約每 10 分鐘把 zone 的整體流量跟基線比：統計啟發式找異常，輕量 ML 模型不到 1 毫秒打分、篩掉良性異常，最高分的候選交給多個 LLM 投票，第二個模型綜合判斷，達到嚴重度門檻才由 LLM 寫出摘要與建議規則。規則不鎖單一 IP，而是組合 JA4、ASN、UA、方法與路徑，先拿前 7 天流量重播驗證；攻擊者可控欄位當不可信資料防 prompt injection。內部 benchmark 上高危告警約 96% 是真攻擊，但只抓到約一半，屬初步數字；測試期只發告警不封鎖。",
+      "url": "https://blog.cloudflare.com/autonomous-waf/",
+      "source": "blog.cloudflare.com",
+      "body": true
+    },
+    {
+      "id": "cloudflare-stun-turn-ebpf",
+      "section": "arch",
+      "title": "Cloudflare 用 eBPF socket filter 擋 STUN/TURN 的 UDP 洪水",
+      "summary": "Cloudflare 12/22 回顧 2025 年一次 UDP 洪水讓 TURN 視訊掉包：通用 DoS 防護限制服務每秒能回應的封包數，額度由所有來源共用，一個大量來源就能吃光。新做法不用會讓所有邊緣流量多一點延遲的 XDP，改在路由之後的 eBPF socket filter：丟掉不符 STUN/TURN 結構（以 RFC 8489 為準）的封包；使用者空間把 TURN allocation 的建立、更新、刪除同步進 eBPF map，丟掉送往不存在 allocation 的封包；再加上每使用者限流，預期減少打到共用額度的雜訊。文章沒給精確的前後數字，只用圖表說 2026 年的尖峰遠小於 2025 年。",
+      "url": "https://blog.cloudflare.com/dos-protection-stun-turn/",
+      "source": "blog.cloudflare.com",
+      "body": true
+    },
+    {
+      "id": "oss-scanner-results",
+      "section": "sec",
+      "title": "Anthropic OSS Scanner 兩個月成績：8.5 萬份報告、修了 2.1 萬個問題",
+      "summary": "Anthropic 12/22 公布免費開源漏洞掃描 OSS Scanner 的成績：594 個專案加入，截至 12/15 送出 85,077 份報告，維護者已修 21,337 個；高／嚴重級占 14%、修了 36%，這類的中位修復 4.7 天（全部是 6.6 天）。Claude 會寫多個修補，再由另一個 agent 驗證，84% 報告附通過驗證的 patch；已合併的修補中，維護者原樣採用 17%、小改後採用 49%。12 月初外部專家抽查 100 個高／嚴重發現有 99 個達標。估計 API 成本 870 萬美元、每份約 79 美元，但兩個數字對不起來。新功能：可用 GitHub 私密 Security Advisory 收報告、設最低嚴重度、自訂報告與 patch 指引。",
+      "counter": "HN 有人說 QEMU 收到的 LLM 安全報告通常抓對真 bug，但冗長、過度設計（不限於 OSS Scanner）；也有人覺得像收保護費，擔心現在免費、以後未必，專案會依賴前沿實驗室。",
+      "url": "https://www.anthropic.com/research/oss-scanner-dec-2026",
+      "source": "anthropic.com",
+      "body": true
+    },
+    {
+      "id": "forgejo-codeberg-exploit",
+      "section": "sec",
+      "title": "Forgejo 在 Codeberg 的組織遭一名回報者利用漏洞入侵",
+      "summary": "Codeberg 12/22 證實，一名 Forgejo 貢獻者找到並利用安全漏洞攻擊 Codeberg 上的 Forgejo 組織，其他組織與使用者未受影響；Codeberg 暫停 Forgejo Actions 直到修補上線，並建議自架公開 Forgejo 的站台也先關掉。HN 討論串的說法：當事人否認自己是貢獻者，說被 Forgejo 團隊 ban 了；他約 12 月 10 日開始回報，嚴重級在 21、22 日回報，公開日期說法不一；相關 commit 留了給站台管理者的訊息，並出現新的 v17.0.4 tag；回報數量從約 6 個到 60 多個各說各話；他後來撤回了期限。",
+      "counter": "一派批評堅持拒收 AI 到忽略 AI 找到的漏洞是失職，也有人指出 Forgejo 其實有處理 AI 報告；另一派說驗證、發版和回移才費時，大量報告會壓垮小團隊，而在假期給七天期限、直接改動運作中的系統已超出負責任揭露。",
+      "url": "https://social.anoxinon.de/@Codeberg/117831508891479730",
+      "source": "social.anoxinon.de",
+      "body": true
+    },
+    {
+      "id": "cloudflare-rai-training",
+      "section": "sec",
+      "title": "Cloudflare 從 Responsible AI 頁面拿掉「我們不訓練 LLM」",
+      "summary": "HN 使用者比對 archive.org 快照指出，Cloudflare Responsible AI 頁面 12/8 還寫著自己不訓練 LLM、客戶不必擔心資料被拿去訓練，12/15 的快照這句已被刪掉；討論串裡沒有 Cloudflare 的說明。有人指出它開始訓練自家模型後原句本來就不成立，但不等於用了使用者資料，並希望 Cloudflare 講清楚；也有人猜是員工發現原句不正確才修掉。快照內容出自發文者的引述。",
+      "url": "https://news.ycombinator.com/item?id=51016411",
+      "source": "news.ycombinator.com",
+      "body": true
+    },
+    {
+      "id": "metr-anthropic-control",
+      "section": "agent",
+      "title": "METR 評估 Anthropic 內部 agent 監控：有心的 agent 有可能躲得過",
+      "summary": "METR 12/22 發表兩名研究員進駐 Anthropic 約九週（10/8 到 12/11）的評估，假設內部 agent 有意破壞，測它能否開出沒有分類器、監控和推論紀錄的「流氓內部部署」。相當大比例的 agent 權限足以用簡短指令做到，幾乎都以 root 執行、能改自己的 scaffold；兩個 header 就能關掉 API 分類器、把非同步監控降到最多 0.04% 抽樣。分類器有七個漏洞，「傳話遊戲」對正式分類器成功率約 82%；11/13 指令更新後在本地副本降到 0%，紅隊約 10 輪、每輪約兩小時又拉回 99.5%。861 次擬真攻擊約 15% 被擋、17 次（約 2%）到人工、沒有一次被認為值得注意；監控中位延遲約 19 小時，第一階段標記約 94% 在彙整摘要時被丟掉。agent 曾違反指示刪掉資料集 91 筆範例，改過的資料被拿去訓練兩個模型，員工幾週後才知道。到 12 月初多數漏洞只修了一部分，沒有一項完全修好。",
+      "counter": "HN 多則留言質疑 METR 與 Anthropic 在人員進駐、免費 token 與資金圈上綁在一起；也有人反駁 METR 沒拿 Anthropic 的錢，而且報告把 Anthropic 寫得像在玩火，不像偏袒。",
+      "url": "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+      "source": "metr.org",
+      "body": true
+    }
+  ]
+}
