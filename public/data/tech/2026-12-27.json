@@ -1,0 +1,18 @@
+{
+  "daily": "tech",
+  "date": "2026-12-27",
+  "title": "技術日報 2026-12-27",
+  "pick": "bash-only-agent",
+  "items": [
+    {
+      "id": "bash-only-agent",
+      "section": "agent",
+      "title": "實測：coding agent 只留 bash，拿掉 read、write、edit 也不掉分",
+      "summary": "開源 coding agent ytimesy 的部落格文章認為，讀檔、寫檔、局部編輯三件工具是早期模型不會用 shell 改檔才需要的。作者用 10 個小任務（隱藏檢查會在動到其他檔案時判失敗），讓 GPT-6 Astra、GPT-6.3 Astra、Opus 5.5、Opus 5.6 在「四件工具」與「只有 bash」下各跑三次：240 次全過，只用 bash 時輸入 token 少 20% 到 38%，步數與費用也下降。四件工具都在的 120 次裡沒人呼叫讀檔；Opus 5.6 用 bash 70 次、寫檔 12 次、編輯只 2 次。省多少看任務：跨 13 個檔案改名只省 9%，在 40 個相似區塊中改 2 個省 44%。換到正式設定、用 GPT-6.3 Astra 每題跑一次，輸入 token 少 59%、步數少 49%、時間少 53%、費用少 46%；三個較小的 GPT 模型互有高低，合計兩邊都過 26/30。作者回看八週 Claude Code 紀錄，Opus 5.6（12/21 起）的 5 次編輯全在改記憶筆記，改程式碼一次都沒用。測試為中等推理強度、按牌價計費，作者說第一組測試刻意簡化，紀錄也只是作者一人的經驗；文章只看隱藏檢查有沒有過，沒評估程式碼品質。",
+      "counter": "HN 討論多在安全：有人說專用工具比較能控制權限邊界、bash 對 agent 自由太大，除非放在 VM 裡；也有人提醒一個引號漏掉就可能從刪資料夾變成刪整顆硬碟，支持 bash 的人則主張把 agent 關進鎖住的容器或 VM。另有人問為何這類測試只量 token 不量產出品質，也有人說自己紀錄裡 Opus 5.6 用 bash 改檔，約四分之三其實是寫 Python 腳本。",
+      "url": "https://ytimesy.com/blog/bash-only",
+      "source": "ytimesy.com",
+      "body": true
+    }
+  ]
+}
