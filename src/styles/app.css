@@ -62,26 +62,18 @@ a.bn:hover .bn-name{text-decoration:underline}
 .tk .mono{font-family:var(--mono)}
 .tk .in-nav{padding-bottom:22px}
 .tk .in-nav~main>.in{padding-top:0}
+.tk .lead{padding-bottom:20px}
 [tabindex="-1"]:focus{outline:none}
 .tk nav{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px;color:var(--t-mute)}
 .tk nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--t-line);color:var(--t-fg)}
 .tk nav a[aria-current="page"]{border-color:var(--t-green);color:var(--t-green)}
-.hd{display:flex;flex-wrap:wrap;gap:16px;align-items:stretch}
 .card{background:var(--t-card);border:1px solid var(--t-line);padding:22px 24px;min-width:0}
-.hd .c1{flex:2 1 420px;display:flex;flex-direction:column;gap:10px}
-.hd .c2{flex:3 1 480px;display:flex;flex-direction:column;gap:10px;border-color:var(--t-green)}
 .lab{font-size:13px;color:var(--t-green)}
 .tk.th-tech .lab{font-family:var(--mono);color:var(--t-mute)}
 .tk h1{font-size:34px;line-height:1.25;font-weight:700;font-family:var(--mono)}
-.tk h2.pk{font-size:24px;line-height:1.45}
-.sum{color:var(--t-fg);font-size:16px;line-height:1.9}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .chips button{min-height:44px;padding:0 16px;border:1px solid var(--t-line);background:var(--t-card);color:var(--t-fg);font-size:14px;font-family:var(--mono)}
 .chips button[aria-pressed="true"]{background:var(--t-green);border-color:var(--t-green);color:var(--t-on);font-weight:700}
-.wall{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:16px;align-items:start}
-.sec h2{display:flex;align-items:baseline;gap:10px;font-size:18px;padding-bottom:10px;border-bottom:1px solid var(--t-line)}
-.sec h2 .n{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--t-mute);font-weight:400}
-.sec h2 .wk{font-family:var(--mono);font-size:12px;color:var(--t-amber);font-weight:400}
 .it{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-bottom:1px solid var(--t-line)}
 .it:last-child{border-bottom:0;padding-bottom:0}
 .it h3{font-size:18px;line-height:1.5}
@@ -100,6 +92,26 @@ a.bn:hover .bn-name{text-decoration:underline}
 .arch a{min-height:44px;display:flex;gap:10px;align-items:center;padding:0 14px;border:1px solid var(--t-line);font-family:var(--mono);font-size:14px}
 .arch a[aria-current="page"]{border-color:var(--t-green);color:var(--t-green)}
 .arch a span{color:var(--t-mute)}
+.tk{container:jr/inline-size}
+.hero{background:var(--t-card);border-block:1px solid var(--t-line)}
+.th-finance .hero{background:#e3effa}
+.tk .in-nav~main>.hero~.in{padding-top:22px}
+.it.hi{max-width:1280px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px));display:grid;grid-template-columns:minmax(0,1fr);gap:20px;border:0}
+.hi .meta{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.tk .hi h1{font-size:28px;line-height:1.35;letter-spacing:0;font-family:var(--sans);text-wrap:pretty}
+.hi.it p.s{font-size:16px}
+.tx{display:flex;flex-direction:column;gap:12px;min-width:0}
+.sb h2{display:flex;align-items:baseline;gap:10px;font-size:20px;padding-bottom:10px;border-bottom:2px solid var(--t-green)}
+.sb h2 .n{margin-left:auto;font-family:var(--mono);font-size:13px;color:var(--t-mute);font-weight:400}
+.sb h2 .wk{font-family:var(--mono);font-size:12px;color:var(--t-amber);font-weight:400}
+.sb .empty{padding-top:16px}
+.it.rw{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 28px;align-items:start;padding:22px 0}
+.rw h3{font-size:20px;line-height:1.45;text-wrap:pretty}
+@container jr (min-width:900px){
+  .it.hi{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;padding-block:36px}
+  .tk .hi h1{font-size:34px}
+  .it.rw{grid-template-columns:minmax(0,5fr) minmax(0,3fr)}
+}
 .empty{color:var(--t-mute);font-size:15px;line-height:1.9}
 .note{font-family:var(--mono);font-size:13px;color:var(--t-amber)}
 .bm-it h3 a{text-decoration:underline;text-decoration-color:var(--t-line);text-underline-offset:4px}
@@ -135,10 +147,7 @@ a.bn:hover .bn-name{text-decoration:underline}
 .tk.th-finance .in-nav{padding-bottom:14px}
 .th-finance .card{padding:16px 18px}
 .th-finance h1{font-size:28px;letter-spacing:.02em}
-.th-finance .hd .c2{background:#e3effa}
-.th-finance .sec{border-top:3px solid var(--t-green)}
 .th-finance .it p.c{background:#fff1cc;border-left:0;padding:8px 12px}
-.th-finance .pk-full{width:fit-content;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;background:var(--t-green);color:var(--t-on);font-size:14px;font-weight:700}
 .th-finance .num{font-family:var(--num);font-variant-numeric:tabular-nums}
 .th-finance .up{color:var(--up)}
 .th-finance .dn{color:var(--dn)}
