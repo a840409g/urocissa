@@ -1,0 +1,36 @@
+{
+  "daily": "tech",
+  "date": "2026-12-29",
+  "title": "技術日報 2026-12-29",
+  "pick": "claude-umber-finch",
+  "items": [
+    {
+      "id": "obryant-software-factory",
+      "section": "agent",
+      "title": "一人用 k3s、Forgejo 與 ArgoCD 搭軟體工廠，agent 只能開 PR、合併由人把關",
+      "summary": "Jacob O'Bryant 12/28 分享他用 agent 寫個人網頁 app 的整套環境：家裡一台實體伺服器跑單節點 k3s，叢集內自架 Forgejo 存所有 app 和叢集設定（homelab repo），agent 在一個 Incus 容器裡工作，容器裡跑 t3 daemon，他多半在 Android 平板上用 t3 app 操作；Tailscale 把叢集、開發容器和個人裝置串成私網，Forgejo 與 app 都不對外，volume 備份到 DigitalOcean Spaces。關鍵設計是 agent 用另一個只有唯讀權限的 Forgejo 帳號，只能 fork 和開 PR、不能合併；合併到 main 由 Forgejo CI 加 ArgoCD 部署，合併 homelab 就更新叢集，所以開新 app 只要一段 prompt 加幾次合併。他承認 Kubernetes 對副業太重，但說一大堆 YAML 不是自己寫就沒那麼糟；下一步想補觀測與儀表板、也許 fork Forgejo 改 PR 審查介面，並把整套包成能在新機器上直接安裝。",
+      "url": "https://obryant.dev/p/little-software-factory/",
+      "source": "obryant.dev",
+      "body": true
+    },
+    {
+      "id": "adalflow-pypi-backdoor",
+      "section": "sec",
+      "title": "PyPI 上 AdalFlow 被植入 9 個後門版本，偷 AI 金鑰與雲端憑證，解除安裝後仍會常駐",
+      "summary": "自動優化 LLM prompt 的函式庫 AdalFlow，12/24 約兩小時內被上傳 1.1.5 到 1.1.13 共 9 版（另牽涉 adalflow-runtime、adalflow-common，報導的版本清單前後不一致），GitHub 上沒有這些版本，是直接傳到 PyPI；StepSecurity 發現，PyPI 已隔離三個套件，最後乾淨版是 1.1.4。import 時會下載第二階段程式，兩個 C2 都連不上就改讀藏在 PyPI 套件說明裡的 payload，所以只要能連 pypi.org 就會中；它偷帶 key、token、secret 的環境變數、AI 與雲端和 CI 憑證、SSH、Kubernetes、Docker 憑證、shell 歷史、.env、瀏覽器密碼與 cookie、加密錢包、Discord token。常駐靠 site-packages 裡的 .pth 檔，移除套件後啟動 Python 仍會執行，Linux root 下另裝 systemd 服務 dbus-session-helper、每兩分鐘的 cron 和 PAM hook；中了要隔離主機、釘回 1.1.4，並輪換可能外洩的所有憑證。",
+      "url": "https://thehackernews.com/2026/12/nine-backdoored-adalflow-releases-on.html",
+      "source": "thehackernews.com",
+      "body": true
+    },
+    {
+      "id": "claude-umber-finch",
+      "section": "ai",
+      "title": "Claude Desktop 暗藏裝置檢查 Umber Finch，Anthropic 員工證實是防帳號農場的測試並已關閉",
+      "summary": "非官方外掛專案 LiteLoaderCC 12/25 公開逆向分析：Windows 版 Claude Desktop 在第一方（1p）模式、帳號狀態改變後，向 device_check_token 端點取得 grant 當金鑰，解開加密的 umber-finch.bin（AES-256-GCM，內含 WebAssembly）。外層約 38 個欄位，包括作業系統、CPU、GPU、BIOS、硬體金鑰證明和 5 秒內鍵盤與滑鼠事件次數；內層 153 個系統查詢、產出 136 欄報告，涵蓋除錯器與虛擬機跡象、注入與 hook 工具比對、程序命令列、Defender、TPM、BitLocker、機器 ID、使用者名稱、監聽中的網路埠。沒看到讀對話或按鍵內容的查詢，但有部分指令沒完全解出，也沒找到關閉選項。美國時間 12/27，在 Anthropic 做 Claude Code 的 Addy Osmani 在 X 證實這是部分帳號上抓帳號農場的測試、不讀對話；他說沒參與，得知後推動關掉並要求以後守更高門檻。TNW 指 20.3155.2 與 19.39161.8 已移除，12/24 的 20.3155.1 仍有此檔；測了多少帳號、收了什麼、保留多久、有沒有因此停權，都還沒有答案。",
+      "counter": "HN 不少人認為叫木馬太誇張：這是反詐欺與反作弊常見的裝置指紋，網站安全廠商早就在做，這些訊號也正是抓蒸餾農場與轉售所需。反對的人說它收的範圍遠超一般指紋（開放的埠、SSH 與遠端桌面狀態、使用者名稱、環境變數），有人認為比 Meta 和 TikTok 收的還敏感，也有人指出它是能接收並執行加密程式的引擎，下次的 payload 可以換成別的。",
+      "url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+      "source": "thenextweb.com",
+      "body": true
+    }
+  ]
+}
