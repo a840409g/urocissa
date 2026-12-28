@@ -11,7 +11,7 @@ export const router = createRouter({
   history: createWebHistory(),
   scrollBehavior: async (to, _from, saved) => {
     if (!saved) return to.hash ? false : { top: 0 }
-    await dataShownFor(to.path)
+    if (!to.meta.static) await dataShownFor(to.path)
     return saved
   },
   routes: [
@@ -19,6 +19,6 @@ export const router = createRouter({
     { path: '/:daily/bookmarks', component: () => import('./views/BookmarksView.vue') },
     { path: '/:daily/:date/:id', component: () => import('./views/ItemView.vue') },
     { path: '/:daily/:date?', component: () => import('./views/DayView.vue') },
-    { path: '/:rest(.*)*', component: () => import('./views/NotFoundView.vue') },
+    { path: '/:rest(.*)*', component: () => import('./views/NotFoundView.vue'), meta: { static: true } },
   ],
 })
