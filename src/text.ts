@@ -26,6 +26,8 @@ export const bySection = <T extends { section: string }>(items: T[], theme?: str
   return [...items].sort((a, b) => rank(a.section) - rank(b.section))
 }
 
+export const pickOf = <T extends { id: string; section: string }>(items: T[], pick?: string, theme?: string): T | undefined => items.find((i) => i.id === pick) ?? bySection(items, theme)[0]
+
 export const ENTRY_MAX = 6
 export function headlines<T extends { id: string; section: string }>(items: T[], pick: string | undefined, max: number, theme?: string): { shown: T[]; rest: number } {
   const others = bySection(items.filter((i) => i.id !== pick), theme)

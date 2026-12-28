@@ -1,12 +1,12 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import MarketFig from './MarketFig.vue'
-import { bySection, dowOf, ENTRY_MAX, headlines, md, named, shortOf } from '../text.ts'
+import { dowOf, ENTRY_MAX, headlines, md, named, pickOf, shortOf } from '../text.ts'
 import type { Panel } from '../types.ts'
 
 const props = defineProps<{ panel: Panel }>()
 const items = computed(() => props.panel.day?.items ?? [])
-const pick = computed(() => items.value.find((i) => i.id === props.panel.day?.pick) ?? bySection(items.value, props.panel.d.theme)[0])
+const pick = computed(() => pickOf(items.value, props.panel.day?.pick, props.panel.d.theme))
 const list = computed(() => headlines(items.value, pick.value?.id, ENTRY_MAX, props.panel.d.theme))
 const market = computed(() => props.panel.day?.market)
 const short = (section: string) => named(shortOf(props.panel.d.theme), section)
@@ -30,7 +30,7 @@ const empty = computed(() => (props.panel.err ? '讀不到日報，稍後重新�
     </div>
     <template v-if="pick">
       <div :id="`${panel.d.id}-body`" class="bn-pick">
-        <span class="lab mono">今日一篇・{{ short(pick.section) }}</span>
+        <span class="lab mono">{{ pick.id === panel.day?.pick ? '今日一篇・' : '' }}{{ short(pick.section) }}</span>
         <b class="bn-title">{{ pick.title }}</b>
         <p class="bn-sum">{{ pick.summary }}</p>
         <MarketFig v-if="market" :market="market" part="us" />

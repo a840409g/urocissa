@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { bySection, headlines, named, orderOf, sectionsOf, shortOf, THEMES } from '../src/text.ts'
+import { bySection, headlines, named, orderOf, pickOf, sectionsOf, shortOf, THEMES } from '../src/text.ts'
 
 test('財經日報有自己的五個分區，技術區的代號在財經日報裡不被當成已知分區', () => {
   assert.deepEqual(Object.keys(sectionsOf('finance')), ['us', 'tw', 'theme', 'macro', 'corp'])
@@ -34,7 +34,7 @@ const finance20 = ['us', 'us', 'us', 'us', 'us', 'tw', 'tw', 'tw', 'tw', 'tw', '
 
 test('入口頁只列 6 則時每個分區都露得到臉，不會全是美股和台股', () => {
   const { shown, rest } = headlines(finance20, '0', 6, 'finance')
-  assert.deepEqual(shown.map((i) => i.section), ['us', 'us', 'tw', 'theme', 'macro', 'corp'])
+  assert.deepEqual(shown.map((i) => i.id), ['1', '2', '5', '10', '14', '17'])
   assert.equal(rest, 13)
 })
 
@@ -52,4 +52,11 @@ test('沒有今日一篇時一則都不漏，未知分區也列得出來', () =>
   const { shown, rest } = headlines([item('x', 'zzz'), item('a', 'ai')], undefined, 6, 'tech')
   assert.deepEqual(shown.map((i) => i.id), ['a', 'x'])
   assert.equal(rest, 0)
+})
+
+test('入口頁的橫幅與導覽預告用同一則今日一篇，缺 pick 時都退回分區排最前的一則', () => {
+  const items = [item('b', 'sec'), item('a', 'ai')]
+  assert.equal(pickOf(items, 'b', 'tech')?.id, 'b')
+  assert.equal(pickOf(items, undefined, 'tech')?.id, 'a')
+  assert.equal(pickOf([], undefined, 'tech'), undefined)
 })

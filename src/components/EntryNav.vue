@@ -2,6 +2,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { peekOf, trackDir } from '../data/nav.ts'
 import type { Dir, Scroll } from '../data/nav.ts'
+import { pickOf } from '../text.ts'
 import type { Panel } from '../types.ts'
 
 const props = defineProps<{ panels: Panel[] }>()
@@ -13,7 +14,7 @@ let heldUntilUserMoves = false
 
 const peek = computed(() => peekOf(current.value, props.panels.length, dir.value))
 const target = computed(() => props.panels[peek.value.to]!)
-const headline = computed(() => (peek.value.label === '回到' ? '' : target.value.day?.items.find((i) => i.id === target.value.day?.pick)?.title))
+const headline = computed(() => (peek.value.label === '回到' ? '' : pickOf(target.value.day?.items ?? [], target.value.day?.pick, target.value.d.theme)?.title))
 const banners = () => [...document.querySelectorAll<HTMLElement>('.bn')]
 
 function sync() {

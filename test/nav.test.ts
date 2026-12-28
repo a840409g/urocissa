@@ -31,6 +31,7 @@ test('iOS 捲到底回彈的超界值不會被當成往上滑', () => {
 test('回到最上面就恢復往下，因為上面沒有東西了', () => {
   assert.equal(trackDir({ dir: -1, anchor: 10 }, 0, 2000).dir, 1)
   assert.equal(trackDir({ dir: -1, anchor: 10 }, -40, 2000).dir, 1)
+  assert.equal(trackDir(trackDir({ dir: -1, anchor: 900 }, 0, 2000), 100, 2000).dir, 1)
 })
 
 test('往下預告下一份，往上預告上一份', () => {
@@ -39,6 +40,7 @@ test('往下預告下一份，往上預告上一份', () => {
 })
 
 test('第一份沒有上一份，往上滑仍預告下一份', () => {
+  assert.deepEqual(peekOf(0, 2, 1), { to: 1, label: '下一份', back: false })
   assert.deepEqual(peekOf(0, 2, -1), { to: 1, label: '下一份', back: false })
 })
 
