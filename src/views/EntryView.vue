@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import EntryNav from '../components/EntryNav.vue'
 import PanelCard from '../components/PanelCard.vue'
 import FailView from '../components/FailView.vue'
 import NotFoundView from './NotFoundView.vue'
@@ -18,6 +19,7 @@ const latest = computed(() => entry.value?.panels.map((p) => p.day?.date).filter
     <template v-else-if="entry">
       <header class="top"><b>{{ SITE }}</b><span class="meta">{{ latest ? `${md(latest)} ${dowOf(latest)}` : '' }}</span></header>
       <div class="wrap">
+        <EntryNav :panels="entry.panels" />
         <main id="main" tabindex="-1" aria-label="日報列表">
           <PanelCard v-for="p in entry.panels" :key="p.d.id" :panel="p" />
         </main>
