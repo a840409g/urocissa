@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { barOf, chgView, fmtNum, maxAbs, netView } from '../data/market.ts'
+import { chgView, fmtNum, instRows } from '../data/market.ts'
 import type { Market } from '../types.ts'
 
 const props = defineProps<{ market: Market }>()
@@ -8,11 +8,7 @@ const tw = computed(() => props.market.tw)
 const chg = computed(() => chgView(tw.value.taiex.chg_pct))
 const names = (xs: string[]) => (xs.length ? xs.join('、') : '–')
 const turnover = computed(() => { const s = fmtNum(tw.value.turnover, 0); return s === '–' ? s : `${s} 億` })
-const rows = computed(() => {
-  const inst = tw.value.inst
-  const max = maxAbs([inst.foreign, inst.trust, inst.dealer])
-  return ([['外資', inst.foreign], ['投信', inst.trust], ['自營商', inst.dealer]] as const).map(([name, v]) => ({ name, net: netView(v), bar: barOf(v, max) }))
-})
+const rows = computed(() => instRows(tw.value.inst))
 </script>
 
 <template>
@@ -31,8 +27,8 @@ const rows = computed(() => {
       <span class="lab">三大法人買賣超（億元）</span>
       <div v-for="r in rows" :key="r.name" class="inst">
         <span class="inst-n">{{ r.name }}</span>
-        <div class="bar" aria-hidden="true"><i :class="r.net.tone" :style="r.bar" /></div>
-        <b class="num inst-v" :class="r.net.tone">{{ r.net.text }}</b>
+        <div class="bar" aria-hidden="true"><i :class="r.view.tone" :style="r.bar" /></div>
+        <b class="num inst-v" :class="r.view.tone">{{ r.view.text }}</b>
       </div>
     </div>
   </section>

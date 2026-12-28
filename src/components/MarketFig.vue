@@ -1,18 +1,14 @@
 <script setup lang="ts">
 import { computed } from 'vue'
-import { barOf, chgView, fmtNum, maxAbs, netView, usName } from '../data/market.ts'
+import { barOf, chgView, fmtNum, instRows, maxAbs, usName } from '../data/market.ts'
 import type { Market } from '../types.ts'
 
 const props = defineProps<{ market: Market; part: 'us' | 'tw' }>()
 const taiex = computed(() => ({ value: fmtNum(props.market.tw.taiex.value, 2), chg: chgView(props.market.tw.taiex.chg_pct) }))
 const rows = computed(() => {
-  if (props.part === 'us') {
-    const max = maxAbs(props.market.us.map((c) => c.chg_pct))
-    return props.market.us.map((c) => ({ name: usName(c.id), view: chgView(c.chg_pct), bar: barOf(c.chg_pct, max) }))
-  }
-  const { foreign, trust, dealer } = props.market.tw.inst
-  const max = maxAbs([foreign, trust, dealer])
-  return ([['外資', foreign], ['投信', trust], ['自營商', dealer]] as const).map(([name, v]) => ({ name, view: netView(v), bar: barOf(v, max) }))
+  if (props.part === 'tw') return instRows(props.market.tw.inst)
+  const max = maxAbs(props.market.us.map((c) => c.chg_pct))
+  return props.market.us.map((c) => ({ name: usName(c.id), view: chgView(c.chg_pct), bar: barOf(c.chg_pct, max) }))
 })
 </script>
 
