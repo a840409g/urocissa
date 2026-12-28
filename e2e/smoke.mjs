@@ -243,6 +243,10 @@ try {
   await ev('scrollTo(0, document.documentElement.scrollHeight)'); await sleep(400)
   const offset = await ev('(()=>{const mid=(e)=>{const r=e.getBoundingClientRect();return r.top+r.height/2};return Math.abs(mid(document.querySelector(".nx b"))-mid(document.querySelector(".nx")))})()')
   check('手機上預告只有一行時垂直置中', (await nav('.nx')) === '回到 技術日報' && offset < 2, offset)
+  await send('Emulation.setSafeAreaInsetsOverride', { insets: { bottom: 34, right: 40 } }); await sleep(400)
+  const gaps = await ev('(()=>{const bar=document.querySelector(".fn-bar").getBoundingClientRect();const j=document.querySelector(".jp[aria-current]"),r=j.getBoundingClientRect(),n=document.querySelector(".nx").getBoundingClientRect(),i=j.querySelector("svg").getBoundingClientRect();return [r.top-bar.top-1,innerHeight-r.bottom,innerWidth-r.right,innerHeight-n.bottom,Math.max(0,i.bottom-(innerHeight-34))]})()')
+  check('有 Home 橫條的手機上，按鈕底色填滿到螢幕邊，圖示仍在安全區內', gaps.every((g) => Math.abs(g) < 1), gaps)
+  await send('Emulation.setSafeAreaInsetsOverride', { insets: {} })
   rewrite = ['/data/tech/2026-12-17.json', '/data/tech/no-pick.json']
   await goto('/')
   check('當天沒有選今日一篇時，入口頁不把第一則說成今日一篇', (await ev('document.querySelector(".bn.th-tech .bn-title").textContent')).length > 0 && !(await ev('document.querySelector(".bn.th-tech").textContent')).includes('今日一篇'))
