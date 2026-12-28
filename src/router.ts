@@ -1,18 +1,18 @@
+import { nextTick } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
+import { loadedPath } from './composables/useVm.ts'
 
-async function loadedViewMounted(): Promise<void> {
-  for (const until = performance.now() + 3000; performance.now() < until;) {
-    if (document.getElementById('main')) return
-    await new Promise(requestAnimationFrame)
-  }
+async function dataShownFor(path: string): Promise<void> {
+  while (loadedPath.value !== path && router.currentRoute.value.path === path) await new Promise(requestAnimationFrame)
+  await nextTick()
 }
 
 export const router = createRouter({
   history: createWebHistory(),
   scrollBehavior: async (to, _from, saved) => {
     if (!saved) return to.hash ? false : { top: 0 }
-    await loadedViewMounted()
-    return router.currentRoute.value.fullPath === to.fullPath ? saved : false
+    await dataShownFor(to.path)
+    return saved
   },
   routes: [
     { path: '/', component: () => import('./views/EntryView.vue') },
