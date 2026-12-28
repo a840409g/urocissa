@@ -1,7 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-// 頁面先掛上、資料後到；資料到之前頁面沒有高度，太早還原會停在最上面
-async function contentReady(): Promise<void> {
+async function loadedViewMounted(): Promise<void> {
   for (const until = performance.now() + 3000; performance.now() < until;) {
     if (document.getElementById('main')) return
     await new Promise(requestAnimationFrame)
@@ -12,7 +11,7 @@ export const router = createRouter({
   history: createWebHistory(),
   scrollBehavior: async (to, _from, saved) => {
     if (!saved) return to.hash ? false : { top: 0 }
-    await contentReady()
+    await loadedViewMounted()
     return router.currentRoute.value.fullPath === to.fullPath ? saved : false
   },
   routes: [

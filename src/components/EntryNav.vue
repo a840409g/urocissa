@@ -7,9 +7,9 @@ import type { Panel } from '../types.ts'
 const props = defineProps<{ panels: Panel[] }>()
 const current = ref(0)
 const dir = ref<Dir>(1)
-const fits = ref(true)
+const bannersFit = ref(true)
 let scroll: Scroll = { dir: 1, anchor: 0 }
-let jumping = false
+let heldUntilUserMoves = false
 
 const peek = computed(() => peekOf(current.value, props.panels.length, dir.value))
 const target = computed(() => props.panels[peek.value.to]!)
@@ -21,9 +21,8 @@ function sync() {
   const last = tops.at(-1)
   if (!last) return
   const y = window.scrollY
-  // 量橫幅底部而不是整頁高度：導覽出現時會多出留白，量整頁會讓顯示與隱藏互相觸發
-  fits.value = last.bottom + y <= window.innerHeight
-  if (jumping) {
+  bannersFit.value = last.bottom + y <= window.innerHeight
+  if (heldUntilUserMoves) {
     scroll = { dir: dir.value, anchor: y }
     return
   }
@@ -33,15 +32,14 @@ function sync() {
   current.value = max > 0 && y >= max - 2 ? tops.length - 1 : Math.max(0, tops.findLastIndex((r) => r.top <= window.innerHeight * 0.4))
 }
 
-// 平滑捲動途中會經過其他橫幅，鎖住目前項，等使用者自己動了再放開
 function jump(to: number) {
   dir.value = to < current.value ? -1 : 1
-  jumping = true
+  heldUntilUserMoves = true
   current.value = to
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
   banners()[to]?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
 }
-const release = () => { jumping = false }
+const release = () => { heldUntilUserMoves = false }
 
 const RELEASE = ['wheel', 'touchmove', 'keydown', 'pointerdown'] as const
 onMounted(() => {
@@ -58,7 +56,7 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <nav v-if="panels.length > 1 && !fits" class="fn" :class="{ many: panels.length > 3 }" aria-label="跳到日報">
+  <nav v-if="panels.length > 1 && !bannersFit" class="fn" :class="{ many: panels.length > 3 }" aria-label="跳到日報">
     <div class="fn-bar">
       <button type="button" class="nx" :class="`th-${target.d.theme}`" @click="jump(peek.to)">
         <span :key="`${peek.label}${peek.to}`" class="nx-in" :class="{ up: peek.back }">
