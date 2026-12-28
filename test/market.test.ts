@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { barOf, chgView, fmtNum, maxAbs, netView, US_NAMES, usDp, usName } from '../src/data/market.ts'
+import { barOf, chgView, fmtNum, instRows, maxAbs, netView, US_NAMES, usDp, usName } from '../src/data/market.ts'
 
 test('漲跌幅帶 ▲▼ 與方向，不只靠顏色；漲為 up、跌為 dn（台股慣例由樣式決定顏色）', () => {
   assert.deepEqual(chgView(0.41), { text: '▲ 0.41%', tone: 'up' })
@@ -56,4 +56,11 @@ test('未知指數 id 直接顯示 id，原型鏈名稱不會拿到函式', () =
   assert.equal(usName('constructor'), 'constructor')
   assert.equal(usDp('txf_night'), 0)
   assert.equal(usDp('dji'), 2)
+})
+
+test('三大法人用同一把尺比長短，缺值不影響別人', () => {
+  const rows = instRows({ foreign: -50, trust: null, dealer: 25 })
+  assert.deepEqual(rows.map((r) => r.name), ['外資', '投信', '自營商'])
+  assert.deepEqual(rows.map((r) => r.bar.width), ['50%', '0%', '25%'])
+  assert.equal(rows[1]!.view.text, '–')
 })

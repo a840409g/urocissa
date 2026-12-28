@@ -14,6 +14,7 @@ function titleOf(vm: Vm): string {
 }
 
 let booted = false
+export const loadedPath = shallowRef<string | null>(null)
 
 export function useVm() {
   const route = useRoute()
@@ -22,7 +23,8 @@ export function useVm() {
   let settled: string | null = null
 
   watch(() => route.path, async (path, _old, onCleanup) => {
-    if (path === settled) { settled = null; return }
+    if (path === settled) { settled = null; loadedPath.value = path; return }
+    loadedPath.value = null
     let stale = false
     onCleanup(() => { stale = true })
     const rt = parseRoute(path)
@@ -35,6 +37,7 @@ export function useVm() {
     }
     if (stale) return
     vm.value = next
+    loadedPath.value = path
     document.title = titleOf(next)
     document.body.dataset.view = next.kind === 'day' || next.kind === 'bm' || next.kind === 'item' ? (next.d.theme ?? 'tech') : 'entry'
     if (booted && !route.hash) nextTick(() => document.getElementById('main')?.focus({ preventScroll: true }))

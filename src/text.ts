@@ -25,3 +25,15 @@ export const bySection = <T extends { section: string }>(items: T[], theme?: str
   const rank = (s: string): number => (order.includes(s) ? order.indexOf(s) : order.length)
   return [...items].sort((a, b) => rank(a.section) - rank(b.section))
 }
+
+export const pickOf = <T extends { id: string; section: string }>(items: T[], pick?: string, theme?: string): T | undefined => items.find((i) => i.id === pick) ?? bySection(items, theme)[0]
+
+export const ENTRY_MAX = 6
+export function headlines<T extends { id: string; section: string }>(items: T[], pick: string | undefined, max: number, theme?: string): { shown: T[]; rest: number } {
+  const others = bySection(items.filter((i) => i.id !== pick), theme)
+  const nthInSection = (at: number): number => others.slice(0, at).filter((o) => o.section === others[at]!.section).length
+  const chosen = new Set(
+    others.map((_, at) => ({ at, nth: nthInSection(at) })).sort((a, b) => a.nth - b.nth || a.at - b.at).slice(0, max).map((x) => x.at),
+  )
+  return { shown: others.filter((_, at) => chosen.has(at)), rest: others.length - chosen.size }
+}

@@ -1,3 +1,5 @@
+import type { Market } from '../types.ts'
+
 export const US_NAMES: Record<string, string> = { dji: '道瓊', spx: 'S&P 500', ndx: '那斯達克', sox: '費城半導體', tsm_adr: '台積電 ADR', txf_night: '台指期夜盤' }
 
 export const usName = (id: string): string => (Object.hasOwn(US_NAMES, id) ? US_NAMES[id]! : id)
@@ -37,4 +39,9 @@ export function barOf(v: unknown, max: number): { left: string; width: string } 
   if (n === null || max <= 0) return { left: '50%', width: '0%' }
   const w = Math.min(50, (Math.abs(n) / max) * 50)
   return { left: `${n > 0 ? 50 : 50 - w}%`, width: `${w}%` }
+}
+
+export function instRows({ foreign, trust, dealer }: Market['tw']['inst']) {
+  const max = maxAbs([foreign, trust, dealer])
+  return ([['外資', foreign], ['投信', trust], ['自營商', dealer]] as const).map(([name, v]) => ({ name, view: netView(v), bar: barOf(v, max) }))
 }
