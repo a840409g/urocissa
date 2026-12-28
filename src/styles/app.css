@@ -60,7 +60,8 @@ a.bn:hover .bn-name{text-decoration:underline}
 .tk{background:var(--t-bg);color:var(--t-fg);min-height:100dvh;font-family:var(--sans)}
 .tk .in{max-width:1280px;margin:0 auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 80px max(16px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:22px}
 .tk .mono{font-family:var(--mono)}
-.tk .in>main{display:flex;flex-direction:column;gap:22px}
+.tk .in-nav{padding-bottom:22px}
+.tk .in-nav~main>.in{padding-top:0}
 [tabindex="-1"]:focus{outline:none}
 .tk nav{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font-size:14px;color:var(--t-mute)}
 .tk nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--t-line);color:var(--t-fg)}
@@ -130,7 +131,8 @@ a.bn:hover .bn-name{text-decoration:underline}
 /* 財經日報（券商看盤風格）：沿用技術日報的元件，換掉色彩變數、字型與密度 */
 .th-finance{--t-bg:var(--fin-bg);--t-card:#ffffff;--t-line:var(--fin-line);--t-green:var(--fin-blue);--t-fg:var(--fin-fg);--t-mute:var(--fin-mute);--t-amber:#7a4a00;--t-sum:#2b3647;--t-on:#ffffff;--mono:var(--sans);--up:#c4161c;--dn:#0b7a3b}
 .th-finance :focus-visible{outline-color:var(--fin-blue)}
-.th-finance .in,.th-finance .in>main{gap:14px}
+.th-finance .in{gap:14px}
+.tk.th-finance .in-nav{padding-bottom:14px}
 .th-finance .card{padding:16px 18px}
 .th-finance h1{font-size:28px;letter-spacing:.02em}
 .th-finance .hd .c2{background:#e3effa}
