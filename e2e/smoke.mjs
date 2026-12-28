@@ -134,7 +134,10 @@ try {
   await goto('/tech/2026-12-14')
   check('週一有雷達區', (await ev('document.body.textContent')).includes('新技術雷達'))
   await goto('/')
-  check('入口頁有技術與財經兩塊，財經塊用財經主題', (await ev('document.querySelectorAll(".pn").length')) === 2 && (await ev('!!document.querySelector(".pn.th-finance")')) && (await ev('document.querySelector(".th-finance").textContent')).includes('美股'))
+  check('入口頁有技術與財經兩塊，財經塊用財經主題', (await ev('document.querySelectorAll(".bn").length')) === 2 && (await ev('!!document.querySelector(".bn.th-finance")')) && (await ev('document.querySelector(".th-finance").textContent')).includes('美股'))
+  check('入口頁今日一篇只放大顯示，不在右側清單重複', (await ev('document.querySelector(".bn.th-tech .bn-title").textContent')).includes('工具權限') && !(await ev('document.querySelector(".bn.th-tech .bn-rest").textContent')).includes('工具權限'))
+  check('入口頁超過 6 則時寫出還有幾則', (await ev('document.querySelectorAll(".bn.th-tech li").length')) === 6 && (await ev('document.querySelector(".bn.th-tech .bn-more").textContent')) === '還有 2 則')
+  check('財經橫幅用行情數字畫圖，缺值顯示「–」', (await ev('document.querySelectorAll(".bn.th-finance .fig-r").length')) === 9 && !(await ev('document.querySelector(".bn.th-finance").textContent')).includes('NaN'))
 
   await goto('/finance')
   check('財經日報頁標題是日報名稱，不是技術日報的指令樣式', (await ev('document.querySelector("h1").textContent')) === '財經日報' && (await ev('!!document.querySelector(".tk.th-finance")')))
@@ -163,6 +166,6 @@ try {
   rewrite = null
   rewrite = ['/data/dailies.json', '/data/dailies.tech-only.json']
   await goto('/')
-  check('入口頁單一日報撐滿寬度', (await ev('getComputedStyle(document.querySelector(".pn")).flexBasis')) === '100%' || (await ev('document.querySelector(".pn").getBoundingClientRect().width >= document.querySelector(".rail").getBoundingClientRect().width - 2')))
+  check('入口頁單一日報撐滿寬度', (await ev('document.querySelectorAll(".bn").length')) === 1 && (await ev('document.querySelector(".bn").getBoundingClientRect().width')) === (await ev('document.documentElement.clientWidth')))
   rewrite = null
 } catch (e) { console.log('❌ 腳本錯誤', e); results.push(false) } finally { chrome.kill(); server.kill(); process.exit(results.every(Boolean) ? 0 : 1) }
