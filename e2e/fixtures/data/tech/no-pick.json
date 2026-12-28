@@ -1,0 +1,26 @@
+{
+  "daily": "tech",
+  "date": "2026-12-17",
+  "title": "技術日報 2026-12-17",
+  "sample": true,
+  "items": [
+    {
+      "id": "1",
+      "section": "ai",
+      "title": "長上下文模型調降快取費率",
+      "summary": "新版本把上下文上限拉高，重複前綴改用較低的快取計費。對長文件問答與整個程式庫分析的成本影響最大，但實際延遲與尾段召回仍需自己壓測。",
+      "counter": "HN 留言指出長上下文的尾段召回仍不穩，成本降了不代表答案更準。",
+      "url": "https://example.com/1",
+      "source": "ai-pricing.example"
+    },
+    {
+      "id": "2",
+      "section": "ai",
+      "title": "IDE 代理模式新增「先計劃再改檔」",
+      "summary": "動手前先列出要改的檔案與理由，確認後才寫入。大型重構比較安心，代價是每次多一輪確認。",
+      "counter": "",
+      "url": "https://example.com/2",
+      "source": "ide-changelog.example"
+    }
+  ]
+}
