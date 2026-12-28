@@ -240,6 +240,9 @@ try {
   await view(390, 700)
   await goto('/')
   check('手機寬度：沒有橫向捲動，導覽按鈕寬高都至少 44px', (await ev('document.documentElement.scrollWidth')) <= 390 && (await ev('Math.min(...[...document.querySelectorAll(".fn button")].flatMap((b) => [b.offsetWidth, b.offsetHeight]))')) >= 44)
+  await ev('scrollTo(0, document.documentElement.scrollHeight)'); await sleep(400)
+  const offset = await ev('(()=>{const mid=(e)=>{const r=e.getBoundingClientRect();return r.top+r.height/2};return Math.abs(mid(document.querySelector(".nx b"))-mid(document.querySelector(".nx")))})()')
+  check('手機上預告只有一行時垂直置中', (await nav('.nx')) === '回到 技術日報' && offset < 2, offset)
   rewrite = ['/data/tech/2026-12-17.json', '/data/tech/no-pick.json']
   await goto('/')
   check('當天沒有選今日一篇時，入口頁不把第一則說成今日一篇', (await ev('document.querySelector(".bn.th-tech .bn-title").textContent')).length > 0 && !(await ev('document.querySelector(".bn.th-tech").textContent')).includes('今日一篇'))
