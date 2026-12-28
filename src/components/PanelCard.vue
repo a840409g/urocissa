@@ -9,12 +9,13 @@ const items = computed(() => props.panel.day?.items ?? [])
 const pick = computed(() => pickOf(items.value, props.panel.day?.pick, props.panel.d.theme))
 const list = computed(() => headlines(items.value, pick.value?.id, ENTRY_MAX, props.panel.d.theme))
 const market = computed(() => props.panel.day?.market)
+const rest = computed(() => !!pick.value && (list.value.shown.length > 0 || !!market.value))
 const short = (section: string) => named(shortOf(props.panel.d.theme), section)
 const empty = computed(() => (props.panel.err ? '讀不到日報，稍後重新整理看看。' : '還沒有日報。每日排程寫入後，這裡會列出當天的每一則。'))
 </script>
 
 <template>
-  <RouterLink :to="`/${panel.d.id}`" class="bn" :class="`th-${panel.d.theme}`" :aria-labelledby="`${panel.d.id}-name ${panel.d.id}-tag`" :aria-describedby="`${panel.d.id}-body`">
+  <RouterLink :to="`/${panel.d.id}`" class="bn" :class="`th-${panel.d.theme}`" :aria-labelledby="`${panel.d.id}-name ${panel.d.id}-tag`" :aria-describedby="rest ? `${panel.d.id}-body ${panel.d.id}-rest` : `${panel.d.id}-body`">
     <div class="bn-id">
       <div class="ico">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path :d="panel.d.icon[0]" /><path :d="panel.d.icon[1]" /></svg>
@@ -36,7 +37,7 @@ const empty = computed(() => (props.panel.err ? '讀不到日報，稍後重新�
         <MarketFig v-if="market" :market="market" part="us" />
         <p v-else-if="pick.counter || pick.risk" class="bn-con"><b>{{ pick.counter ? '反方' : '風險' }}　</b>{{ pick.counter || pick.risk }}</p>
       </div>
-      <div v-if="list.shown.length || market" class="bn-rest">
+      <div v-if="rest" :id="`${panel.d.id}-rest`" class="bn-rest">
         <ul v-if="list.shown.length">
           <li v-for="i in list.shown" :key="i.id"><small class="lab mono">{{ short(i.section) }}</small>{{ i.title }}</li>
         </ul>

@@ -8,7 +8,7 @@ defineEmits<{ mark: [kind: MarkKind] }>()
 </script>
 
 <template>
-  <section class="hero" aria-label="今日一篇">
+  <section class="hero" :aria-label="item ? '今日一篇' : name">
     <article class="it hi" :id="item && `i-${item.id}`" tabindex="-1">
       <div class="tx">
         <p class="meta mono dim"><span>{{ date }} {{ dowOf(date) }}</span><span>{{ count }} 則・未讀 {{ unread }} 則</span><span v-if="sample" class="tag-sample">範例資料</span></p>

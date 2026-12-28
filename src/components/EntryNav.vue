@@ -38,20 +38,25 @@ function jump(to: number) {
   heldUntilUserMoves = true
   current.value = to
   const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  banners()[to]?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
+  const banner = banners()[to]
+  banner?.focus({ preventScroll: true })
+  banner?.scrollIntoView({ behavior: still ? 'auto' : 'smooth' })
 }
 const release = () => { heldUntilUserMoves = false }
 
+const resized = new ResizeObserver(sync)
 const RELEASE = ['wheel', 'touchmove', 'keydown', 'pointerdown'] as const
 onMounted(() => {
   sync()
   window.addEventListener('scroll', sync, { passive: true })
   window.addEventListener('resize', sync)
+  for (const b of banners()) resized.observe(b)
   for (const e of RELEASE) window.addEventListener(e, release, { passive: true, capture: true })
 })
 onBeforeUnmount(() => {
   window.removeEventListener('scroll', sync)
   window.removeEventListener('resize', sync)
+  resized.disconnect()
   for (const e of RELEASE) window.removeEventListener(e, release, { capture: true })
 })
 </script>
