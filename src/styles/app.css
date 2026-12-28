@@ -80,7 +80,7 @@ a.bn:hover .bn-name{text-decoration:underline}
 .jp-name>span{min-width:0;overflow:hidden}
 .jp-name>span::before{content:"";display:inline-block;width:8px}
 .jp:is([aria-current],:focus-visible) .jp-name{grid-template-columns:1fr;opacity:1}
-.jps:has(.jp:focus-visible) .jp[aria-current]:not(:focus-visible) .jp-name{grid-template-columns:0fr;opacity:0}
+.jps:has(.jp:focus-visible) .jp[aria-current]:not(:focus-visible,:hover) .jp-name{grid-template-columns:0fr;opacity:0}
 @media (hover:hover){
   .jp:hover:not([aria-current]){background:color-mix(in srgb,var(--t-green) 26%,transparent)}
   .jp:hover .jp-name{grid-template-columns:1fr;opacity:1}
