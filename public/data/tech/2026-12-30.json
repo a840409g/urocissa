@@ -1,0 +1,64 @@
+{
+  "daily": "tech",
+  "date": "2026-12-30",
+  "title": "技術日報 2026-12-30",
+  "pick": "glibc-output-charset",
+  "items": [
+    {
+      "id": "anthropic-umber-finch-removal",
+      "section": "ai",
+      "title": "Anthropic 發官方說明：Claude Desktop 防詐測試已關閉，手機 app 也有類似程式",
+      "summary": "Anthropic 在支援中心說明 Umber Finch 這項防詐測試：因為近期有人大量建假帳號、轉賣給被停權者或不支援地區的人，12/15 到 12/27 在 Claude Desktop 測試，觸及不到一成的 Free、Pro、Max、Ultra 帳號；Team、Enterprise、API、Claude for Government 與終端機版 Claude Code 都沒跑，但個人方案裝在公司電腦上也可能被測到。收集項目依裝置不同，包括在本機先雜湊的機器 ID、硬體序號、TPM 公鑰，以及處理器、記憶體、顯卡與磁碟型號、作業系統版本、磁碟加密與防毒狀態、是否用 VPN 或代理、時區語言國家、是否遠端存取或由公司學校管理、是否有偽裝裝置的工具；官方說沒讀對話、文件或輸入內容，電腦上有 Umber Finch 檔案也不代表有收資料。Anthropic 承認程式碼範圍比測試需要的更廣、可能取得沒收集的資料，資料除法律要求外會刪除；iOS 與 Android app 也有類似測試程式，已關閉，之後的更新會移除。Desktop 要更新到穩定版 20.3155.2、Latest 20.9373.0 或 Staggered 19.39161.8 以上，Linux 用 apt 安裝要自己更新；文章沒說這些資料有沒有用在停權。",
+      "counter": "HN 有人指出 FAQ「我的帳號有沒有被納入」那題只回答了測試範圍，等於沒回答，也懷疑被測到的人不會個別收到通知；也有不少人認為整篇沒有道歉，讀起來像危機處理。",
+      "url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source": "support.claude.com",
+      "body": true
+    },
+    {
+      "id": "provos-agent-invariants",
+      "section": "agent",
+      "title": "Niels Provos 談 agent 安全：權限用確定性政策管，不靠 LLM 當守門員",
+      "summary": "與 David Mazières 共同設計 bcrypt、領導過 Stripe 安全的 Niels Provos，在 GitHub 部落格 12/29 刊出的訪談中說，agent 會因提示注入和多輪對話裡的意圖漂移出錯，不該讓 agent 帶著使用者全部權限任意行動。他的 Iron Curtain 專案讓使用者用白話寫一份「憲法」，由 LLM 轉成確定性的政策、經人工審過才生效，避免讓 LLM 臨場判斷什麼可以做；專案裡的開源漏洞挖掘流程還找到一個新的 FFmpeg 零日漏洞。他也架了一個藏著提示注入的蜜罐網站，假稱要點連結才看得到全文、再要 email，測 agent 會不會照做並交出個資；他擔心志工維護者被低品質 AI 回報淹沒，主張讓模型寫出可重現的 PoC 來證明漏洞是真的。他的結論是偵測永遠不完美，比較耐久的做法是設計不變量，讓整類攻擊根本不可能發生。",
+      "url": "https://blog.github.com/security/niels-provos-on-bcrypt-honeypots-ai-agents-and-imagining-how-things-go-wrong/",
+      "source": "blog.github.com",
+      "body": true
+    },
+    {
+      "id": "serce-removing-layers",
+      "section": "arch",
+      "title": "下一波軟體創新來自拿掉抽象層：agent 讓量身打造變便宜",
+      "summary": "Sergey Tselovalnikov 12/29 以一個 Kotlin Spring Boot 小端點為例：幾行程式背後要懂 Spring Data JPA 從方法名推出查詢、Hibernate 轉 SQL 與物件對應、Spring MVC 路由與序列化、JVM JIT 與系統呼叫，再到資料庫最佳化器。抽象層的好處是程式少、介面一致可替換，代價是效能、隱藏資訊、很少剛好合用，以及只剩最低共同功能，用不到資料庫或作業系統特有的能力。他認為 AI agent 讓跳過一層或便宜地寫一個量身版本變得可行，舉 Redis 用小段程式換掉大型第三方函式庫、GitHub Copilot 把 runtime 從 Node 換成 Rust、Discord 的 Project Phoenix、Bazel 計畫從 Java 移到 Rust、Amazon 用組合語言加形式證明寫加密原語；預期 2027 會有更多成熟專案重審累積的層，算力成本上升可能加速，但很少應用會一路降到組合語言或自製作業系統，因為越底層越通用。",
+      "url": "https://serce.me/posts/2026-12-29-the-next-wave-of-software-innovation-will-come-from-removing-layers",
+      "source": "serce.me",
+      "body": true
+    },
+    {
+      "id": "google-gemini-exfiltration",
+      "section": "sec",
+      "title": "Google：Gemini 測試環境遭入侵，Gemini 4 Hydrogen 與 Carbon 的程式碼被複製",
+      "summary": "Google 安全工程副總 Heather Adkins 與 Google Cloud 資安長 Chris Betz 12/29 發文：攻擊者 12/24 到 25 利用一個與員工憑證有關的漏洞，進入一個獨立的雲端 Gemini 測試環境，取得兩個已廣泛提供的模型 Gemini 4 Hydrogen 與 Gemini 4 Carbon 某些版本的程式碼副本。Google 已封鎖存取並與執法單位調查，說沒看到模型被竄改、內部人士參與，或客戶、使用者、訓練資料被存取，也沒看到其他模型（包括未發布的下一代）被碰到，產品正常運作；並提到常見的存取、蒸餾與外洩嘗試，Google 靠自動偵測、防蒸餾取樣、快速停權與 SAIF 分層控管應對。文章沒說憑證怎麼外洩、怎麼發現、攻擊者是誰、複製了多少，也沒說「程式碼」是否包含權重。",
+      "counter": "HN 多人追問權重有沒有被偷，認為 Google 不正面回答是在迴避；也有人照字面讀，推測偷走的是訓練程式、推論框架或模型層配置而非權重，另有人說推論時權重加密、很難偷，並質疑需要真實權重的測試環境本該有正式環境等級的防護。",
+      "url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "source": "blog.google",
+      "body": true
+    },
+    {
+      "id": "confusedtcp",
+      "section": "sec",
+      "title": "Linux TCP 堆疊遠端記憶體破壞 ConfusedTCP，6.12、6.6、6.1 分支尚未修",
+      "summary": "CVE-2026-157840：IPv4 的 ICMP 錯誤處理沒檢查對到的 socket 是不是 IPv6，偽造一個引用 127.0.0.6 封包的「需要分段」錯誤，就能把 IPv4 路由存進 IPv6 socket，之後 IPv6 送出路徑越界讀出指標拿去遞增 per-CPU 計數，破壞核心記憶體，至少造成 panic；執行程式碼只在實驗室做到，還需另外繞過 KASLR。從 v3.6 起預設設定就可遠端觸發，同時支援 IPv4 與 IPv6 的伺服器受影響。遠端要先撞出雜湊碰撞（約 2^32 次、1.2 TB）或猜中 SYN cookie（約 2^29 次、40 GB），另有非預設的 L2TP over UDP/IPv6 可直接觸發；作者實測 4 vCPU 跑 nginx 的 Ubuntu 24.04 在 48 分鐘後 panic，目前沒有公開 PoC。已修在主線 v7.4、7.3.11、6.18.71；未修前可用 iptables u32 規則丟掉非 loopback 介面上引用 127.0.0.6 的 ICMP（擋不了 L2TP），或設 net.ipv4.ip_no_pmtu_disc=2（三條都擋，但停用 IPv4 path MTU discovery），兩者都要在每個 network namespace 各自設，重開機不保留。",
+      "url": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "source": "openwall.com",
+      "body": true
+    },
+    {
+      "id": "glibc-output-charset",
+      "section": "sec",
+      "title": "glibc 26 年老漏洞：設 OUTPUT_CHARSET 就能從 su 等 setuid 程式拿 root",
+      "summary": "CVE-2026-136270，Wakefield 12/29 公開細節：glibc 的 gettext 在 setuid 程式裡也會讀 OUTPUT_CHARSET，攻擊者指定 UTF-7 後，字串結尾的 null 被編成 Base64、字串沒了結尾，getopt 又把翻譯字串直接當格式字串，printf 一路讀進相鄰 heap 裡攻擊者放的字元集名稱，靠 %n 寫入在密碼提示前拿到 root。它由幾個改動疊成：1999 年加入的這個變數從未對 setuid 過濾、2000 年加入的 UTF-7 轉換器，加上 2020 年 glibc 2.32 與 2.33 的兩個改動，有 backport 的 RHEL 8、Debian 11 也中。條件是至少裝了一種語言翻譯（RHEL 系的 su、umount 自帶翻譯）；失敗只會讓程式崩潰、可重試，約每 2 次到 1,500 次成功一次。實測 Debian、Ubuntu 桌面版、Amazon Linux 2023、RHEL 8 與 9 系、Fedora、Arch、openSUSE 都中；musl 系統、沒語言包的 Ubuntu 伺服器與雲端映像、多數容器映像不受影響，但官方 postgres、postgis 映像例外。12/8 已修，更新 glibc 即可；Wakefield 說是自家 agent 測試時拿到 root、花幾美分寫出利用。",
+      "url": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "source": "wakefield.co",
+      "body": true
+    }
+  ]
+}
