@@ -60,7 +60,7 @@ function validateDaily(root: string, dir: string, theme: string, check: ReturnTy
   return errors
 }
 
-function validateItems(root: string, dir: string, date: string, day: { items: { id: string; body?: true }[]; pick?: string }, theme: string): string[] {
+function validateItems(root: string, dir: string, date: string, day: { items: { id: string; body?: true; points?: unknown[] }[]; pick?: string }, theme: string): string[] {
   const errors: string[] = []
   const ids = new Set<string>()
   for (const it of day.items) {
@@ -72,7 +72,7 @@ function validateItems(root: string, dir: string, date: string, day: { items: { 
   if (theme === 'finance') {
     const pickItem = day.items.find((i) => i.id === day.pick)
     if (pickItem && !pickItem.body) errors.push(`${dir}/${date}.json：pick ${day.pick} 要有 "body": true 與全文 .md`)
-    for (const it of day.items) if (it.body && it.id !== day.pick) errors.push(`${dir}/${date}.json：${it.id} 標了 body，但財經日報只有 pick 那則有全文`)
+    for (const it of day.items) if (it.points && !it.body) errors.push(`${dir}/${date}.json：${it.id} 有 points，要有 "body": true 與全文 .md`)
   }
 
   const bodyDir = join(root, date)

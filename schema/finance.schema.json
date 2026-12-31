@@ -344,10 +344,21 @@
         "id",
         "section",
         "title",
-        "summary",
         "risk",
         "url",
         "source"
+      ],
+      "anyOf": [
+        {
+          "required": [
+            "summary"
+          ]
+        },
+        {
+          "required": [
+            "points"
+          ]
+        }
       ],
       "properties": {
         "id": {
@@ -371,7 +382,35 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 600,
-          "description": "3 到 5 句摘要"
+          "description": "3 到 5 句摘要。有 points 就不用寫"
+        },
+        "points": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "日報頁看到的三點重點。有寫就要有 body 與 .md",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "text"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 8,
+                "pattern": "^[^:：]+$",
+                "description": "小標，不含冒號，網站會自己加"
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80
+              }
+            }
+          }
         },
         "risk": {
           "type": "string",
@@ -391,7 +430,7 @@
         },
         "body": {
           "const": true,
-          "description": "只有 pick 那則寫 true，並放 <日期>/<id>.md；其他則不要寫"
+          "description": "有全文就寫 true，並放 <日期>/<id>.md。pick 與有 points 的則必填"
         }
       }
     }

@@ -85,9 +85,41 @@ test('pick 那則沒有全文就擋下', () => {
   assert.ok(mentions(run(fixture({}, { md: {} })), '不存在'))
 })
 
-test('非 pick 的文章標了 body 就擋下，全文只留給今日一篇', () => {
+test('非 pick 的文章也能有全文，不再只有今日一篇讀得到', () => {
   const root = fixture({ items: [item('1', { body: true }), item('2', { body: true })] }, { md: { '1': '## a', '2': '## b' } })
-  assert.ok(mentions(run(root), '只有 pick'))
+  assert.deepEqual(run(root), [])
+})
+
+const point = (k: number, extra: Record<string, unknown> = {}) => ({ label: '重點' + k, text: '內容' + k, ...extra })
+const points = () => [point(1), point(2), point(3)]
+const withPoints = (extra: Record<string, unknown> = {}) => {
+  const { summary: _, ...rest } = item('2', { body: true, points: points(), ...extra })
+  return rest
+}
+const mds = { '1': '## a', '2': '## b' }
+
+test('寫了三點重點就不必再寫段落，並可和舊格式放在同一天', () => {
+  assert.deepEqual(run(fixture({ items: [item('1', { body: true }), withPoints()] }, { md: mds })), [])
+})
+
+test('有三點重點卻沒有全文就擋下，讀者才不會只看到三點又點不進去', () => {
+  const { body: _, ...noBody } = withPoints()
+  assert.ok(mentions(run(fixture({ items: [item('1', { body: true }), noBody] })), '2 有 points'))
+})
+
+test('重點一定是三點，多寫少寫都擋下', () => {
+  for (const list of [points().slice(1), [...points(), point(4)]]) assert.ok(mentions(run(fixture({ items: [item('1', { body: true }), withPoints({ points: list })] }, { md: mds })), 'points'), String(list.length))
+})
+
+test('每點 80 字以內、小標 8 字以內且不含冒號，手機上才不會又變成一大塊', () => {
+  const errs = (p: Record<string, unknown>) => run(fixture({ items: [item('1', { body: true }), withPoints({ points: [point(1, p), point(2), point(3)] })] }, { md: mds }))
+  assert.deepEqual(errs({ text: '字'.repeat(80), label: '八'.repeat(8) }), [])
+  for (const p of [{ text: '字'.repeat(81) }, { label: '九'.repeat(9) }, { label: '事件：' }, { label: undefined }]) assert.ok(errs(p).length > 0, JSON.stringify(p))
+})
+
+test('段落和重點都沒寫就擋下，卡片才不會只剩標題', () => {
+  const { points: _, ...bare } = withPoints()
+  assert.ok(mentions(run(fixture({ items: [item('1', { body: true }), bare] }, { md: mds })), 'summary'))
 })
 
 test('交接說明裡的範例檔本身要合格，頻道照抄不會被擋下', async () => {
