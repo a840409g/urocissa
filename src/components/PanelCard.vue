@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import ItemSummary from './ItemSummary.vue'
 import MarketFig from './MarketFig.vue'
 import { dowOf, ENTRY_MAX, headlines, md, named, pickOf, shortOf } from '../text.ts'
 import type { Panel } from '../types.ts'
@@ -33,7 +34,7 @@ const empty = computed(() => (props.panel.err ? '讀不到日報，稍後重新�
       <div :id="`${panel.d.id}-body`" class="bn-pick">
         <span class="lab mono">{{ pick.id === panel.day?.pick ? '今日一篇・' : '' }}{{ short(pick.section) }}</span>
         <b class="bn-title">{{ pick.title }}</b>
-        <p class="bn-sum">{{ pick.summary }}</p>
+        <ItemSummary class="bn-sum" :item="pick" />
         <MarketFig v-if="market" :market="market" part="us" />
         <p v-else-if="pick.counter || pick.risk" class="bn-con"><b>{{ pick.counter ? '反方' : '風險' }}　</b>{{ pick.counter || pick.risk }}</p>
       </div>

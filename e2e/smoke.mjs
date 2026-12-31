@@ -173,7 +173,25 @@ try {
   check('五個分區依美股、台股、題材、總經、公司的順序，名稱是財經的', (await ev('[...document.querySelectorAll(".chips button")].map((b) => b.textContent).join("|")')) === '全部|美股與國際盤|台股昨日盤勢|題材|總經與央行|公司與財報' && (await ev('[...document.querySelectorAll(".sb h2")].map((h) => h.firstChild.textContent).join("|")')) === '美股與國際盤|台股昨日盤勢|題材|總經與央行|公司與財報')
   check('每則顯示「風險」，不出現技術日報的「反方」', (await ev('document.querySelectorAll(".it p.c").length')) === 6 && (await ev('document.querySelector(".it p.c").textContent')).startsWith('風險') && !(await ev('document.body.textContent')).includes('反方'))
   check('今日一篇只在橫幅出現，不在下方重複', (await ev('document.querySelectorAll("#i-ai-server-orders").length')) === 1 && (await ev('document.querySelectorAll(".rw").length')) === 5)
-  check('只有今日一篇有讀全文', (await ev('document.querySelectorAll(".it .full").length')) === 1 && (await ev('document.querySelector(".hero .full").getAttribute("href")')) === '/finance/2026-12-23/ai-server-orders')
+  check('有 body 的則都有讀全文，不再只有今日一篇', (await ev('[...document.querySelectorAll(".it .full")].map((a) => a.getAttribute("href")).join()')) === '/finance/2026-12-23/ai-server-orders,/finance/2026-12-23/fed-pace')
+  const pts = (sel) => ev(`[...document.querySelectorAll('${sel} .pts li')].map((l) => l.textContent).join('|')`)
+  check('寫了三點重點的則顯示條列，不顯示段落', (await pts('#i-fed-pace')).startsWith('說了什麼：兩位官員') && (await pts('#i-fed-pace')).split('|').length === 3 && !(await ev('!!document.querySelector("#i-fed-pace p.s")')))
+  check('沒寫重點的則照舊顯示段落', (await ev('document.querySelector("#i-margin-guide p.s").textContent')).startsWith('管理層指引') && (await pts('#i-margin-guide')) === '')
+  await ev('document.querySelector("#i-fed-pace .full").click()'); await sleep(900)
+  check('從重點點進全文，看到內文而且不重複三點', (await ev('location.pathname')) === '/finance/2026-12-23/fed-pace' && (await ev('document.querySelector(".md").textContent')).startsWith('降息放緩的關鍵') && (await pts('.art')) === '')
+  blocked = '/data/finance/2026-12-23/fed-pace.md'
+  await goto('/finance/2026-12-23/fed-pace')
+  check('內文讀不到時改顯示三點，頁面不會只剩標題', (await pts('.art')).split('|').length === 3 && (await ev('document.querySelector(".art .empty").textContent')).includes('讀不到全文'))
+  blocked = null
+  rewrite = ['/data/finance/2026-12-23.json', '/data/finance/pick-points.json']
+  await goto('/finance')
+  check('今日一篇有重點時，內頁橫幅也是三點', (await pts('.hero')).split('|').length === 3 && !(await ev('!!document.querySelector(".hero p.s")')))
+  await send('Emulation.setDeviceMetricsOverride', { width: 390, height: 844, deviceScaleFactor: 1, mobile: true })
+  await goto('/')
+  check('首頁橫幅顯示今日一篇的三點，手機上每點最多兩行、不會撐寬頁面', (await pts('.bn.th-finance .bn-pick')).split('|').length === 3 && (await ev('[...document.querySelectorAll(".bn-pick .pts li")].every((l) => l.getBoundingClientRect().height <= 2.1 * parseFloat(getComputedStyle(l).lineHeight))')) && (await ev('document.documentElement.scrollWidth')) <= 390)
+  await send('Emulation.clearDeviceMetricsOverride')
+  rewrite = null
+  await goto('/finance')
   await ev('document.querySelector(".hero .full").click()'); await sleep(900)
   check('點今日一篇的讀全文進到全文頁，顯示 Markdown 表格與財經分區名', (await ev('location.pathname')) === '/finance/2026-12-23/ai-server-orders' && (await ev('!!document.querySelector(".md table")')) && (await ev('document.querySelector(".art .lab").textContent')).includes('題材'))
   await goto('/tech/2026-12-17')
