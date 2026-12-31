@@ -5,7 +5,7 @@
 ## 流程
 
 1. 在 `public/data/finance/` 寫當天的 `<YYYY-MM-DD>.json`（日期是日報發行日，台北時間）。
-2. 只有 `pick`（今日一篇）要寫全文：`public/data/finance/<YYYY-MM-DD>/<pick 的 id>.md`，並在那一則加 `"body": true`。其他則不寫全文，也不要加 `body`。
+2. 每一則都寫三點重點 `points` 和全文：全文放 `public/data/finance/<YYYY-MM-DD>/<id>.md`，並在那一則加 `"body": true`。讀不到原文的則改用舊格式，見下面「三點重點」。
 3. 更新日期索引：`npm run reindex -- finance`（自動算日期與則數，不要手改 `index.json`）。
 4. 檢查：`npm run validate`，要印出「資料檢查通過」。沒過就修，不要推送。
 5. commit 並推到 `main`。Cloudflare 會自動建置；建置時會再跑一次檢查，沒過就不部署，網站維持上一版。
@@ -41,11 +41,24 @@
       "id": "ai-server-orders",
       "section": "theme",
       "title": "標題",
-      "summary": "3 到 5 句摘要，600 字以內",
+      "points": [
+        { "label": "發生什麼", "text": "一句話，80 字以內" },
+        { "label": "市場反應", "text": "一句話，帶最重要的一兩個數字" },
+        { "label": "還不清楚", "text": "一句話" }
+      ],
       "risk": "一行風險或反方",
       "url": "https://原文網址",
       "source": "出處名稱",
       "body": true
+    },
+    {
+      "id": "source-blocked",
+      "section": "us",
+      "title": "讀不到原文的則用舊格式",
+      "summary": "3 到 5 句摘要，600 字以內",
+      "risk": "一行風險或反方",
+      "url": "https://原文網址",
+      "source": "出處名稱"
     }
   ]
 }
@@ -63,11 +76,21 @@
 - `id` 用英數、`_`、`-`，40 字以內，同一天不重複。`pick` 要是其中一則的 `id`。
 - `url` 只收 `https`。不要多寫沒列的欄位，多寫會被擋下。
 
+## 三點重點
+
+日報頁只顯示三點重點和風險，讀者按「讀全文」才看到 `.md`。
+
+- `points` 剛好三點。`label` 8 字以內、不加冒號（網站會加）。`text` 80 字以內，建議 20 到 50 字。都是純文字，不支援粗體和連結。
+- 小標依新聞換。事件用「發生什麼、市場反應、還不清楚」；總經數據可以用「公布什麼、市場反應、接下來」。
+- 寫了 `points` 就不用寫 `summary`，但一定要有 `"body": true` 和 `.md`。
+- 原文打不開、讀不完整時，不要憑標題或印象寫全文。那一則改寫 `summary`，不寫 `points`、`body` 和 `.md`。`pick` 不能用這個做法，請挑一則讀得到原文的。
+
 ## 跟技術日報不同
 
 | 項目 | 技術日報 | 財經日報 |
 |---|---|---|
-| 全文 `.md` | 每一則都要 | 只有 `pick` 那一則 |
+| 外面顯示 | `summary` | `points` 三點，讀不到原文的則用 `summary` |
+| 全文 `.md` | 每一則都要 | `pick` 和有 `points` 的則都要 |
 | 反方欄位 | `counter`，可不寫 | `risk`，每則都要 |
 | 行情區塊 | 無 | `market`，必填 |
 | 每日上限 | 30 則 | 20 則 |
@@ -75,7 +98,12 @@
 
 ## 全文檔（Markdown）
 
-只有 `pick` 那一篇。寫法與長度照 `schema/README.md` 的「全文檔」一節。
+語法與長度照 `schema/README.md` 的「全文檔」一節。另外：
+
+- 第一段先寫結論：這件事為什麼重要。之後用 `##` 小標、條列和表格整理。
+- 不要整段重抄外面的三點，全文頁不會再顯示它們，讀者剛看過。
+- 只寫讀到的內容。各家數字不同時，以公司申報或交易所資料為準。
+- 盤中或沒標時間的報價要註明，不要寫成收盤價。
 
 ## 常見錯誤
 
@@ -83,7 +111,9 @@
 |---|---|
 | `沒列在 index.json` 或 `count 是 …` | 跑 `npm run reindex -- finance` |
 | `pick … 要有 "body": true 與全文 .md` | 補 `.md` 並在 pick 那則加 `"body": true` |
-| `只有 pick 那則有全文` | 拿掉其他則的 `body` 與 `.md` |
+| `… 有 points，要有 "body": true 與全文 .md` | 補 `.md` 並加 `"body": true`；讀不到原文就改寫 `summary` |
+| `/items/… must have required property 'summary'` 與 `'points'` 一起出現 | 兩個都沒寫，補其中一個 |
+| `/items/…/points must NOT have fewer than 3 items` 或 `more than 3 items` | 改成剛好三點 |
 | `/market must have required property …` | 補上 `market` 缺的欄位，抓不到的數字填 `null` |
 | `/market/us must NOT have more than 6 items` 或指數 id 不符 | 照固定六項與順序 |
 | `must match pattern "^https://…"` | `url` 改成 https |
