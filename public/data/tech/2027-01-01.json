@@ -1,0 +1,58 @@
+{
+  "daily": "tech",
+  "date": "2027-01-01",
+  "title": "技術日報 2027-01-01",
+  "pick": "ai-tool-telemetry",
+  "items": [
+    {
+      "id": "grok-5-beta",
+      "section": "ai",
+      "title": "SpaceX 發表 Grok 5 測試版：1.8 兆參數，寫程式每題成本約 Opus 5.6 的 27%",
+      "summary": "SpaceX Super Intelligence 12/31 發表 Grok 5 Beta，是 1.8 兆參數的 looped transformer，用 100 兆 token、約 22 萬張 NVIDIA GPU 訓練 11 天；推論引擎完全用 CUDA 與 inline PTX 自寫，每張 GPU 產出的 token 是 Grok 4.7 的 5 倍。官方成績在 SWE-Marathon（85.0%）、FrontierSWE V2、APEX-Agents 等 agent 與工程測試領先，但這幾項 Opus 5.6 沒有公布成績；AA 綜合智力指數（60 對 65）、Terminal-Bench 4.1（67.7% 對 73.7%）、HLE-Diamond（60.2% 對 75.9%）都落後 Opus 5.6，成績幾乎都是官方自測。定價每百萬 token 輸入 2 美元、輸出 6 美元，測試期 API 打五折，1M context 在測試期後是標準價 3 倍；CodeBench 4.1 每題成本 4.27 美元，Opus 5.6 是 15.62 美元。要在 grok.com 申請測試資格，安全評估細節放在之後的模型卡。",
+      "counter": "HN 上 nater5000 認為這是行銷文，不該從行銷材料推論實驗室的工程細節，能公開的技術多半已是業界標準；inkysigma 也說官方強調的 MFU 與 goodput，業界早就在量。",
+      "url": "https://spacexsi.com/news/grok-5",
+      "source": "spacexsi.com",
+      "body": true
+    },
+    {
+      "id": "river-1-base",
+      "section": "ai",
+      "title": "River AI 釋出 2.66 兆參數的開放權重基礎模型 River-1-Base",
+      "summary": "River AI 12/31 釋出，說是四人團隊約 60 天做出：62 層全是 MoE，每層 1,536 個專家、每個 token 啟用 16 個，總參數約 2.66 兆、啟用約 528 億，原生 1M context，用 2,304 張 GB300 訓練 15.42 兆 token，以每小時 5.45 美元的示範費率估總成本約 750 萬美元。這是沒做指令微調的基礎模型，SWE-bench Verified 功能題 59.91%、MATH 82.18%，都高於 DeepSeek-V4-Pro-Base 的 44.40%、71.24%；授權允許商用、蒸餾與再發布，但散布的衍生模型名稱要帶 River。官方也承認 SimpleQA、TriviaQA 落後 DeepSeek，且前 20 層有 25.5% 的 SwiGLU 單元一直沒被用到。",
+      "counter": "HN 上 TZubiri 認為參數量本身是容易灌水的指標，也不解為何有些成績比 30B 模型還低；colingauvin 回應成績平均比 DeepSeek 基礎模型高 5% 到 10%。也有人批評授權的命名條件稱不上真正開放。",
+      "url": "https://river.ai/river-1-base",
+      "source": "river.ai",
+      "body": true
+    },
+    {
+      "id": "blood-ouroboros-quine",
+      "section": "agent",
+      "title": "用 agent 群寫出串起 9,502 種語言的 quine 接力",
+      "summary": "Geoffrey Huntley 1/1 發表 Blood Ouroboros：每個程式印出下一個語言的程式，最後一個逐位元組印回原始檔，共 9,502 種語言，前紀錄是 Yusuke Endoh 的 128 種。他從超過 52,910 個候選語言篩出真實、有公開文件的語言，讓 LLM agent 群撰寫、除錯與串接，每一段都在離線的 Wasmer WebAssembly 沙箱裡比對逐位元組的輸出，不對就繼續改。他的結論是瓶頸不在模型懂不懂語法，而在有沒有能給精確回饋的沙箱迴圈；5,010 支 Python 腳本與內含 1,277 個 Wasm runtime 的 Dockerfile 都已開源。",
+      "counter": "HN 上 hnlmorg 認為「所有語言都能寫」幾乎註定是錯的，範例輸出也稱不上需要深入理解語言的複雜推理，他自己設計的語言 LLM 寫起來仍吃力；mko91 也問有多少段不只是印出跳脫過的字串。",
+      "url": "https://ghuntley.com/quine/",
+      "source": "ghuntley.com",
+      "body": true
+    },
+    {
+      "id": "m4-local-inference",
+      "section": "agent",
+      "title": "實測：M4 Mac mini 跑 Qwen3.6-35B-A3B 當寫程式輔助「夠用」",
+      "summary": "Nightwatch Cybersecurity 12/31 的文章用 24GB 的 M4 Mac mini 與 16GB 的 M4 MacBook Air，以開源推論引擎 Splash 跑 Q2 量化的 Qwen3.6-35B-A3B，搭配 Pi harness 當 coding agent。Mac mini 平均每秒 70 到 80 token、佔 13 到 15GB 記憶體，同時開一兩個 session 仍可用；MacBook Air 約每秒 25 token、佔約 8GB，context 較小，只適合飛機上這類情況應急。作者說品質約等於 6 到 9 個月前的前沿模型，適合寫函式和簡單重構，不適合 agent 群，他們也不會因此丟掉雲端訂閱。",
+      "counter": "HN 上 sgarland 說無法想像 Q2 量化的 35B-A3B 對任何事「夠用」，但承認該先試過；pornel 說自己在 RTX 5080 上用 4-bit 量化版修 bug 和做範圍明確的功能夠用，但不信任它做架構決定和難驗證的問題。",
+      "url": "https://wwws.nightwatchcybersecurity.com/2026/12/31/good-enough-local-inference-on-mac/",
+      "source": "nightwatchcybersecurity.com",
+      "body": true
+    },
+    {
+      "id": "ai-tool-telemetry",
+      "section": "ai",
+      "title": "實測各家 AI 寫程式工具：關掉遙測後仍回傳識別碼與 repo 資訊",
+      "summary": "Austin Theriault 12/31 逐一攔截 Anthropic、OpenAI、Google、GitHub、Cursor 工具的請求，看關掉遙測後還送了什麼。Codex CLI 關掉 analytics 後診斷事件停了，但安裝 ID 照送，在 Git repo 裡還送出絕對路徑、remote URL、HEAD commit 與是否有未提交變更，自訂的第三方端點也收到安裝 ID；Claude Code 終端機版沒跑 Desktop 那個裝置探測，但關掉遙測仍在每次請求帶 profile ID。Google Antigravity 關閉時只遮蔽部分欄位、機器 ID 仍在，關閉前排隊的事件重送時保留敏感欄位；Cursor 不論設定都送網卡 MAC 雜湊，3.24.9 與 3.36.19 版每小時讀取 Claude Code 與 Codex 的歷史檔，送出 session ID 與提示長度（沒看到提示內容）；Pi 預設不送分析，OpenCode 連自家供應商時會送固定的 repo ID。作者自承多用合成資料、分析由 AI 完成再經他審過，只能證明請求裡有什麼；他主張遙測要講清楚送什麼、怎麼關，並說用開源 harness 能讓你安心就用。",
+      "counter": "HN 上 octoberfranklin 說用開源 harness 就能擋掉文中所有追蹤，jvogel4 反駁 Codex CLI 本身就是開源，關掉 analytics 照樣送安裝 ID；liendolucas 則指出這篇大多由 AI 寫成有點諷刺。",
+      "url": "https://awfulaitools.com/blog.html",
+      "source": "awfulaitools.com",
+      "body": true
+    }
+  ]
+}
