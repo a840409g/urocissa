@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import FailView from '../components/FailView.vue'
+import ItemSummary from '../components/ItemSummary.vue'
 import MdBody from '../components/MdBody.vue'
 import TechShell from '../components/TechShell.vue'
 import NotFoundView from './NotFoundView.vue'
@@ -28,7 +29,7 @@ const blocks = computed(() => (v.value?.body ? parseMarkdown(v.value.body) : [])
           <RouterLink :to="`/${v.d.id}/${v.date}#i-${v.item.id}`">← 回 {{ md(v.date) }} 日報</RouterLink>
           <span v-if="v.day?.sample" class="tag-sample">範例資料</span>
         </p>
-        <p v-if="v.item.summary" class="art-sum">{{ v.item.summary }}</p>
+        <ItemSummary v-if="!v.item.points || !v.body" class="art-sum" :item="v.item" />
         <p v-if="v.err" class="empty">讀不到全文，請重新整理，或直接看上方的原文連結。</p>
         <p v-else-if="!v.item.body" class="empty">這一則沒有全文整理，請看上方的原文連結。</p>
         <MdBody v-else :blocks="blocks" />

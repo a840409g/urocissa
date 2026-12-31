@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ItemActions from './ItemActions.vue'
+import ItemSummary from './ItemSummary.vue'
 import { dowOf } from '../text.ts'
 import type { Item, MarkKind } from '../types.ts'
 
@@ -20,7 +21,7 @@ defineEmits<{ mark: [kind: MarkKind] }>()
         <h1 v-else>{{ name }}</h1>
       </div>
       <div v-if="item" class="tx">
-        <p class="s">{{ item.summary }}</p>
+        <ItemSummary class="s" :item="item" />
         <p v-if="item.counter" class="c"><b>反方　</b>{{ item.counter }}</p>
         <p v-if="item.risk" class="c"><b>風險　</b>{{ item.risk }}</p>
       </div>

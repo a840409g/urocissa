@@ -17,11 +17,14 @@ export interface Daily {
 
 export interface DayEntry { date: string; count: number }
 
+export interface Point { label: string; text: string }
+
 export interface Item {
   id: string
   section: string
   title: string
   summary?: string
+  points?: Point[]
   counter?: string
   risk?: string
   body?: boolean

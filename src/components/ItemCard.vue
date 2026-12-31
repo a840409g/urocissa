@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ItemActions from './ItemActions.vue'
+import ItemSummary from './ItemSummary.vue'
 import type { Item, MarkKind } from '../types.ts'
 
 defineProps<{ item: Item; read: boolean; bm: boolean; to: string }>()
@@ -10,7 +11,7 @@ defineEmits<{ mark: [kind: MarkKind] }>()
   <article class="it rw" :class="{ done: read }" :id="`i-${item.id}`" tabindex="-1">
     <div class="tx">
       <h3>{{ item.title }}</h3>
-      <p class="s">{{ item.summary }}</p>
+      <ItemSummary class="s" :item="item" />
     </div>
     <div class="tx">
       <p v-if="item.counter" class="c"><b>反方　</b>{{ item.counter }}</p>
