@@ -24,7 +24,7 @@
     { "id": "tw-inst", "section": "tw", "title": "加權指數收 23,100，外資賣超但投信接手", "summary": "成交量 3,850 億，電子與航運較強。", "risk": "外資賣壓未止，指數靠少數股票撐著。", "url": "https://example.com/tw", "source": "證交所" },
     { "id": "ai-server-orders", "section": "theme", "title": "AI 伺服器供應鏈上修明年出貨預期", "summary": "多家法人調高明年伺服器出貨預估，帶動 ODM 與散熱族群。", "risk": "估值已反映預期，拉貨若遞延會回檔。", "url": "https://example.com/ai", "source": "經濟日報", "body": true },
     { "id": "drone-rotation", "section": "theme", "title": "軍工與無人機概念股輪動", "summary": "政策預算案提高，相關公司月營收連續成長。", "risk": "多為題材股，營收貢獻比重低。", "url": "https://example.com/drone", "source": "工商時報" },
-    { "id": "fed-pace", "section": "macro", "title": "Fed 官員暗示明年降息步調放緩", "points": [{"label": "說了什麼", "text": "兩位官員表示通膨降溫速度不如預期，明年降息步調可能放緩"}, {"label": "市場反應", "text": "殖利率上升，科技股承壓"}, {"label": "接下來", "text": "看下週就業數據是否轉弱"}], "body": true, "risk": "若就業數據轉弱，預期可能反向修正。", "url": "https://example.com/fed", "source": "Reuters" },
+    { "id": "fed-pace", "section": "macro", "title": "Fed 官員暗示明年降息步調放緩", "points": [{ "label": "說了什麼", "text": "兩位官員表示通膨降溫速度不如預期，明年降息步調可能放緩" }, { "label": "市場反應", "text": "殖利率上升，科技股承壓" }, { "label": "接下來", "text": "看下週就業數據是否轉弱" }], "risk": "若就業數據轉弱，預期可能反向修正。", "url": "https://example.com/fed", "source": "Reuters", "body": true },
     { "id": "margin-guide", "section": "corp", "title": "某權值股法說會：下季毛利率指引優於預期", "summary": "管理層指引下季毛利率上看區間高端，資本支出維持。", "risk": "匯率若升值會侵蝕毛利。", "url": "https://example.com/corp", "source": "公開資訊觀測站" }
   ]
 }

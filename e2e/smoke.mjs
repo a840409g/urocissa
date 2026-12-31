@@ -123,6 +123,7 @@ try {
   await ev('document.querySelector(".art-meta a:not([target])").click()'); await sleep(800)
   check('從內頁回日報，焦點落在該則', (await ev('document.activeElement.id')) === 'i-9' && (await ev('location.pathname + location.hash')) === '/tech/2026-12-17#i-9')
   await goto('/tech/2026-12-17/9')
+  check('沒寫重點的則，全文頁上方仍有摘要', (await ev('document.querySelector("p.art-sum").textContent.length')) > 0)
   check('直接開內頁網址或重整都看得到全文', (await ev('document.querySelector("h1").textContent')).includes('打造有效的 AI agent') && (await ev('!!document.querySelector(".md table")')))
   await goto('/tech/2026-12-17/2')
   check('沒有全文的一則直接開網址時說明沒有全文', (await ev('document.querySelector(".art .empty").textContent')).includes('沒有全文整理'))
