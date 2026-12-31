@@ -98,7 +98,7 @@
 
 ## 全文檔（Markdown）
 
-語法與長度照 `schema/README.md` 的「全文檔」一節。另外：
+寫法、語法與長度照 `schema/README.md` 的「全文檔」一節。另外：
 
 - 第一段先寫結論：這件事為什麼重要。之後用 `##` 小標、條列和表格整理。
 - 不要整段重抄外面的三點，全文頁不會再顯示它們，讀者剛看過。
@@ -114,6 +114,10 @@
 | `… 有 points，要有 "body": true 與全文 .md` | 補 `.md` 並加 `"body": true`；讀不到原文就改寫 `summary` |
 | `/items/… must have required property 'summary'` 與 `'points'` 一起出現 | 兩個都沒寫，補其中一個 |
 | `/items/…/points must NOT have fewer than 3 items` 或 `more than 3 items` | 改成剛好三點 |
+| `標了 body，但 …md 不存在` | 補 `.md`，或把 `body` 和 `points` 拿掉、改寫 `summary` |
+| `沒有對應的 body 標記` | 在 JSON 該則加 `"body": true`，或刪掉 `.md` |
+| `…/text must NOT have more than 80 characters`、`…/label must NOT have more than 8 characters` | 縮短那一點，細節移到 `.md` |
+| `…/label must match pattern …` | 小標不要有冒號，也不能空白 |
 | `/market must have required property …` | 補上 `market` 缺的欄位，抓不到的數字填 `null` |
 | `/market/us must NOT have more than 6 items` 或指數 id 不符 | 照固定六項與順序 |
 | `must match pattern "^https://…"` | `url` 改成 https |

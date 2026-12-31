@@ -24,7 +24,7 @@
     },
     "pick": {
       "$ref": "#/definitions/id",
-      "description": "今日一篇，要是 items 裡某則的 id，且只有這一則有全文"
+      "description": "今日一篇，要是 items 裡某則的 id，那一則要有全文"
     },
     "sample": {
       "type": "boolean",
@@ -401,13 +401,14 @@
                 "type": "string",
                 "minLength": 1,
                 "maxLength": 8,
-                "pattern": "^[^:：]+$",
+                "pattern": "^(?=.*\\S)[^:：]+$",
                 "description": "小標，不含冒號，網站會自己加"
               },
               "text": {
                 "type": "string",
                 "minLength": 1,
-                "maxLength": 80
+                "maxLength": 80,
+                "pattern": "\\S"
               }
             }
           }

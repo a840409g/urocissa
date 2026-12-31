@@ -102,6 +102,10 @@ test('寫了三點重點就不必再寫段落，並可和舊格式放在同一�
   assert.deepEqual(run(fixture({ items: [item('1', { body: true }), withPoints()] }, { md: mds })), [])
 })
 
+test('重點和段落都寫也能通過，頻道多寫一段不會讓整天上不了線', () => {
+  assert.deepEqual(run(fixture({ items: [item('1', { body: true }), withPoints({ summary: 's' })] }, { md: mds })), [])
+})
+
 test('有三點重點卻沒有全文就擋下，讀者才不會只看到三點又點不進去', () => {
   const { body: _, ...noBody } = withPoints()
   assert.ok(mentions(run(fixture({ items: [item('1', { body: true }), noBody] })), '2 有 points'))
@@ -114,7 +118,7 @@ test('重點一定是三點，多寫少寫都擋下', () => {
 test('每點 80 字以內、小標 8 字以內且不含冒號，手機上才不會又變成一大塊', () => {
   const errs = (p: Record<string, unknown>) => run(fixture({ items: [item('1', { body: true }), withPoints({ points: [point(1, p), point(2), point(3)] })] }, { md: mds }))
   assert.deepEqual(errs({ text: '字'.repeat(80), label: '八'.repeat(8) }), [])
-  for (const p of [{ text: '字'.repeat(81) }, { label: '九'.repeat(9) }, { label: '事件：' }, { label: undefined }]) assert.ok(errs(p).length > 0, JSON.stringify(p))
+  for (const p of [{ text: '字'.repeat(81) }, { label: '九'.repeat(9) }, { text: '  ' }, { text: undefined }, { label: '事件：' }, { label: '事件:' }, { label: ' ' }, { label: undefined }, { note: '多的欄位' }]) assert.ok(errs(p).length > 0, JSON.stringify(p))
 })
 
 test('段落和重點都沒寫就擋下，卡片才不會只剩標題', () => {
